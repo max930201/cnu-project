@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <title>李瑞勳115-1資管實務專題--期末網站</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <a id="home" href="#">資管實務專題</a>
+        <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="home_page">首頁</button>
+            <button class="tab-btn" data-tab="tab1">期中練習</button>
+            <button class="tab-btn" data-tab="tab2">git、github</button>
+            <button class="tab-btn" data-tab="tab3">前端網頁開發</button>
+            <button class="tab-btn" data-tab="tab4">資管實務專題</button>
+        </div>
+        <div id="bar"></div>
+    </header>
+
+    <div id="home_page" class="tab-content active">
+        <h1 id="showmessage" class="title"></h1>
+        <div class="bar02-father">
+            <div class="bar02-child" data-whole="18" data-completed="11">
+                <span>嘉藥---資管實務專題</span>
+                <span class="bar02-text"></span>
+                <div class="outer">
+                    <div class="inner"></div>
+                </div>
+            </div>
+            <div class="bar02-child" data-whole="16" data-completed="8">
+                <span>聯成---前端網頁開發</span>
+                <span class="bar02-text"></span>
+                <div class="outer">
+                    <div class="inner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab1" class="tab-content">
+        <button id="openModal">這個頁面有什麼?</button>
+        <div id="myModal" class="modal">
+            <div class="modal-body">
+                <span id="closeModal" class="close">&times;</span>
+                <p>這個頁面有期中考前我做的所有練習的程式碼<br>
+                    但我是再做一次，所以會有還沒教jquery的地方用到jquery
+                    我有按照順序並且使用2026/10/20<br>
+                    jqyery範例2的accordion收好每次上課的練習</p>
+            </div>
+        </div>
+
+
+
+        <!-- <div class="btn_hover">
+                <p style=" text-align: center; border: outset 5px;">滑鼠移入、移出變換樣式</p>
+                <p class="type">html</p>
+                <p id="html_content" class="content"></p>
+                <p class="type">css</p>
+                <pre><code id="css_content" class="content"></code></pre>
+                <p class="type">js</p>
+                <pre><code id="js_content" class="content"></code></pre>
+                <p class="type">成果⬇️⬇️</p>
+                 <div style="text-align: center;"><button id="btncc" class="btnb1">Hover_me_to_change_color</button></div>
+            </div> -->
+        <div class="accordion-title">2026/09/22</div>
+        <div class="accordion-content">
+            <div id="pra01" class="dom01">
+                <div class="btn_hover">
+                    <p class="code_title">在有時間的前提下，顯示學號</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content02" class="content"></code></pre>
+                    <p class="type">css</p>
+                    <pre><code id="css_content02" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content02" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <p id="scnum" style="display: block; text-align: center;"></p>
+                    <div id="currentTime"></div>
+                </div>
+                <div class="btn_hover">
+                    <p class="code_title">將學號改成現在的時間但每分鐘變換背景及字體顏色</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content03" class="content"></code></pre>
+                    <p class="type">css</p>
+                    <pre><code id="css_content03" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content03" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <p id="scnum02"></p>
+                    <p id="timebox"></p>
+                </div>
+                <div class="btn_hover">
+                    <p class="code_title">按鈕事件監聽</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content04" class="content" ></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content04" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <button id="myBtn">這是第一個按鈕</button>
+                    <button id="myBtn02">這是第二個按鈕</button>
+                    <p id="demo"></p>
+                    <p id="demo02"></p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-title">2026/09/29</div>
+        <div class="accordion-content">
+            <div class="dom01">
+                <div class="btn_hover">
+                    <p class="code_title">透過js顯示文字</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content05" class="content" ></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content05" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <p id="myid" style="text-align: center;"></p>
+                </div>
+                <div class="btn_hover">
+                    <p class="code_title">透過按鈕監聽改變文字</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content06" class="content" ></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content06" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <p id="demo03" style="text-align: center;"></p>
+                    <div style="text-align: center;"><button id="btn1">按我轉文字</button></div>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-title">2026/10/06</div>
+        <div class="accordion-content">
+            <div class="dom01">
+                <div class="btn_hover">
+                    <p class="code_title">使用 jQuery 的 $ 在 demo 的位置秀出學號+3. 使用 jQuery 的 $ + .html 讓格式適用 html 的格式</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content07" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content07" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <p id="demo07-1" style="text-align: center;"></p>
+                    <p id="demo07-2" style="text-align: center;"></p>
+                </div>
+                <div class="btn_hover">
+                    <p class="code_title">滑鼠移入按鈕事件改變顏色</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content08" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content08" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <div style="text-align: center;"><button id="btn08" style="background-color: aliceblue;">Hover
+                            Me</button></div>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-title">2026/10/13</div>
+        <div class="accordion-content">
+            <div class="dom01">
+                <div class="btn_hover">
+                    <p class="code_title">讓按紐淡出並淡入</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content09" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content09" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <div style="text-align: center;"><button id="btn09">Press this button plz</button></div>
+                </div>
+                <div class="btn_hover">
+                    <p class="code_title">隱藏文章並改變按鈕文字</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content10" class="content"></code></pre>
+                    <p class="type">css</p>
+                    <pre><code id="css_content10" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content10" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <div id="news">選戰倒數！民進黨台北市長候選人沈伯洋今（11/15）晚在關渡宮前河岸廣場進行宣講，現場晚間9點11分，喊出已超過10萬人
+                        、42艘洋流號。身兼黨主席總統賴清德大讚，海陸大會師，人山人海，創下歷史紀錄，規模更勝於任何一場總統大選，連世界都讚嘆台灣。
+
+                        賴清德致詞就提到，今天是沈伯洋跟沈夫人曾心慧結婚紀念日，先用熱情掌聲祝賀他們結婚紀念日快樂，感謝曾心慧把心愛的老公獻出來，也感謝沈伯洋在結婚紀念日跟大家一起度過。</div><br>
+                    <div style="display: flex; justify-content: center; align-items: center; flex: 1;"> <button
+                            id="btn10">普通隱藏</button>
+                        <button id="btn11">toggle隱藏</button>
+                        <button id="btn12">改變文字樣式</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-title">2026/10/20</div>
+        <div class="accordion-content">
+            <div class="dom01">
+                <div class="btn_hover">
+                    <p class="code_title">點按鈕切換樣式</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content11" class="content"></code></pre>
+                    <p class="type">css</p>
+                    <pre><code id="css_content11" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content11" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <div style="text-align: center;"><button id="btn13">點擊切換樣式</button></div>
+                </div>
+                <div class="btn_hover">
+                    <p class="code_title">accordion展開收合</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content12" class="content"></code></pre>
+                    <p class="type">css</p>
+                    <pre><code id="css_content12" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content12" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <div class="accordion-item">
+                        <div class="accordion-title02">常見問題：如何使用 slideToggle？</div>
+                        <div class="accordion-content02">slideToggle() 可以自動根據當前狀態切
+                            換展開與收合動畫。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-title">2026/10/27</div>
+        <div class="accordion-content">
+            <div class="dom01">
+                <div class="btn_hover">
+                    <p class="code_title">做出切換標籤</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content13" class="content"></code></pre>
+                    <p class="type">css</p>
+                    <pre><code id="css_content13" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content13" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <div class="tab-buttons">
+                        <button class="tab-btn02 active" data-tab="tab10">頁籤 1</button>
+                        <button class="tab-btn02" data-tab="tab20">頁籤 2</button>
+                        <button class="tab-btn02" data-tab="tab30">頁籤 3</button>
+                        <button class="tab-btn02" data-tab="tab40">頁籤 4</button>
+                    </div>
+                    <div class="tab-container">
+                        <div id="tab10" class="tab-content02 active">這裡是頁籤 1 的內容</div>
+                        <div id="tab20" class="tab-content02">這裡是頁籤 2 的內容</div>
+                        <div id="tab30" class="tab-content02">這裡是頁籤 3 的內容</div>
+                        <div id="tab40" class="tab-content02">這裡是頁籤 4 的內容</div>
+                    </div>
+                </div>
+                <div class="btn_hover">
+                    <p class="code_title">做出燈箱效果</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content14" class="content"></code></pre>
+                    <p class="type">css</p>
+                    <pre><code id="css_content14" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content14" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <button id="openModal11">開啟燈箱</button>
+                    <button id="openModal12">開啟燈箱02</button>
+                    <div id="myModal03" class="modal">
+                        <div class="modal-body">
+                            <span id="closeModal03" class="close">&times;</span>
+                            <p>這是燈箱彈出視窗的內容！</p>
+                        </div>
+                    </div>
+                    <div id="myModal04" class="modal">
+                        <div class="modal-body">
+                            <span id="closeModal04" class="close">&times;</span>
+                            <p>這是燈箱彈出視窗的內容！</p>
+                            <img src="images/pic01.jpg" style="max-width: 100%;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-title">2026/11/3</div>
+        <div class="accordion-content">
+            <div class="dom01">
+                <div class="btn_hover">
+                    <p class="code_title">做出返回頂部按鈕</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content15" class="content"></code></pre>
+                    <p class="type">css</p>
+                    <pre><code id="css_content15" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content15" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <p style="text-align: center;">👉 往下捲動超過 200px，右下角就會出現 ↑ 按鈕</p>
+                </div>
+                <div class="btn_hover">
+                    <p class="code_title">文字輸入計算器</p>
+                    <p class="type">html</p>
+                    <pre><code id="html_content16" class="content"></code></pre>
+                    <p class="type">css</p>
+                    <pre><code id="css_content16" class="content"></code></pre>
+                    <p class="type">js</p>
+                    <pre><code id="js_content16" class="content"></code></pre>
+                    <p class="type">成果⬇️⬇️</p>
+                    <textarea id="userInput" placeholder="請輸入內容..."></textarea>
+                    <div>目前字數：<span id="charCount">0</span>/100</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="tab2" class="tab-content">
+        <h1 class="logo"><img src="images/pic02.png" class="git">git 、<img src="images/pic03.svg" class="git">github<br>
+            <a href="https://youtu.be/FKXRiAiQFiY?si=i2Z2WBEXGvv363qd" target="_blank"><img src="images/pic04.png"
+                    class="video" style="width: 45%; height: 45%; margin-top: 5px;"></a>
+        </h1>
+
+        <div style="justify-content: left;">
+            <form>
+                <ul class="ulcss">
+                    <li>git是什麼?
+                        <blockquote cite="https://git-scm.com">
+                            <p>Git 是一個免費開源的 分散式
+                                <span style="background-color:  yellow;">版本控制系統</span>，旨在快速且有效率地處理從小到大的各種專案。<br>
+                                Git速度極快，並且擁有龐大的 GUI、 託管服務和 命令列工俱生態系統。
+                            </p>
+                            <footer>—— <cite>Git</cite></footer>
+                        </blockquote>
+                    </li>
+                    <li>前置作業
+                        <ol>
+                            <li>首先要先安裝git:<a
+                                    href="https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe">點我下載2.56.1版</a>
+                            </li>
+                            <li>再安裝vs&nbsp;code:<a
+                                    href="https://code.visualstudio.com/thank-you?dv=win32arm64user&build=stable">點我下載windows版的vs&nbsp;code</a>
+                            </li>
+                        </ol>
+                    </li>
+                    <li>正式使用
+                        <ol>
+                            <li>檢查git版本
+                                <pre><code>git -v 或 git version</code></pre><img src="images/pic05.png"
+                                    class="git-add-code">
+                            </li>
+                            <li>儲存作者資訊
+                                <pre><code>git config --global user.name "使用者名稱"
+git config --global user.email "電子郵件"</code></pre>
+                            </li>
+                            <li>將資料夾轉成具有版本管理功能的git儲存庫
+                                <ul>
+                                    <li>需要執行git init的指令</li>
+                                    <li>執行完後會在當前資料夾出現一個隱藏的.git資料夾用來儲存變更的歷史，如果不慎把它刪除掉，所有的歷史及備分紀錄皆會消失</li>
+                                </ul>
+                                <pre><code>git init</code></pre>
+                            </li>
+                            <li>使用clear清除終端機的內容
+                                <pre><code>clear</code></pre>
+                            </li>
+                            <li>使用git status查看當前資料夾裡的檔案狀態
+                                <pre><code>git status</code></pre>
+                                <table>
+                                    <tr>
+                                        <th>狀態</th>
+                                        <th>意思</th>
+                                        <th>如何進入此狀態</th>
+                                        <th>VS Code 檔名旁標記</th>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Untracked(未追蹤)</td>
+                                        <td>新檔案，git還不認識</td>
+                                        <td>在已<code>git init</code>的資料夾新增檔案</td>
+                                        <td><strong>U</strong></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Unmodified(已追蹤，未修改)</td>
+                                        <td>git已追蹤，內容與最後一次相同</td>
+                                        <td><code>git commit</code>完成之後</td>
+                                        <td>無標記</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Modified(已修改)</td>
+                                        <td>已追蹤，內容改了但還沒<code>git add</code></td>
+                                        <td>編輯已提交的檔案</td>
+                                        <td>M</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Staged(已暫存)</td>
+                                        <td>已加入暫存區，等待提交</td>
+                                        <td><code>git add 檔名</code></td>
+                                        <td>新檔案顯示A，既有檔案顯示M</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Committed(已提交)</td>
+                                        <td>已寫入版本紀錄</td>
+                                        <td><code>git commit -m "提交摘要"</code></td>
+                                        <td>無標記(回到unmodified)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Deleted(已刪除)</td>
+                                        <td>已追蹤的檔案被刪除</td>
+                                        <td>刪除已提交的檔案</td>
+                                        <td>D</td>
+                                    </tr>
+
+                                </table>
+                            </li>
+                            <li>使用git add將檔案由未追蹤改為已追蹤<br>
+                                <pre><code>git add 檔名</code></pre>
+                                <img src="images/pic06.png" class="git-add-code">
+                            </li>
+                            <li>將當前檔案存成一個版本紀錄，並附上一句說明這次做了什麼
+                                <pre><code>git commit -m “簡短訊息”</code></pre>
+                                <img src="images/pic07.png" class="git-add-code">
+                            </li>
+                            <li>修改多個檔案並一次加入暫存區使用
+                                <ul>
+                                    <li><code>git add *.md</code>&nbsp;:&nbsp;表示將所有附檔名為.md的文件，加入暫存區</li>
+                                    <li><code>git add .</code>&nbsp;:&nbsp;表示提交所有有變更的檔案到暫存區</li>
+                                </ul>
+                            </li>
+                            <li>查看所有變更歷史
+                                <pre><code>git log</code></pre>
+                                <img src="images/pic08.png" class="git-add-code">
+                                <div style="display: flex; justify-content: center; align-items: center;">
+                                    <p style="display: inline-block;  border: outset 5px;">按Q可以離開log模式</p>
+                                </div>
+                            </li>
+                            <li>查看log模式簡單版(適合快速瀏覽歷史提交紀錄)
+                                <pre><code>git log --oneline</code></pre>
+                                <img src="images/pic09.png" class="git-add-code">
+                            </li>
+                            <li>還原至歷史的某版本
+                                <pre><code>git checkout 欲還原版本 --欲還原之檔名</code></pre>
+                                <img src="images/pic10.png" class="git-add-code">
+                            </li>
+                        </ol>
+                    </li>
+                </ul>
+            </form>
+        </div>
+    </div>
+    <div id="tab3" class="tab-content">
+        <div class="css-lab">display:&nbsp;
+            <select id="options">
+                <option value="block">block</option>
+                <option value="flex">flex</option>
+                <option value="inline-block">inline-block</option>
+                <option value="none">none</option>
+            </select>
+            <div id="demo-lab">
+                <div class="excss">選手1號</div>
+                <div class="excss">選手2號</div>
+                <div class="excss">選手3號</div>
+            </div>
+            <pre><code id="css-code"></code></pre>
+            <p id="introduce-lab"></p>
+        </div>
+    </div>
+
+    <div id="tab4" class="tab-content">這裡是頁籤 4 的內容</div>
+
+    <!-- 返回頂部按鈕：放在所有頁籤外面，每個頁籤都看得到 -->
+    <button id="backToTop">↑</button>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

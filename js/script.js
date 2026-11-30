@@ -1,0 +1,782 @@
+console.log("有載入js");
+let username = "";
+while (username === "") {
+  username = window.prompt("請輸入姓名:");
+  if (username === null)
+    username = "您好";
+  username = username.trim()// ⚠️trim() 刪掉首尾空白；若全是空白，刪完 username 會變成 ""，回到 while 檢查 username === "" 成立，就會再問一次
+}
+console.log(`hello ${username}`);
+// #showmessage 本身就是 <h1>，不用再包一層 <h1>；樣式寫在 style.css 的 #showmessage
+$("#showmessage").text(`${username}，歡迎來到李瑞勳的期末網頁！`)
+function showTime() {
+  document.getElementById("currentTime").textContent = new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" });
+}
+showTime();
+setInterval(showTime, 1000);
+//可以省去下面繁瑣的寫法，若沒有css就打""變成空字串就好
+function showCode(num, html, css, js) {
+  $("#html_content" + num).text(html);
+  $("#css_content" + num).text(css);
+  $("#js_content" + num).text(js);
+}
+$('.tab-btn').on('click', function () {
+  let targetTab = $(this).data('tab');
+  console.log(targetTab)
+  //移除當下標籤的屬性(移除active屬性)
+  $('.tab-btn').removeClass('active');
+  $('.tab-content').removeClass('active');
+  //加入activbe屬性到當下按的按鈕
+  $(this).addClass('active');
+  $('#' + targetTab).addClass('active');
+  $(window).scrollTop(0); //切換頁籤#bar就到最左邊，從頭開始
+});
+
+$('#btncc').mouseenter(function () {
+  $(this).removeClass('btnb1').addClass('btnb2')
+})
+$('#btncc').mouseleave(function () {
+  $(this).removeClass('btnb2').addClass('btnb1')
+})
+
+$('#html_content').text(`<button id="btncc" class="btnb1">Hover_me_to_change_color</button>`);
+$('#js_content').text(`$("#btncc").mouseenter(function(){
+    $(this).removeClass("btnb1").addClass("btnb2")
+})
+$("#btncc").mouseleave(function(){
+    $(this).removeClass("btnb2").addClass("btnb1")
+})`)
+$('#css_content').text(`.btnb1{
+    color: rgb(10, 13, 15);
+    background-color: aqua;
+}
+
+.btnb2{
+    color:white;
+    background-color: brown;
+}
+`)
+
+$('#html_content02').text(`<p id="currentTime"></p>
+<p id="Number"></p>`);
+$('#css_content02').text(`body{
+  padding: 25px;
+}
+.title {
+	color: #5C6AC4;
+}
+#Number{
+  font-weight: bold;
+  font-style: italic;
+}`);
+$('#js_content02').text(`function showTime() {
+  document.getElementById('currentTime').textContent =
+    new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" });
+  document.getElementById('Number').innerHTML = "M1309008";
+}
+showTime();
+setInterval(showTime, 1000);`)
+$('#scnum').text('M1309008')
+
+
+$('#html_content03').text(`<p id="currentTime"></p>
+<p id="Number"></p>`)
+$('#css_content03').text(`body{
+  padding: 25px;
+}
+.title {
+	color: #5C6AC4;
+}
+#Number{
+  font-weight: bold;
+  font-style: italic;
+}`)
+$('#js_content03').text(`
+function showTime() {
+	document.getElementById('currentTime').innerHTML = new Date().toUTCString();
+    document.getElementById("Number").innerHTML="M1309008";
+}
+
+showTime();
+setInterval(function () {
+	showTime();
+  const d = new Date();
+  let Number=document.getElementById("Number")
+  let minutes = d.getMinutes();
+  if (minutes%2==0){
+    Number.style.color="white" 
+    Number.style.backgroundColor="green"
+  }
+  else{
+    Number.style.color="black"
+    Number.style.backgroundColor="yellow"
+  }
+}, 1000)`);
+
+function showTimebox() {
+  document.getElementById('scnum02').innerHTML = new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" });
+}
+
+showTimebox();
+setInterval(function () {
+  showTimebox();
+  const d = new Date();
+  let timeBox = document.getElementById("scnum02")
+  let minutes = d.getMinutes();
+  if (minutes % 2 == 0) {
+    timeBox.style.color = "white"
+    timeBox.style.backgroundColor = "green"
+  }
+  else {
+    timeBox.style.color = "black"
+    timeBox.style.backgroundColor = "yellow"
+  }
+}, 1000);
+
+$('.accordion-title').on('click', function () {
+  $(this).next('.accordion-content').slideToggle();
+});
+
+$("#html_content04").text(`
+<button id="myBtn">Try it</button>
+<button id="myBtn02">Try it again</button>
+<p id="demo02"></p>
+<p id="demo"></p>`);
+$("#js_content04").text(`const element = document.getElementById("myBtn");
+element.addEventListener("click", myFunction);
+function myFunction(){
+    if (document.getElementById("demo").innerHTML == ""){
+    document.getElementById("demo").innerHTML = "Hello World";}
+    else{
+    document.getElementById("demo").innerHTML = "";}
+}
+
+const element02 = document.getElementById("myBtn02");
+element02.addEventListener("click", myFunction02);
+function myFunction02() {
+    if (document.getElementById("demo02").innerHTML == ""){
+    document.getElementById("demo02").innerHTML = "Hello From The Other Side";}
+    else{
+    document.getElementById("demo02").innerHTML = "";}
+}`);
+const element = document.getElementById("myBtn");
+element.addEventListener("click", myFunction);
+function myFunction() {
+  if (document.getElementById("demo").innerHTML == "") {
+    document.getElementById("demo").innerHTML = "Hello World";
+  }
+  else {
+    document.getElementById("demo").innerHTML = "";
+  }
+}
+
+const element02 = document.getElementById("myBtn02");
+element02.addEventListener("click", myFunction02);
+
+function myFunction02() {
+  if (document.getElementById("demo02").innerHTML == "") {
+    document.getElementById("demo02").innerHTML = "Hello From The Other Side";
+  }
+  else {
+    document.getElementById("demo02").innerHTML = "";
+  }
+}
+
+$('#openModal').on('click', function () {
+  $('#myModal').fadeIn();
+});
+
+$('#closeModal, #myModal').on('click', function (e) {
+  if (e.target === this) {
+    $('#myModal').fadeOut();
+  }
+});
+
+
+
+$('#html_content05').text(`<p id="myid"></p>`)
+$('#js_content05').text(`$('#myid').text('M1309008')`)
+$("#myid").text("M1309008")
+
+
+$("#demo03").text("M1309008")
+$('#html_content06').text(`<p id="demo03"></p>
+<button id="btn1">按我轉文字</button>`)
+let elemt = document.getElementById("btn1");
+function myfunc02() {
+  if ($("#demo03").text() == 'M1309008') {
+    $("#demo03").text('不要問我從哪裡來')
+  }
+  else {
+    $("#demo03").text('M1309008')
+  }
+}
+elemt.addEventListener("click", myfunc02);
+
+$('#js_content06').text(`$("#demo03").text("M1309008")
+let elemt = document.getElementById("btn1");
+function myfunc02(){
+  if ($("#demo03").text() == 'M1309008'){
+  $("#demo03").text('不要問我從哪裡來')}
+ else{
+  $("#demo03").text('M1309008')
+}
+}
+elemt.addEventListener("click",myfunc02);`)
+
+
+$("#html_content07").text(`<p id="demo07-1"></p>
+<div id="demo07-2"></div>`)
+$("#js_content07").text(`$("#demo07-1").text("M1309008")
+$("#demo07-2").html(\`<h1>這是html的< h1 >標籤</h1>\`)
+// ⚠️ .html()裡的反引號是用"\\"來跳脫反引號的功能(結束標籤)`)
+$("#demo07-1").text("M1309008")
+$("#demo07-2").html(`<h1>這是html的< h1 >標籤</h1>`)
+
+
+$("#html_content08").text(`<button id="btn08">Hover Me</button>`);
+$('#js_content08').text(`$("#btn08").mouseenter(function(){
+  $(this).css('backgroundColor','red');
+})
+$("#btn08").mouseleave(function(){
+  $(this).css('backgroundColor','aliceblue')
+})`);
+$("#btn08").mouseenter(function () {
+  $(this).css('backgroundColor', 'red');
+})
+$("#btn08").mouseleave(function () {
+  $(this).css('backgroundColor', 'aliceblue')
+})
+
+
+$("#html_content09").text(`<div style="text-align: center;">
+  <button id="btn09">Press this button plz</button></div>`);
+$("#js_content09").text(`//點按鈕淡入淡出
+  $("#btn09").on('click',function(){
+  $(this).fadeOut(5000);
+  $(this).fadeIn(10000);
+})`)
+$("#btn09").on('click', function () {
+  $(this).fadeOut(5000);
+  $(this).fadeIn(10000);
+})
+
+$("#html_content10").text(`<button id="btn10">普通隱藏</button>
+<button id="btn11">toggle隱藏</button>
+<button id="btn12">改變文字樣式</button>
+<p id="news">選戰倒數！民進黨台北市長候選人沈伯洋今（11/15）
+晚在關渡宮前河岸廣場進行宣講，現場晚間9點11分，喊出已超過10萬人 、42艘洋流號。
+身兼黨主席總統賴清德大讚，海陸大會師，人山人海，創下歷史紀錄，規模更勝於任何一場總統大選，連世界都讚嘆台灣。
+賴清德致詞就提到，今天是沈伯洋跟沈夫人曾心慧結婚紀念日。
+先用熱情掌聲祝賀他們結婚紀念日快樂，感謝曾心慧把心愛的老公獻出來，
+也感謝沈伯洋在結婚紀念日跟大家一起度過。</p>
+`)
+$("#css_content10").text(`#news{
+    color: darkgoldenrod;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}`)
+$("#js_content10").text(`
+  let count = 0
+$("#btn10").on("click",function(){
+    count++
+    if (count % 2 == 0){
+      $("#news").fadeIn(1000);
+      $(this).text("普通隱藏");   // 顯示文章時，按鈕改回「普通隱藏」
+    }
+    else{
+      $("#news").fadeOut(1000);
+      $(this).text("展開文章");
+    }
+});
+
+$('#btn11').on('click',function(){
+  const $btn = $(this);
+  $('#news').toggle('slow', function(){   // 速度與 easing 要分開寫；動畫結束後再判斷文字
+    $btn.text($(this).is(':visible') ? 'toggle隱藏' : 'toggle展開文章');
+  });
+});
+
+let count02 = 0
+$("#btn12").on('click',function(){
+  count02++
+  if (count02 % 2==0){
+    $("#news").removeClass("news02");
+  }
+  else{
+    $("#news").addClass("news02");
+  };
+  
+})
+`);
+let count = 0
+$("#btn10").on("click", function () {
+  count++
+  if (count % 2 == 0) {
+    $("#news").fadeIn(1000);
+    $(this).text("普通隱藏");   // 顯示文章時，按鈕改回「普通隱藏」
+  }
+  else {
+    $("#news").fadeOut(1000);
+    $(this).text("展開文章");
+  }
+});
+
+$('#btn11').on('click', function () {
+  const $btn = $(this);
+  $('#news').toggle('slow', function () {   // 速度與 easing 要分開寫；動畫結束後再判斷文字
+    $btn.text($(this).is(':visible') ? 'toggle隱藏' : 'toggle展開文章');
+  });
+});
+
+let count02 = 0
+$("#btn12").on('click', function () {
+  count02++
+  if (count02 % 2 == 0) {
+    $("#news").removeClass("news02");
+  }
+  else {
+    $("#news").addClass("news02");
+  };
+
+})
+
+$("#html_content11").text(`<div style="text-align: center;">
+  <button id="btn13">點擊切換樣式</button></div>`)
+$("#css_content11").text(`.btn-active {
+ background-color: #4CAF50;
+ color: white;
+ border: none;
+ padding: 10px 20px;
+ border-radius: 5px;
+}`)
+$(`#js_content11`).text(`$('#btn13').on('click', function() {
+    $(this).toggleClass('btn-active');
+    if ($(this).hasClass('btn-active')) {
+    $(this).text('已啟用狀態');
+    } else {
+    $(this).text('點擊切換樣式');
+    }
+});`)
+$('#btn13').on('click', function () {
+  $(this).toggleClass('btn-active');
+  if ($(this).hasClass('btn-active')) {
+    $(this).text('已啟用狀態');
+  } else {
+    $(this).text('點擊切換樣式');
+  }
+});
+
+$("#html_content12").text(`<div class="accordion-item">
+    <div class="accordion-title">常見問題：如何使用 slideToggle？</div>
+    <div class="accordion-content">slideToggle() 可以自動根據當前狀態切
+    換展開與收合動畫。</div>
+    </div>`);
+$(`#css_content12`).text(`.accordion-title {
+background-color: #f1f1f1;
+padding: 12px;
+cursor: pointer;
+font-weight: bold;
+}
+.accordion-content {
+display: none;
+padding: 12px;
+border: 1px solid #f1f1f1;
+}`);
+$(`#js_content12`).text(`$('.accordion-title').on('click', function() {
+$(this).next('.accordion-content').slideToggle();
+});`);
+$('.accordion-title02').on('click', function () {
+  $(this).next('.accordion-content02').slideToggle();
+});
+
+
+$("#html_content13").text(`<div class="tab-buttons">
+        <button class="tab-btn02 active" data-tab="tab10">頁籤 1</button>
+        <button class="tab-btn02" data-tab="tab20">頁籤 2</button>
+        <button class="tab-btn02" data-tab="tab30">頁籤 3</button>
+        <button class="tab-btn02" data-tab="tab40">頁籤 4</button>
+</div>
+<div class="tab-container">
+    <div id="tab10" class="tab-content02 active">這裡是頁籤 1 的內容</div>
+    <div id="tab20" class="tab-content02">這裡是頁籤 2 的內容</div>
+    <div id="tab30" class="tab-content02">這裡是頁籤 3 的內容</div>
+    <div id="tab40" class="tab-content02">這裡是頁籤 4 的內容</div>
+</div>`)
+$("#css_content13").text(`.tab-btn02.active {
+ background-color: white;
+ color: black;
+}
+.tab-content02 {
+ display: none;
+ padding: 15px;
+ margin-top: 5px;
+}
+.tab-content02.active {
+ display: block;
+}`)
+$("#js_content13").text(`$('.tab-btn02').on('click', function() {
+ let targetTab = $(this).data('tab');
+    console.log(targetTab)
+    //移除當下標籤的屬性(移除active屬性)
+ $('.tab-btn02').removeClass('active');
+ $('.tab-content02').removeClass('active');
+    //加入active屬性到當下按的按鈕
+ $(this).addClass('active');
+ $('#' + targetTab).addClass('active');
+});`)
+$('.tab-btn02').on('click', function () {
+  let targetTab = $(this).data('tab');
+  console.log(targetTab)
+  //移除當下標籤的屬性(移除active屬性)
+  $('.tab-btn02').removeClass('active');
+  $('.tab-content02').removeClass('active');
+  //加入activbe屬性到當下按的按鈕
+  $(this).addClass('active');
+  $('#' + targetTab).addClass('active');
+});
+
+
+
+$("#html_content14").text(`<button id="openModal11">開啟燈箱</button>
+    <button id="openModal12">開啟燈箱02</button>
+    <div id="myModal03" class="modal">
+        <div class="modal-body">
+            <span id="closeModal03" class="close">&times;</span>
+            <p>這是燈箱彈出視窗的內容！</p>
+        </div>
+    </div>
+    <div id="myModal04" class="modal">
+        <div class="modal-body">
+            <span id="closeModal04" class="close">&times;</span>
+            <p>這是燈箱彈出視窗的內容！</p>
+            <img src="images/pic01.jpg" style="max-width: 100%;">
+        </div>
+    </div>`);
+$("#css_content14").text(`.modal {
+ display: none;
+ position: fixed;
+ top: 0; left: 0;
+ width: 100%; height: 100%;
+ background-color: rgba(0,0,0,0.5);
+}
+.modal-body {
+ background-color: #fff;
+ margin: 15% auto;
+ padding: 20px;
+ width: 300px;
+ position: relative;
+ border-radius: 8px;
+}
+.close {
+ position: absolute;
+ right: 10px; top: 5px;
+ font-size: 20px;
+ cursor: pointer;
+}`);
+$("#js_content14").text(`$('#openModal11').on('click', function() {
+    $('#myModal03').fadeIn();
+});
+
+$('#closeModal03, #myModal03').on('click', function(e) {
+    if (e.target === this) {
+        $('#myModal03').fadeOut();
+    }
+});
+
+$('#openModal12').on('click', function() {
+    $('#myModal04').fadeIn();
+});
+
+$('#closeModal04, #myModal04').on('click', function(e) {
+    if (e.target === this) {
+        $('#myModal04').fadeOut();
+    }
+});`);
+$('#openModal11').on('click', function () {
+  $('#myModal03').fadeIn();
+});
+
+$('#closeModal03, #myModal03').on('click', function (e) {
+  if (e.target === this) {
+    $('#myModal03').fadeOut();
+  }
+});
+
+$('#openModal12').on('click', function () {
+  $('#myModal04').fadeIn();
+});
+
+$('#closeModal04, #myModal04').on('click', function (e) {
+  if (e.target === this) {
+    $('#myModal04').fadeOut();
+  }
+});
+
+
+// ===== 2026/11/3 返回頂部按鈕：顯示給人複製的範例碼 =====
+$('#html_content15').text(`<p class="arc">Lorem ipsum dolor sit amet consectetur adipisicing elit.<br>
+Corporis recusandae quae quos natus asperiores libero,<br>
+sequi porro reiciendis nisi voluptates error eligendi<br>
+dignissimos modi sit assumenda autem? Corporis minima,<br>
+eveniet distinctio quod asperiores quam rem! Et eos enim <br>
+eveniet distinctio quod asperiores quam rem! Et eos enim <br>
+nulla, quis sint ad harum, expedita laborum, alias excepturi <br>
+aliquid. Itaque quidem eaque deleniti sed consectetur voluptatem,<br>
+explicabo eius quam aut. Magnam, accusantium error sint porro <br>
+consectetur saepe, tempora non iste, ad atque quasi. <br>
+Voluptates repellat eveniet voluptatum pariatur corporis <br>
+saepe consequatur porro veritatis necessitatibus sunt recusandae<br>
+alias libero magnam nemo, laudantium omnis veniam sequi deleniti!<br>
+Similique ut repellat suscipit minima at?</p>
+<button id="backToTop">↑</button>`);
+$('#css_content15').text(`#backToTop {
+ display: none;          /* 一開始先隱藏，捲動超過 200px 才由 JS 淡入 */
+ position: fixed;
+ bottom: 20px;
+ right: 20px;
+ padding: 10px 15px;
+ background-color: #333;
+ color: #fff;
+ border: none;
+ border-radius: 50%;
+ cursor: pointer;
+}
+.arc{
+    font-size: 50px;
+}`);
+$('#js_content15').text(`$(window).on('scroll', function() {
+ if ($(this).scrollTop() > 200) {
+ $('#backToTop').fadeIn();
+ } else {
+ $('#backToTop').fadeOut();
+ }
+});
+$('#backToTop').on('click', function() {
+ $('html, body').animate({ scrollTop: 0 }, 500);
+});`);
+
+// 2026/11/3 返回頂部按鈕：頁面上實際運作的程式碼
+$(window).on('scroll', function () {
+
+  //console.log('已捲動', $(window).scrollTop());
+  //console.log('innerhright', $(window).innerHeight());
+  //console.log('doc_height', $(document).height());
+
+  let scrolled = $(window).scrollTop();
+  let windowheight = $(window).innerHeight();
+  let doc_height = $(document).height();
+  let percent = scrolled / (doc_height - windowheight) * 100;
+  //console.log(percent);
+  $('#bar').css('width', percent + '%');
+
+  if (scrolled + windowheight >= doc_height - 300) {
+    $('#backToTop').fadeIn();
+  } else {
+    $('#backToTop').fadeOut();
+  }
+});
+$('#backToTop').on('click', function () {
+  $('html, body').animate({ scrollTop: 0 }, 500);
+});
+
+$("#html_content16").text(`<textarea id="userInput" placeholder="請輸入內容..."></textarea>
+<div>目前字數：<span id="charCount">0</span>/100</div>`)
+$("#css_content16").text(`textarea {
+width: 100%;
+height: 80px;
+padding: 8px;
+}
+.limit-exceeded {
+color: red;
+font-weight: bold;
+}`);
+$("#js_content16").text(`$('#userInput').on('input', function() {
+    let len = $(this).val().length;
+$('#charCount').text(len);
+    if (len > 100) {
+$('#charCount').addClass('limit-exceeded');
+    }   
+    else {
+$('#charCount').removeClass('limit-exceeded');
+    }
+    });`)
+
+$('#userInput').on('input', function () {
+  let len = $(this).val().length;
+  $('#charCount').text(len);
+  if (len > 100) {
+    $('#charCount').addClass('limit-exceeded');
+  }
+  else {
+    $('#charCount').removeClass('limit-exceeded');
+  }
+});
+
+$(`pre`).append('<button class="copy-btn">複製</button>');
+$('.copy-btn').on('click', function () {
+  let btn = $(this);
+  btn.text("已複製");
+  navigator.clipboard.writeText(btn.siblings('code').text());
+  setTimeout(function () {
+    btn.text('複製')
+  }, 1500);
+});
+$(".bar02-child").each(function () {
+  let completed = $(this).data("completed");
+  let whole = $(this).data("whole");
+  let percent = completed / whole * 100;
+  let item = $(this);
+  setTimeout(function () {
+    item.find(".inner").css("width", percent + "%");
+  }, 150);
+  $(this).find(".bar02-text").text("已上" + completed + "堂");
+});
+$("#options").on("change", function () {
+  let value = $(this).val();
+  $("#demo-lab").css("display", value);
+  if ( value === "flex" ) {
+    $(".excss").css("display", "block");
+} else {
+    $(".excss").css("display", value);
+}
+  $("#css-code").text(`#demo-lab { display: ${value}; }`);
+  switch (value) {
+    case "block":
+      $("#introduce-lab").html(`<h2 style='background-color: gray; padding-left: 5px; color: white'>特性</h2>
+        <ul><li>block會將元素<span style='color: red;'>垂直排列</span></li>
+            <li>一個元素就佔一排的空間</li>
+            <li>改變寬高的方式<code>width: 200px;</code></li>
+            <li>水平對齊
+              <ol>
+                  <li>居左對齊:<code>margin-right: auto;</code></li>
+                  <li>居中對齊:<code>margin-left: auto;</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>margin-right: auto;</code></li>
+                  <li>居右對齊:<code>margin-left: auto;</code></li>
+              </ol></li>
+        </ul>
+        <ul><li>垂直對齊</li>
+              <ol><li>靠上:<code>預設</code></li>
+              <li>居中:<code>align-content: center;</code></li>
+              <li>靠下:<code>align-content: end;</code></li>
+              <li>寫在哪:垂直對齊寫<span style='color: red'>外層容器(要有高度)</span> <span style='color:black'>；</span>水平對齊寫在<span style="color: red;">子元素(要有width）</span></li></ol></li></ul>`);
+      break;
+    case "flex":
+      $('#introduce-lab').html(`<h2 style='background-color: gray; padding-left: 5px; color: white'>特性</h2>
+        <ul><li>flex預設元素<span style='color: red;'>水平排列</span></li>
+            <li>空間不夠預設縮小，不換行</li>
+            <li>改變寬高的方式<code>width: 200px;</code></li>
+            <li>水平對齊
+              <ol>
+                  <li>居左對齊:<code>justify-content: flex-start;</code></li>
+                  <li>居中對齊:<code>justify-content: center;</code></li>
+                  <li>居右對齊:<code>justify-content: flex-end;</code></li>
+              </ol></li>
+        </ul>
+        <ul><li>垂直對齊
+              <ol>
+                <li>靠上:<code>align-items: flex-start;</code></li>
+                <li>居中:<code>align-items: center;</code></li>
+                <li>靠下:<code>align-items: flex-end;</code></li>
+                <li>寫在哪:<span style="color: red;">外層容器</span></li>
+              </ol></li></ul>`);
+        break;
+    case "inline-block":
+      $('#introduce-lab').html(`<h2 style='background-color: gray; padding-left: 5px; color: white'>特性</h2>
+        <ul><li>元素<span style='color: red;'>水平排列</span></li>
+            <li>空間不夠整盒換行</li>
+            <li>改變寬的方式<code>width: 200px;</code> &nbsp;改變高的方式<code>height: 100px;</code></li>
+            <li>水平對齊
+              <ol>
+                  <li>居左對齊:<code>text-align: left;</code></li>
+                  <li>居中對齊:<code>text-align: center;</code></li>
+                  <li>居右對齊:<code>text-align: right;</code></li>
+              </ol></li>
+        </ul>
+        <ul><li>垂直對齊
+              <ol>
+                <li>靠上:<code>vertical-align: top;</code></li>
+                <li>居中:<code>vertical-align: middle;</code></li>
+                <li>靠下:<code>vertical-align: bottom;</code></li>
+                <li>寫在哪:<code> text-align </code>寫在<span style="color: red">外層容器</span>，<code> vertical-align </code> 寫在<span style="color: red">自己</span></li>
+              </ol></li></ul>`);
+        break;
+    case "none":
+      $('#introduce-lab').html(`<h2 style='background-color: gray; padding-left: 5px; color: white'>特性</h2>
+        <ul><li>元素是<span style='color: red;'>隱藏</span>的</li>
+            <li>看不見元素也不占空間</li>
+            <li>改變寬高也看不出來</li>
+            <li>display: none、visibility: hidden與opacity:0的差別</li></ul>
+            <table>
+                <tr>
+                  <th>比較項目</th>
+                  <th>display: none</th>
+                  <th>visibility: hidden</th>
+                  <th>opacity: 0</th>
+                </tr>
+                <tr>
+                  <td>看得見嗎?</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                </tr>
+                <tr>
+                    <td>佔空間嗎?</td>
+                    <td>❌</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                  <td>能被點擊嗎?</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                  <td>✅</td>
+                </tr>
+                <tr>
+                  <td>子元素能單獨顯示嗎?</td>
+                  <td>❌</td>
+                  <td>✅(子元素設 visibility: visible）</td>
+                  <td>❌</td>
+                </tr>
+                <tr>
+                  <td>螢幕閱讀器讀得到嗎?</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                  <td>✅</td>
+                </tr>
+                <tr>
+                  <td>js量得到寬高嗎?</td>
+                  <td>❌(量到0)</td>
+                  <td>✅</td>
+                  <td>✅</td>
+                </tr>   
+            </table>
+        `);
+        break;
+  }
+});
+$("#options").trigger("change");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
