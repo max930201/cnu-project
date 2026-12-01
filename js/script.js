@@ -45,13 +45,16 @@ function updateThemeText() {
     $("#toggleTheme").text("切換深色主題");
   }
 }
+
+if (localStorage.getItem("theme") === "dark") {
+  $("body").addClass("dark");
+}
 updateThemeText();
 $("#toggleTheme").on("click",function () {
   $("body").toggleClass("dark");
+  localStorage.setItem("theme", $("body").hasClass("dark") ? "dark" : "light");
   updateThemeText();
 });
-
-
 $('#html_content').text(`<button id="btncc" class="btnb1">Hover_me_to_change_color</button>`);
 $('#js_content').text(`$("#btncc").mouseenter(function(){
     $(this).removeClass("btnb1").addClass("btnb2")
