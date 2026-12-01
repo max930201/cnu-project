@@ -1,5 +1,7 @@
 body{
     margin: 0px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 .title{
     display: flex;
@@ -391,4 +393,12 @@ pre{
 }
 #introduce-lab ul{
     margin-bottom: 5px;
+}
+:root{
+    --bg-color: white;
+    --text-color: black;
+}
+.dark{
+    --bg-color: black;
+    --text-color: white;
 }

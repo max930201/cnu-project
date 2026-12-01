@@ -38,6 +38,18 @@ $('#btncc').mouseenter(function () {
 $('#btncc').mouseleave(function () {
   $(this).removeClass('btnb2').addClass('btnb1')
 })
+function changebackgroundColor() {
+  if ($("body").hasClass("dark")) {
+    $("#toggleTheme").text("切換淺色主題");
+  } else { 
+    $("#toggleTheme").text("切換深色主題");
+  }
+}
+$("#toggleTheme").on("click",function () {
+  $("body").toggleClass("dark");
+  changebackgroundColor();
+});
+
 
 $('#html_content').text(`<button id="btncc" class="btnb1">Hover_me_to_change_color</button>`);
 $('#js_content').text(`$("#btncc").mouseenter(function(){
