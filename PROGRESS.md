@@ -7,6 +7,20 @@
 - 範圍：前後端都要，Express + SQLite，本機執行即可，不部署
 - npm 套件名：`finalfile`（資料夾名稱是中文，不能當套件名）
 
+## 計畫調整（2026-12-01，使用者決定）
+- **不搬檔案**：舊網站的 `index.html`、`css/`、`js/`、`images/` 留在根目錄，不放進 `public/`
+- 因此 `express.static` 不能直接指向根目錄（會洩漏 `index.js`、`package.json`、`data.db`）；改成**只開放**：`/` → `index.html`（`res.sendFile`）、`/css`、`/js`、`/images` 三個資料夾
+- 留言板放在 **#tab4（資管實務專題）**，改寫進現有的 `index.html`、`js/script.js`、`css/style.css`
+- 手冊步驟處理：
+  - 步驟 2：略過（網站已有導覽列與頁籤），只需確認 jQuery 載入順序
+  - 步驟 3 深色模式：**要做**
+  - 步驟 4 時鐘：略過（#tab1 期中練習已有）
+  - 步驟 5 頁籤與手風琴、步驟 7 燈箱、步驟 8 回頂部：已完成，略過
+  - 步驟 6 輪播：暫不做（使用者未提及）；步驟 8 的工具提示暫不做
+  - 步驟 9、10（後端 API、SQLite、留言板串接）、步驟 11 總驗收：**必做**
+- 新順序：步驟 1b（改寫 index.js 的路由）→ 步驟 3 深色模式 → 步驟 9 → 步驟 10 → 步驟 11
+- 刪除或忽略 `public/`（內容只是步驟 1 的測試頁）
+
 ## 完成步驟
 | 步驟 | 日期 | 狀態 |
 |---|---|---|
@@ -20,7 +34,7 @@
 - 步驟 1：`require express` 少括號和引號；`const app = express` 少括號；`app.use(require("path"))`、只寫 `path.join(...)` 都漏了層次；看到 `Cannot GET /` 不知道原因，經引導理解「沒告訴 Express 倉庫在哪」；`--name` 無效是我（引導者）給錯的提示
 
 ## 下一步
-步驟 2：HTML 骨架與 CSS 版面（導覽列、首頁區、技術區、照片區、留言區；CSS 變數；375px 無水平捲軸；jQuery 與 main.js 皆用 `defer`，jQuery 在前）
+步驟 1b：讓 Express 提供「根目錄的舊網站」，只開放首頁與 css / js / images 三個資料夾（用到 `app.get("/")`、`res.sendFile`、多個 `express.static`）
 
 ## 提醒
 - 每步完成後做一次 git commit
