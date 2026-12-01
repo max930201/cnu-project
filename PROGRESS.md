@@ -27,14 +27,19 @@
 | 0 準備 | 2026-11-30 | ✅ `.gitignore`（`node_modules/`、`data.db`）、`package.json`、第一次 commit `5cb5fe1` |
 | 1 Express 靜態網站 | 2026-12-01 | ✅ `index.js`（`express.static`、`path.join`、`app.listen`）、`public/index.html`、`npm start` 可啟動、瀏覽器看得到頁面；理解題三題皆過（靜態檔案＝固定現成檔案、路由＝程式現場決定內容） |
 
+| 1b 提供外面的舊網站 | 2026-12-01 | ✅ `app.use("/css"|"/js"|"/images", express.static(...))` 只開放三個資料夾；`app.get("/")` + `res.sendFile` 回傳根目錄 `index.html`；已刪除 `public` 那行；實測 `/index.js` 為 `Cannot GET`（未洩漏）；理解題過：`express.static` 指向根目錄會把後台檔案全洩漏 |
+
 ## 卡關點紀錄
 - 步驟 0：`npm init -y` 因資料夾名稱含中文報 `Invalid name`；`--name=` 無效；改用不加 `-y` 的互動式 `npm init` 並手動輸入名稱成功
 - 步驟 0：`.gitignore` 第一次把說明文字當成內容寫進去；`data.db/` 結尾多了 `/`（`/` 只用在資料夾）
 
 - 步驟 1：`require express` 少括號和引號；`const app = express` 少括號；`app.use(require("path"))`、只寫 `path.join(...)` 都漏了層次；看到 `Cannot GET /` 不知道原因，經引導理解「沒告訴 Express 倉庫在哪」；`--name` 無效是我（引導者）給錯的提示
 
+- 步驟 1b：`express.static` 的第二個參數要的是「資料夾」，不是檔案、也不能填空字串（空字串 = 整個根目錄，會洩漏後台）；在 `public/` 建了空的 `css/style.css`，因 Express 先找先回傳而蓋住真正的 CSS；改了 `index.js` 沒重啟，看到舊結果；把「靜態檔案 / 路由」的對應答反（`express.static`＝靜態，`app.get`＝路由）
+
 ## 下一步
-步驟 1b：讓 Express 提供「根目錄的舊網站」，只開放首頁與 css / js / images 三個資料夾（用到 `app.get("/")`、`res.sendFile`、多個 `express.static`）
+1. 先做 git commit（步驟 1b）。`public/` 資料夾現已用不到，可自行刪除
+2. 步驟 3：深色模式（`toggleClass`、CSS 變數、`localStorage`），改寫進現有的 `index.html`、`css/style.css`、`js/script.js`
 
 ## 提醒
 - 每步完成後做一次 git commit
