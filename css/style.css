@@ -8,6 +8,8 @@
     --quote-border:#37352f;
     --quote-text:black;
     --code-bg-color: black;
+    --git-intro-text: #090909;
+    --download-link-color: #0e0e0e;
 }
 .dark{
     --bg-color: black;
