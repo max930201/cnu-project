@@ -74,7 +74,7 @@ $('#css_content').text(`.btnb1{
 `)
 
 $('#html_content02').text(`<p id="currentTime"></p>
-<p id="Number"></p>`);
+ <p id="Number"></p>`);
 $('#css_content02').text(`body{
   padding: 25px;
 }

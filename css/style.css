@@ -1,3 +1,28 @@
+:root{
+    --bg-color: white;
+    --text-color: black;
+    --accordion-titlebg: #f1f1f1;
+    --header-bg:rgba(11, 11, 11, 0.88);
+    --code_titlebg:white;
+    --modal-bg:#fff;
+    --quote-border:#37352f;
+    --quote-text:black;
+    --code-bg-color: black;
+}
+.dark{
+    --bg-color: black;
+    --text-color: white;
+    --accordion-titlebg: #5b5b5b;
+    --header-bg:#1f2937;
+    --code_titlebg:rgb(118, 115, 115);
+    --modal-bg: #333;
+    --quote-border:#c57936;
+    --quote-text:white;
+    --git-intro-text: #7d7a78;
+    --download-link-color: #73bcdb;
+    --code-bg-color: rgb(64, 64, 64);
+}
+
 body{
     margin: 0px;
     background-color: var(--bg-color);
@@ -34,7 +59,7 @@ header{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: rgba(11, 11, 11, 0.88);
+    background-color: var(--header-bg);
     height: 50px;
     color: white;
     font-weight: bold;
@@ -107,7 +132,7 @@ header{
 
 pre{
     overflow-x: auto;
-    background-color: black;
+    background-color: var(--code-bg-color);
     color: white;
     padding: 10px;
 }
@@ -141,12 +166,14 @@ pre{
 }
 
 .code_title{
+    background-color: var(--code_titlebg);
+    color: var(--text-color);
     text-align: center; 
     border: outset 5px;
 }
 
 .accordion-title {
-background-color: #f1f1f1;
+background-color: var(--accordion-titlebg);
 padding: 12px;
 margin: 20px;
 cursor: pointer;
@@ -166,7 +193,7 @@ border: 1px solid #f1f1f1;
  background-color: rgba(0,0,0,0.5);
 }
 .modal-body {
- background-color: #fff;
+ background-color: var(--modal-bg);
  margin: 15% auto;
  padding: 20px;
  width: 400px;
@@ -213,7 +240,8 @@ border: 1px solid #f1f1f1;
  border-radius: 5px;
 }
 .accordion-title02 {
-background-color: #f1f1f1;
+    color: var(--text-color);
+background-color: var(--accordion-titlebg);
 padding: 12px;
 cursor: pointer;
 font-weight: bold;
@@ -262,6 +290,9 @@ font-weight: bold;
 .logo{
     text-align: center;
 }
+#git-intro{
+    color: var(--git-intro-text);
+}
 .git{
     width: 50px;
     height: auto;
@@ -279,9 +310,9 @@ font-weight: bold;
 #tab2 blockquote {
   margin: 1px 0;
   padding: 0.2em 0 0.2em 1em;
-  border-left: 3px solid #37352f;  
+  border-left: 3px solid var(--quote-border);  
   font-size: 1.1em;
-  color: #37352f;
+  color: var(--text-color);
 }
 #tab2 blockquote p {
   margin: 0;
@@ -298,11 +329,12 @@ font-weight: bold;
     font-size: 18px;
 }
 code{
-    background-color: black;
+    background-color:  var(--code-bg-color);
     color: white;
     font-size: 20px;
     margin-right: 2px;
     margin-left: 2px;
+    padding:5px 0 0 5px;
 }
 #tab2 table{
     width: 100%;
@@ -351,7 +383,8 @@ pre{
     background-color: gray;
     height: 20px;
     border-radius: 10px;
-    margin-bottom: 5px;
+    margin-bottom: 7px;
+    margin-top: 7px;
 }
 .inner{
     background-color: burlywood;
@@ -377,6 +410,7 @@ pre{
 #demo-lab{
     border: outset;
     background-color: rgb(230, 52, 8);
+    margin-top: 20px;
 }
 #introduce-lab code{ padding-left: 2px; }
 #introduce-lab table, #introduce-lab th, #introduce-lab td{
@@ -394,11 +428,8 @@ pre{
 #introduce-lab ul{
     margin-bottom: 5px;
 }
-:root{
-    --bg-color: white;
-    --text-color: black;
-}
-.dark{
-    --bg-color: black;
-    --text-color: white;
+.download-link{
+    color: var(--download-link-color);
+    padding: 2px 5px 4px 5px;
+    text-decoration: underline none;
 }
