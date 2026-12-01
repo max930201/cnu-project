@@ -38,16 +38,17 @@ $('#btncc').mouseenter(function () {
 $('#btncc').mouseleave(function () {
   $(this).removeClass('btnb2').addClass('btnb1')
 })
-function changebackgroundColor() {
+function updateThemeText() {
   if ($("body").hasClass("dark")) {
     $("#toggleTheme").text("切換淺色主題");
   } else { 
     $("#toggleTheme").text("切換深色主題");
   }
 }
+updateThemeText();
 $("#toggleTheme").on("click",function () {
   $("body").toggleClass("dark");
-  changebackgroundColor();
+  updateThemeText();
 });
 
 
