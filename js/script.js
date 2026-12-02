@@ -771,28 +771,60 @@ $("#options").on("change", function () {
 });
 $("#options").trigger("change");
 
+$("#msg-name").on("input", function(){ 
+  const word_count = $("#msg-name").val().length;
+  $("#name-count").text(word_count + "/20");
+ });
 
+$("#msg-content").on("input", function(){ 
+  const word_count = $("#msg-content").val().length;
+  $("#content-count").text(word_count + "/100");
+ });
 
+function renderMessages(messages){
+  $("#msg-list").empty();
+  for (let i = 0; i < messages.length; i++) {
+    const m = messages[i];
+    const item = $("<div>").addClass("msg-item");
+    const title = $("<strong>").text(m.name);
+    const content = $("<p>").text(m.content);
+    const time = $("<small>").text(m.created_at);
+    item.append(title, content, time);
+    $("#msg-list").append(item);
+  }
+}
 
+ function loadMessages(){
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", "/api/messages");
+  xhr.onload = function(){
+    if (xhr.status === 200){
+      const data = JSON.parse(xhr.responseText);
+      renderMessages(data.messages);
+    }
+  };
+  xhr.send();
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+loadMessages();
+$("#message-form").on("submit", function(e){
+  e.preventDefault();
+  const name = $("#msg-name").val();
+  const content = $("#msg-content").val();
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "/api/messages");
+  xhr.setRequestHeader("Content-Type", "application/json");
+  xhr.onload = function(){
+    if (xhr.status === 201){
+      $("#msg-name").val("");
+      $("#msg-content").val("");
+      $("#name-count").text("0/20");
+      $("#content-count").text("0/100");
+      loadMessages();
+    } else {
+      const err = JSON.parse(xhr.responseText);
+      $("#msg-status").text(err.error);
+    }
+  };
+  xhr.send(JSON.stringify({ name: name, content: content }));
+});

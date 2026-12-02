@@ -458,7 +458,25 @@
         </div>
     </div>
 
-    <div id="tab4" class="tab-content">這裡是頁籤 4 的內容</div>
+    <div id="tab4" class="tab-content">
+        <h2>留言板</h2>
+        <form id="message-form">
+            <div>
+                <label for="msg-name">名稱</label>
+                <input type="text" id="msg-name" maxlength="20">
+                <span id="name-count">0/20</span>
+            </div>
+            <div>
+                <label for="msg-content">內容</label>
+                <textarea id="msg-content" rows="4" maxlength="100"></textarea>
+                <span id="content-count">0/100</span>
+            </div>
+            <button type="submit" id="msg-submit">送出留言</button>
+            <p id="msg-status"></p>
+        </form>
+        <h3>留言列表</h3>
+        <div id="msg-list"></div>
+    </div>
 
     <!-- 返回頂部按鈕：放在所有頁籤外面，每個頁籤都看得到 -->
     <button id="backToTop">↑</button>
