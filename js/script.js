@@ -783,12 +783,17 @@ $("#msg-content").on("input", function(){
 
 function renderMessages(messages){
   $("#msg-list").empty();
+    if (messages.length === 0) {
+    $("#msg-list").text("目前還沒有留言");
+    return;
+  }
   for (let i = 0; i < messages.length; i++) {
     const m = messages[i];
     const item = $("<div>").addClass("msg-item");
     const title = $("<strong>").text(m.name);
     const content = $("<p>").text(m.content);
-    const time = $("<small>").text(m.created_at);
+        const date = new Date(m.created_at.replace(" ", "T") + "Z");
+    const time = $("<small>").text(date.toLocaleString("zh-TW"));
     item.append(title, content, time);
     $("#msg-list").append(item);
   }
@@ -801,7 +806,11 @@ function renderMessages(messages){
     if (xhr.status === 200){
       const data = JSON.parse(xhr.responseText);
       renderMessages(data.messages);
+    }else{$("#msg-list").text("留言載入失敗");
     }
+  };
+    xhr.onerror = function(){
+    $("#msg-list").text("無法連線到伺服器");
   };
   xhr.send();
 }
@@ -809,22 +818,30 @@ function renderMessages(messages){
 loadMessages();
 $("#message-form").on("submit", function(e){
   e.preventDefault();
+  $("#msg-submit").prop("disabled", true).text("送出中...");
+  $("#msg-status").text("");
   const name = $("#msg-name").val();
   const content = $("#msg-content").val();
   const xhr = new XMLHttpRequest();
   xhr.open("POST", "/api/messages");
   xhr.setRequestHeader("Content-Type", "application/json");
   xhr.onload = function(){
+        $("#msg-submit").prop("disabled", false).text("送出留言");
     if (xhr.status === 201){
       $("#msg-name").val("");
       $("#msg-content").val("");
       $("#name-count").text("0/20");
       $("#content-count").text("0/100");
       loadMessages();
+      $("#msg-status").text("留言成功！");
     } else {
       const err = JSON.parse(xhr.responseText);
       $("#msg-status").text(err.error);
     }
+  };
+    xhr.onerror = function(){
+    $("#msg-submit").prop("disabled", false).text("送出留言");
+    $("#msg-status").text("無法連線到伺服器");
   };
   xhr.send(JSON.stringify({ name: name, content: content }));
 });
