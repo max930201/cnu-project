@@ -10,6 +10,8 @@
     --code-bg-color: black;
     --git-intro-text: #090909;
     --download-link-color: #0e0e0e;
+    --card-border: black;
+    --data-time:black;
 }
 .dark{
     --bg-color: black;
@@ -23,6 +25,8 @@
     --git-intro-text: #7d7a78;
     --download-link-color: #73bcdb;
     --code-bg-color: rgb(64, 64, 64);
+    --card-border: white;
+    --data-time:white;
 }
 
 body{
@@ -434,4 +438,59 @@ pre{
     color: var(--download-link-color);
     padding: 2px 5px 4px 5px;
     text-decoration: underline none;
+}
+#tab4 #message-form {
+    max-width: 600px;        /* 表單不要太寬，試試 500px 左右 */
+}
+
+#tab4 #message-form div {
+    margin-bottom: 10px;    /* 兩組欄位之間的距離 */
+}
+
+#tab4 #message-form label,
+#tab4 #message-form span {
+    display: block;
+}
+
+#tab4 #message-form input,
+#tab4 #message-form textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+#msg-submit{
+    padding: 10px;
+    border: none;
+    background-color: green;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+#msg-submit:hover{
+    background-color: darkgreen;
+}
+#msg-submit:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+#msg-status.success { color: rgb(6, 184, 6); }
+#msg-status.error   { color: red; }
+
+.msg-item{
+    border: 2px solid var(--card-border);
+    border-radius: 3px;
+    padding: 5px;
+    margin-bottom: 5px;
+    max-width: 500px;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+.msg-item p{
+    margin: 5px;
+}
+.msg-item small{
+    color: var(--data-time);
+    display: flex;
+    justify-content: right;
+    align-items: flex-end;
 }

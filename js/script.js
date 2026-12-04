@@ -819,7 +819,7 @@ loadMessages();
 $("#message-form").on("submit", function(e){
   e.preventDefault();
   $("#msg-submit").prop("disabled", true).text("送出中...");
-  $("#msg-status").text("");
+  $("#msg-status").text("").removeClass("success error");
   const name = $("#msg-name").val();
   const content = $("#msg-content").val();
   const xhr = new XMLHttpRequest();
@@ -833,15 +833,15 @@ $("#message-form").on("submit", function(e){
       $("#name-count").text("0/20");
       $("#content-count").text("0/100");
       loadMessages();
-      $("#msg-status").text("留言成功！");
+      $("#msg-status").text("留言成功！").addClass("success");
     } else {
       const err = JSON.parse(xhr.responseText);
-      $("#msg-status").text(err.error);
+      $("#msg-status").text(err.error).addClass("error");
     }
   };
     xhr.onerror = function(){
     $("#msg-submit").prop("disabled", false).text("送出留言");
-    $("#msg-status").text("無法連線到伺服器");
+    $("#msg-status").text("無法連線到伺服器").addClass("error");
   };
   xhr.send(JSON.stringify({ name: name, content: content }));
 });
