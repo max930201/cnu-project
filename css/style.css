@@ -12,6 +12,11 @@
     --download-link-color: #0e0e0e;
     --card-border: black;
     --data-time:black;
+    --showmsg-bgcolor: #eef1f5;
+    --showmsg-color:#2f3e4e;
+    --showmsg-bleft:#3d6a8c;
+    --active-btn:white;
+    --btn-word:black;
 }
 .dark{
     --bg-color: black;
@@ -26,7 +31,12 @@
     --download-link-color: #73bcdb;
     --code-bg-color: rgb(64, 64, 64);
     --card-border: white;
-    --data-time:white;
+    --data-time:rgba(255, 255, 255, 0.597);
+    --showmsg-bgcolor:  #1f2937;
+    --showmsg-color:#e5e7eb;
+    --showmsg-bleft:#0f7dd1;
+    --active-btn:rgb(238, 150, 18);
+    --btn-word:black;
 }
 
 body{
@@ -42,12 +52,12 @@ body{
 
 /* 歡迎訊息：淺藍灰底、深藍灰字，跟 slategrey 同色系 */
 #showmessage{
-    background-color: #eef1f5;
-    color: #2f3e4e;
+    background-color: var(--showmsg-bgcolor);
+    color: var(--showmsg-color);
     font-style: italic;
     padding: 16px 20px;
     margin: 0 0 20px 0;
-    border-left: 6px solid #3d6a8c;   /* 重點色 */
+    border-left: 6px solid var(--showmsg-bleft);   /* 重點色 */
     border-radius: 4px;
 }
 
@@ -83,8 +93,8 @@ header{
     padding: 5px;
 }
 .tab-btn.active {
- background-color: white;
- color: black;
+ background-color: var(--active-btn);
+ color: var(--btn-word);
  border: double 15px;
 }
 .tab-content {
