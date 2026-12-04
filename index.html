@@ -32,7 +32,7 @@
             <div class="bar02-child" data-whole="18" data-completed="12">
                 <span>嘉藥---資管實務專題</span>
                 <span class="bar02-text"></span>
-                    <div class="outer">
+                <div class="outer">
                     <div class="inner"></div>
                 </div>
             </div>
@@ -318,7 +318,8 @@
                     <li>git是什麼?
                         <blockquote cite="https://git-scm.com">
                             <p>Git 是一個免費開源的 分散式
-                                <span style="background-color:  yellow;" id="git-intro">版本控制系統</span>，旨在快速且有效率地處理從小到大的各種專案。<br>
+                                <span style="background-color:  yellow;"
+                                    id="git-intro">版本控制系統</span>，旨在快速且有效率地處理從小到大的各種專案。<br>
                                 Git速度極快，並且擁有龐大的 GUI、 託管服務和 命令列工俱生態系統。
                             </p>
                             <footer>—— <cite>Git</cite></footer>
@@ -327,10 +328,12 @@
                     <li>前置作業
                         <ol>
                             <li>首先要先安裝git:<a class="download-link"
-                                    href="https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe"><span class="download-link">點我下載2.56.1版</span></a>
+                                    href="https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe"><span
+                                        class="download-link">點我下載2.56.1版</span></a>
                             </li>
                             <li>再安裝vs&nbsp;code:<a class="download-link"
-                                    href="https://code.visualstudio.com/thank-you?dv=win32arm64user&build=stable"><span class="download-link">點我下載Windows版的VS&nbsp;code</span></a>
+                                    href="https://code.visualstudio.com/thank-you?dv=win32arm64user&build=stable"><span
+                                        class="download-link">點我下載Windows版的VS&nbsp;code</span></a>
                             </li>
                         </ol>
                     </li>
@@ -356,54 +359,55 @@
                             </li>
                             <li>使用git status查看當前資料夾裡的檔案狀態
                                 <pre><code>git status</code></pre>
-                                <table>
-                                    <tr>
-                                        <th>狀態</th>
-                                        <th>意思</th>
-                                        <th>如何進入此狀態</th>
-                                        <th>VS Code 檔名旁標記</th>
-                                    </tr>
+                                <div class="table-wrap">
+                                    <table>
+                                        <tr>
+                                            <th>狀態</th>
+                                            <th>意思</th>
+                                            <th>如何進入此狀態</th>
+                                            <th>VS Code 檔名旁標記</th>
+                                        </tr>
 
-                                    <tr>
-                                        <td>Untracked(未追蹤)</td>
-                                        <td>新檔案，git還不認識</td>
-                                        <td>在已<code>git init</code>的資料夾新增檔案</td>
-                                        <td><strong>U</strong></td>
-                                    </tr>
+                                        <tr>
+                                            <td>Untracked(未追蹤)</td>
+                                            <td>新檔案，git還不認識</td>
+                                            <td>在已<code>git init</code>的資料夾新增檔案</td>
+                                            <td><strong>U</strong></td>
+                                        </tr>
 
-                                    <tr>
-                                        <td>Unmodified(已追蹤，未修改)</td>
-                                        <td>git已追蹤，內容與最後一次相同</td>
-                                        <td><code>git commit</code>完成之後</td>
-                                        <td>無標記</td>
-                                    </tr>
+                                        <tr>
+                                            <td>Unmodified(已追蹤，未修改)</td>
+                                            <td>git已追蹤，內容與最後一次相同</td>
+                                            <td><code>git commit</code>完成之後</td>
+                                            <td>無標記</td>
+                                        </tr>
 
-                                    <tr>
-                                        <td>Modified(已修改)</td>
-                                        <td>已追蹤，內容改了但還沒<code>git add</code></td>
-                                        <td>編輯已提交的檔案</td>
-                                        <td>M</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Staged(已暫存)</td>
-                                        <td>已加入暫存區，等待提交</td>
-                                        <td><code>git add 檔名</code></td>
-                                        <td>新檔案顯示A，既有檔案顯示M</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Committed(已提交)</td>
-                                        <td>已寫入版本紀錄</td>
-                                        <td><code>git commit -m "提交摘要"</code></td>
-                                        <td>無標記(回到unmodified)</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Deleted(已刪除)</td>
-                                        <td>已追蹤的檔案被刪除</td>
-                                        <td>刪除已提交的檔案</td>
-                                        <td>D</td>
-                                    </tr>
-
-                                </table>
+                                        <tr>
+                                            <td>Modified(已修改)</td>
+                                            <td>已追蹤，內容改了但還沒<code>git add</code></td>
+                                            <td>編輯已提交的檔案</td>
+                                            <td>M</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Staged(已暫存)</td>
+                                            <td>已加入暫存區，等待提交</td>
+                                            <td><code>git add 檔名</code></td>
+                                            <td>新檔案顯示A，既有檔案顯示M</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Committed(已提交)</td>
+                                            <td>已寫入版本紀錄</td>
+                                            <td><code>git commit -m "提交摘要"</code></td>
+                                            <td>無標記(回到unmodified)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Deleted(已刪除)</td>
+                                            <td>已追蹤的檔案被刪除</td>
+                                            <td>刪除已提交的檔案</td>
+                                            <td>D</td>
+                                        </tr>
+                                    </table>
+                                </div>
                             </li>
                             <li>使用git add將檔案由未追蹤改為已追蹤<br>
                                 <pre><code>git add 檔名</code></pre>

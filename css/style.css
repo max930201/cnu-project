@@ -428,7 +428,13 @@ pre{
     background-color: rgb(230, 52, 8);
     margin-top: 20px;
 }
-#introduce-lab code{ padding-left: 2px; }
+#introduce-lab li{
+    line-height: 2;
+}
+#introduce-lab code{ 
+    padding-left: 2px; 
+    font-size: 0.9em;
+}
 #introduce-lab table, #introduce-lab th, #introduce-lab td{
     border: 2px solid black;
     margin-left: 40px;
@@ -503,4 +509,30 @@ pre{
     display: flex;
     justify-content: right;
     align-items: flex-end;
+}
+.table-wrap{
+    overflow-x: auto;
+}
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+    /* 這裡面的規則，只有寬度 600px 以下才生效 */
+    header{
+        flex-direction: column;
+        height: auto;
+    }
+    #home{
+        margin: 0 auto;
+    }
+    .tab-buttons{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
 }
