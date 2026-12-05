@@ -562,6 +562,18 @@ pre{
     overflow-x: auto;
 }
 
+#comment-management{
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 15px;
+    box-sizing: border-box;
+}
+#comment-management h1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 
 
 
