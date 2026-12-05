@@ -10,13 +10,17 @@
     --code-bg-color: black;
     --git-intro-text: #090909;
     --download-link-color: #0e0e0e;
-    --card-border: black;
+    --card-border: #add;
     --data-time:black;
     --showmsg-bgcolor: #eef1f5;
     --showmsg-color:#2f3e4e;
     --showmsg-bleft:#3d6a8c;
     --active-btn:white;
     --btn-word:black;
+    --form-bg: #f7f7f5;
+    --message-form-border-color:green;
+    --input-bgcolor:white;
+    --input-text: black;
 }
 .dark{
     --bg-color: black;
@@ -30,13 +34,17 @@
     --git-intro-text: #7d7a78;
     --download-link-color: #73bcdb;
     --code-bg-color: rgb(64, 64, 64);
-    --card-border: white;
+    --card-border: #444;
     --data-time:rgba(255, 255, 255, 0.597);
     --showmsg-bgcolor:  #1f2937;
     --showmsg-color:#e5e7eb;
     --showmsg-bleft:#0f7dd1;
     --active-btn:rgb(238, 150, 18);
     --btn-word:black;
+    --form-bg: #1f1f1f;
+    --message-form-border-color:rgb(9, 243, 9);
+    --input-bgcolor: #2b2b2b;
+    --input-text: lightgray;
 }
 
 body{
@@ -455,8 +463,15 @@ pre{
     padding: 2px 5px 4px 5px;
     text-decoration: underline none;
 }
+#tab4{
+    max-width: 600px;
+    margin: 0 auto;
+}
 #tab4 #message-form {
-    max-width: 600px;        /* 表單不要太寬，試試 500px 左右 */
+    padding: 20px;
+    border-radius: 12px;
+    background-color: var(--form-bg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 #tab4 #message-form div {
@@ -473,6 +488,17 @@ pre{
     width: 100%;
     padding: 10px;
     box-sizing: border-box;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    transition: 0.3s;
+    background-color: var(--input-bgcolor);
+    color: var(--input-text)
+}
+#tab4 #message-form input:focus,
+#tab4 #message-form textarea:focus {
+    border-color:var(--message-form-border-color);
+    outline: none;
+    box-shadow: 0 0 0 3px  rgba(0, 128, 0, 0.25);
 }
 #msg-submit{
     padding: 10px;
@@ -493,13 +519,18 @@ pre{
 #msg-status.error   { color: red; }
 
 .msg-item{
-    border: 2px solid var(--card-border);
-    border-radius: 3px;
-    padding: 5px;
-    margin-bottom: 5px;
-    max-width: 500px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: 0.2s;
     overflow-wrap: anywhere;
     box-sizing: border-box;
+}
+.msg-item:hover{
+    transform: translateY(-3px);
+    box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.1)
 }
 .msg-item p{
     margin: 5px;
