@@ -589,7 +589,19 @@ pre{
     color: #ff0707;
 }
 
-
+.delete-btn{
+    display: block;
+    margin-left: auto;          /* ① 左邊空白自動撐開，按鈕就靠右 */
+    background-color: red;     /* ② 警示色 */
+    color: white;
+    border: none;               /* ③ 不要邊框 */
+    border-radius: 8px;
+    padding: 2px 3px 4px 4px;
+    cursor: pointer;              /* ④ 滑鼠變手指 */
+}
+.delete-btn:hover{               /* ⑤ 滑鼠移上去的狀態 */
+    background-color: darkred;
+}
 
 
 
