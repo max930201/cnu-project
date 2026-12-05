@@ -21,14 +21,23 @@ function renderMessages(messages) {
         const title = $("<strong>").text(m.id + "　" + m.name);
         const content = $("<p>").text(m.content);
         const btn = $("<button>").text('刪除留言');          // ① 按鈕上要顯示的字
-        btn.on('click', function () {                       // ② 什麼事件
-            if (confirm("確定要刪除這則留言嗎？")) {        // ③ 跳出確認框的函式
-                console.log(m.id);                     // ④ 這則留言的 id
+        btn.on('click', function () {                       // ② 觸發按鈕的事件
+            if (confirm("確定要刪除這則留言嗎？")) {        // ③ 跳出確認框的函式(confirm)
+                deleteMessage(m.id);                     // ④ m 是目前這一則留言，這則留言的 id就是m.id
             }
         });
         item.append(title, content, btn);
         $("#admin-list").append(item);
     }
 }
-
+function deleteMessage(id) {
+    const xhr = new XMLHttpRequest();
+    xhr.open('DELETE', "/api/messages/" + id);   // ① 方法  ② 要刪哪一則
+    xhr.onload = function () {
+        if (xhr.status === 200 ) {              // ③ 成功的狀態碼
+            loadMessages();                             // ④ 重新抓清單的函式
+        }
+    };
+    xhr.send();                                 // ⑤ 真正送出
+}
 loadMessages();
