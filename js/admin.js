@@ -1,4 +1,7 @@
 console.log("admin.js 有載入");
+if (localStorage.getItem("theme") === ("dark")) {   // ① 讀取的方法  ② 深色時存的值
+    $("body").addClass("dark");                    // ③ jQuery 加 class
+}
 function loadMessages() {
     const xhr = new XMLHttpRequest();
     xhr.open("GET", "/api/admin/messages");
@@ -6,12 +9,17 @@ function loadMessages() {
         if (xhr.status === 200) {
             const data = JSON.parse(xhr.responseText);
             renderMessages(data.messages);
+            $("#admin-status").text("連線成功 " + xhr.status).removeClass("error").addClass("success");
         } else {
-            $("#admin-status").text("載入失敗");
+            $("#admin-status").text("載入失敗 " + xhr.status).removeClass("success").addClass("error");
         }
     };
+    xhr.onerror = function () {                    // ④ 連不上時的事件
+        $("#admin-status").text("連不到伺服器 ").removeClass("success").addClass("error");
+    };          // ⑤ 要顯示的字
+
     xhr.send();
-}
+};
 
 function renderMessages(messages) {
     $("#admin-list").empty();
@@ -33,20 +41,19 @@ function renderMessages(messages) {
 
 function deleteMessage(id) {
     const xhr = new XMLHttpRequest();
-    xhr.open('DELETE', "/api/messages/" + id);   // ① 方法  ② 要刪哪一則
-    
+    xhr.open('DELETE', "/api/messages/" + id);   // ① 方法  ② 要刪哪一則 
     xhr.onload = function () {
         if (xhr.status === 200) {
-            $("#admin-status").text("");      // ① 成功時清掉舊訊息（空字串）
             loadMessages();
         } else {                                // ② 否則
-            $("#admin-status").text("刪除失敗，找不到這則留言");      // ③ 刪除失敗要顯示的字
-        }
-    };
-    xhr.onerror = function () {                    // ④ 連不上時的事件
-        $("#admin-status").text("連不到伺服器");          // ⑤ 要顯示的字
-    };  
-                                
-     xhr.send();                                   // ⑤ 真正送出
-}
+            $("#admin-status").text("刪除失敗，找不到這則留言 " + xhr.status).removeClass("success").addClass("error");
+        };      // ③ 刪除失敗要顯示的字
+    }
+
+xhr.onerror = function () {                    // ④ 連不上時的事件
+    $("#admin-status").text("連不到伺服器").removeClass("success").addClass("error");
+    // ⑤ 要顯示的字 
+};
+    xhr.send();                                   // ⑤ 真正送出
+};
 loadMessages();

@@ -21,6 +21,7 @@
     --message-form-border-color:green;
     --input-bgcolor:white;
     --input-text: black;
+    --system-tip:black;
 }
 .dark{
     --bg-color: black;
@@ -34,7 +35,7 @@
     --git-intro-text: #7d7a78;
     --download-link-color: #73bcdb;
     --code-bg-color: rgb(64, 64, 64);
-    --card-border: #444;
+    --card-border: #f5f4f4;
     --data-time:rgba(255, 255, 255, 0.597);
     --showmsg-bgcolor:  #1f2937;
     --showmsg-color:#e5e7eb;
@@ -45,6 +46,7 @@
     --message-form-border-color:rgb(9, 243, 9);
     --input-bgcolor: #2b2b2b;
     --input-text: lightgray;
+    --system-tip:white;
 }
 
 body{
@@ -573,6 +575,33 @@ pre{
     justify-content: center;
     align-items: center;
 }
+
+#admin-status{
+    display: inline-block;
+    font-size: 25px;
+    font-weight: bold;
+    color: red;
+}
+#admin-status.success{
+    color: #4CAF50;
+}
+#admin-status.error{
+    color: #ff0707;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
