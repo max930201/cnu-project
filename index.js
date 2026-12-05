@@ -3,6 +3,14 @@ const express = require("express");
 const app = express();
 const db = require("./db.js")
 app.use(express.json())
+function checkAuth(req, res, next) {
+    const correct = "Basic " + Buffer.from("admin:1234").toString("base64");
+    if (req.headers.authorization === correct) {       // ① 和誰比對
+        return next();                                 // ② 對了就放行
+    }
+    res.set("WWW-Authenticate", 'Basic realm="admin"');   // 叫瀏覽器跳出輸入框
+    res.status(401).send("需要帳號密碼");            // ③「未授權」的狀態碼
+}
 app.post("/api/messages", function (req, res) {
     const body = req.body || {} //如果前端送來的內容是空的，req.body會當作空物件
     const name = body.name
@@ -22,7 +30,7 @@ app.use("/images", express.static(path.join(__dirname, "images")))
 app.get("/", function (req, res) {
     res.sendFile(path.join(__dirname, "index.html"))
 })
-app.get("/admin", function (req, res) {
+app.get("/admin",checkAuth, function (req, res) {
     res.sendFile(path.join(__dirname, "admin.html"))
 })
 app.get("/api/messages", function (req, res) {
@@ -31,7 +39,7 @@ app.get("/api/messages", function (req, res) {
 })
 /*刪除留言*/
 // 開一條 DELETE 路由；:id 是空位，網址 /api/messages/3 的 3 會填進這裡
-app.delete("/api/messages/:id", function (req, res) {
+app.delete("/api/messages/:id",checkAuth,function (req, res) {
     // 從網址取出 id（拿到的是文字），用 Number() 轉成數字
     const id = Number(req.params.id)
     // 刪除 id 符合的那一筆；? 是佔位符，run(id) 才把值填進去（防 SQL 注入）
@@ -44,7 +52,7 @@ app.delete("/api/messages/:id", function (req, res) {
     // 走到這裡代表刪除成功，回成功訊息（狀態碼預設 200）
     res.json({ message: "已刪除" })
 })
-app.get("/api/admin/messages", function (req, res) {
+app.get("/api/admin/messages",checkAuth,function (req, res) {
     const messages = db.prepare(`SELECT * FROM messages ORDER BY id DESC `).all()
     res.json({ messages: messages })
 })

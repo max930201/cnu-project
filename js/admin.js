@@ -28,7 +28,7 @@ function renderMessages(messages) {
         const item = $("<div>").addClass("msg-item");
         const title = $("<strong>").text(m.id + "　" + m.name);
         const content = $("<p>").text(m.content);
-        const btn = $("<button>").text('刪除留言');          // ① 按鈕上要顯示的字
+        const btn = $("<button>").text('刪除留言').addClass("delete-btn");   // 加 class 的方法         // ① 按鈕上要顯示的字
         btn.on('click', function () {                       // ② 觸發按鈕的事件
             if (confirm("確定要刪除這則留言嗎？")) {        // ③ 跳出確認框的函式(confirm)
                 deleteMessage(m.id);                     // ④ m 是目前這一則留言，這則留言的 id就是m.id
@@ -47,8 +47,8 @@ function deleteMessage(id) {
             loadMessages();
         } else {                                // ② 否則
             $("#admin-status").text("刪除失敗，找不到這則留言 " + xhr.status).removeClass("success").addClass("error");
-        };      // ③ 刪除失敗要顯示的字
-    }
+        }      // ③ 刪除失敗要顯示的字
+    };
 
 xhr.onerror = function () {                    // ④ 連不上時的事件
     $("#admin-status").text("連不到伺服器").removeClass("success").addClass("error");
