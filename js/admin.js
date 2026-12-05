@@ -30,14 +30,23 @@ function renderMessages(messages) {
         $("#admin-list").append(item);
     }
 }
+
 function deleteMessage(id) {
     const xhr = new XMLHttpRequest();
     xhr.open('DELETE', "/api/messages/" + id);   // ① 方法  ② 要刪哪一則
+    
     xhr.onload = function () {
-        if (xhr.status === 200 ) {              // ③ 成功的狀態碼
-            loadMessages();                             // ④ 重新抓清單的函式
+        if (xhr.status === 200) {
+            $("#admin-status").text("");      // ① 成功時清掉舊訊息（空字串）
+            loadMessages();
+        } else {                                // ② 否則
+            $("#admin-status").text("刪除失敗，找不到這則留言");      // ③ 刪除失敗要顯示的字
         }
     };
-    xhr.send();                                 // ⑤ 真正送出
+    xhr.onerror = function () {                    // ④ 連不上時的事件
+        $("#admin-status").text("連不到伺服器");          // ⑤ 要顯示的字
+    };  
+                                
+     xhr.send();                                   // ⑤ 真正送出
 }
 loadMessages();
