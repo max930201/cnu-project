@@ -1,0 +1,1 @@
+console.log("admin.js 有載入");

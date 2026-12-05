@@ -22,6 +22,9 @@ app.use("/images", express.static(path.join(__dirname, "images")))
 app.get("/", function (req, res) {
     res.sendFile(path.join(__dirname, "index.html"))
 })
+app.get("/admin", function (req, res) {
+    res.sendFile(path.join(__dirname, "admin.html"))
+})
 app.get("/api/messages", function (req, res) {
     const messages = db.prepare(`SELECT * FROM messages ORDER BY id DESC LIMIT 50 `).all()
     res.json({ messages: messages })
@@ -40,6 +43,10 @@ app.delete("/api/messages/:id", function (req, res) {
     }
     // 走到這裡代表刪除成功，回成功訊息（狀態碼預設 200）
     res.json({ message: "已刪除" })
+})
+app.get("/api/admin/messages", function (req, res) {
+    const messages = db.prepare(`SELECT * FROM messages ORDER BY id DESC `).all()
+    res.json({ messages: messages })
 })
 app.listen(3000, function () {
     console.log("開始執行express")
