@@ -26,12 +26,19 @@ app.get("/api/messages", function (req, res) {
     const messages = db.prepare(`SELECT * FROM messages ORDER BY id DESC LIMIT 50 `).all()
     res.json({ messages: messages })
 })
+/*刪除留言*/
+// 開一條 DELETE 路由；:id 是空位，網址 /api/messages/3 的 3 會填進這裡
 app.delete("/api/messages/:id", function (req, res) {
+    // 從網址取出 id（拿到的是文字），用 Number() 轉成數字
     const id = Number(req.params.id)
+    // 刪除 id 符合的那一筆；? 是佔位符，run(id) 才把值填進去（防 SQL 注入）
     const result = db.prepare(`DELETE FROM messages WHERE id = ?`).run(id)
+    // result.changes 是被刪掉的筆數；0 代表沒有這個 id
     if (result.changes === 0) {
+        // 回狀態碼 404（找不到）和錯誤訊息；return 讓函式到此結束
         return res.status(404).json({ error: "找不到這則留言" })
     }
+    // 走到這裡代表刪除成功，回成功訊息（狀態碼預設 200）
     res.json({ message: "已刪除" })
 })
 app.listen(3000, function () {
