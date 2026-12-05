@@ -792,9 +792,12 @@ function renderMessages(messages){
     const item = $("<div>").addClass("msg-item");
     const title = $("<strong>").text(m.name);
     const content = $("<p>").text(m.content);
-        const date = new Date(m.created_at.replace(" ", "T") + "Z");
+    const head_name = m.name.charAt(0);
+    const head = $("<span>").addClass("avatar").text(head_name);
+    const image = $("<div>").addClass("msg-header").append(head,title)
+    const date = new Date(m.created_at.replace(" ", "T") + "Z");
     const time = $("<small>").text(date.toLocaleString("zh-TW"));
-    item.append(title, content, time);
+    item.append(image, content, time);
     $("#msg-list").append(item);
   }
 }

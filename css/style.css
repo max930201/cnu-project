@@ -517,7 +517,24 @@ pre{
 }
 #msg-status.success { color: rgb(6, 184, 6); }
 #msg-status.error   { color: red; }
-
+.msg-header{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.avatar{
+    width: 36px;
+    height: 36px;
+    border-radius: 100%;
+    color: rgb(255, 255, 255);
+    background-color: #a0723c;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    text-transform: uppercase;
+}
 .msg-item{
     border: 1px solid var(--card-border);
     border-radius: 12px;
