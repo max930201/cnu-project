@@ -10,6 +10,19 @@
 
 ```
 npm install
+```
+
+接著在專案資料夾**新增一個檔案，檔名就是 `.env`**（一個點加 env，前面不要有其他字），內容只有一行，密碼自己決定：
+
+```
+ADMIN_PASSWORD=自己設定的管理密碼
+```
+
+這個密碼是留言管理後台用的。**沒有 `.env` 檔案時，`npm start` 會直接報錯而無法啟動**；檔案存在但沒有 `ADMIN_PASSWORD` 這一行時，進入管理後台會顯示「伺服器尚未設定管理密碼」。
+
+然後啟動：
+
+```
 npm start
 ```
 
@@ -18,6 +31,16 @@ npm start
 - 停止伺服器：`Ctrl + C`
 - 請不要直接雙擊 `index.html` 或用 Live Server 開啟，留言板會連不到後端。
 - 資料庫檔案 `data.db` 不存在時會自動建立。
+- `.env` 存放密碼，已列入 `.gitignore`，不會被上傳到 git。
+
+### 留言管理後台
+
+網址：<http://localhost:3000/admin>。瀏覽器會跳出帳號密碼視窗：
+
+- 帳號：`admin`
+- 密碼：`.env` 裡設定的 `ADMIN_PASSWORD`
+
+登入後可以看到全部留言，並刪除不適當的留言。
 
 ## 網站內容
 
@@ -28,6 +51,7 @@ npm start
 | git、github | git 使用步驟教學 |
 | 前端網頁開發 | CSS `display` 實驗室 |
 | 資管實務專題 | 留言板 |
+| `/admin`（需密碼） | 留言管理後台：列出全部留言、刪除留言 |
 
 ## 功能與技術對照
 
@@ -43,7 +67,9 @@ npm start
 | CSS 實驗室 | `change` 事件、`.val()`、`.css()`、`switch` |
 | 手機版排版 | `@media`、`flex-wrap`、`overflow-x` |
 | 留言板前端 | `XMLHttpRequest`、JSON、`preventDefault` |
+| 管理後台前端 | `XMLHttpRequest`（GET、DELETE）、`confirm()`、`onload`／`onerror`、狀態碼顯示 |
 | 後端 API | Express 路由、`express.json()`、`express.static` |
+| 管理密碼保護 | middleware、HTTP Basic Auth、`.env` 環境變數 |
 | 資料庫 | `node:sqlite`、SQL |
 
 ## API
@@ -52,6 +78,11 @@ npm start
 |---|---|---|
 | GET | `/api/messages` | 回傳 `{ messages: [...] }`，最新的在前，最多 50 筆 |
 | POST | `/api/messages` | 傳入 `name`（1～20 字）與 `content`（1～100 字）。成功回 201，格式不符回 400 |
+| DELETE | `/api/messages/:id` | 刪除指定留言。成功回 200，找不到回 404。**需要管理密碼** |
+| GET | `/api/admin/messages` | 回傳 `{ messages: [...] }`，**全部**留言、最新的在前、不限筆數。**需要管理密碼** |
+| GET | `/admin` | 留言管理頁面。**需要管理密碼** |
+
+標示「需要管理密碼」的路徑使用 HTTP Basic Auth。沒帶帳密或帳密錯誤回 401。`GET`／`POST /api/messages` 是公開的，訪客不用密碼。
 
 資料表 `messages`：`id`、`name`、`content`、`created_at`（以 UTC 儲存，畫面上轉為當地時間）。
 
@@ -61,15 +92,19 @@ npm start
 - **防 XSS**：留言內容一律用 `.text()` 顯示，輸入的 HTML 標籤只會呈現為文字。
 - **防 SQL 注入**：寫入資料庫使用 `?` 佔位符。
 - **後端驗證**：長度與空白檢查在伺服器端執行，不只依賴前端限制。
+- **管理後台密碼保護**：不只擋管理頁面，連「讀取全部留言」與「刪除留言」的 API 也在後端檢查，直接呼叫 API 同樣需要密碼。密碼放在 `.env`，不寫在程式碼、也不會進入 git；沒設定密碼時一律拒絕，不會有預設密碼。
+- **Basic Auth 的限制**：帳密只是 Base64 編碼、不是加密，正式上線必須搭配 HTTPS；沒有登出按鈕（關閉瀏覽器才會清除登入狀態）。本專案僅供本機執行。
 
 ## 檔案結構
 
 ```
-├─ index.js          伺服器：路由、驗證、讀寫資料庫
+├─ index.js          伺服器：路由、驗證、密碼檢查、讀寫資料庫
 ├─ db.js             資料庫連線與建立資料表
 ├─ index.html        網站頁面
+├─ admin.html        留言管理頁面
+├─ .env              管理密碼（自行建立，不進 git）
 ├─ css/style.css     樣式
-├─ js/               jQuery 與 script.js
+├─ js/               jQuery、script.js（首頁）、admin.js（管理頁）
 ├─ images/           圖片
 ├─ package.json      套件清單與啟動指令
 └─ 筆記/              學習筆記
