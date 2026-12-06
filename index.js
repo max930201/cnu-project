@@ -4,12 +4,12 @@ const app = express();
 const db = require("./db.js")
 app.use(express.json())
 function checkAuth(req, res, next) {
-    const password = process.env.ADMIN_PASSWORD;          // ① 變數名稱：ADMIN_PASSWORD
+    const password = process.env.ADMIN_PASSWORD;    
     if (!password) {
         return res.status(500).send("伺服器尚未設定管理密碼");
     }
     const correct = "Basic " + Buffer.from("admin:" + password).toString("base64");   
-    if (req.headers.authorization === correct ){   // 和誰比對
+    if (req.headers.authorization === correct ){   // 和上面的correct變數比對
         return next();                          // 放行
     }
     res.set("WWW-Authenticate", 'Basic realm="admin"');
@@ -59,6 +59,12 @@ app.delete("/api/messages/:id", checkAuth, function (req, res) {
 app.get("/api/admin/messages", checkAuth, function (req, res) {
     const messages = db.prepare(`SELECT * FROM messages ORDER BY id DESC `).all()
     res.json({ messages: messages })
+})
+app.get("/api/time", function (req, res) {          // ① 路徑：/api/time
+    res.json({
+        uptime: process.uptime(),                // ② 伺服器已經執行幾秒
+        nodeVersion: process.version              // ③ Node 版本（注意：這個不是函式）
+    })
 })
 app.listen(3000, function () {
     console.log("開始執行express")
