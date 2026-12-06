@@ -507,10 +507,19 @@
                 <tr>
                     <td>用甚麼語言/技術</td>
                     <td>html、css、js、jQuery、XMLHttpRequest</td>
-                    <td>Node.jS、SQL、node:sqlite、Express、middleware、環境變數(.env)</td>
+                    <td>Node.js、SQL、node:sqlite、Express、middleware、環境變數(.env)</td>
                 </tr>
-            </table>    
+            </table>
         </div>
+        <h3>一則留言的旅程</h3>
+        <ol>
+            <li>使用者按下「送出留言」，前端用XMLHttpRequest把資料送出</li>
+            <li>請求送到 Express 的新增留言路由（方法POST、網址 /api/messages）</li>
+            <li>後端先判斷長度及有無空白，不合格就回狀態碼 400</li>
+            <li>合格的話，用INSERT把資料寫進資料庫，寫入時用&nbsp;?&nbsp;佔位符防止 SQL 注入</li>
+            <li>後端回傳狀態碼201給前端</li>
+            <li>前端重新載入列表，用.text()顯示留言內容，不用.html()用 .html() 時，瀏覽器會把留言內容當成真正的 HTML 與程式來執行。如果有人留言 <img src=x onerror=alert(1)>，其他訪客打開留言板時，那段程式碼會在他們的瀏覽器裡執行，攻擊者可以藉此偷資料或假冒使用者。這種攻擊叫 XSS（跨站腳本攻擊）。用 .text() 的話，同一串字只會當成普通文字顯示在畫面上。</li>
+        </ol>
     </div>
 
     <!-- 返回頂部按鈕：放在所有頁籤外面，每個頁籤都看得到 -->
