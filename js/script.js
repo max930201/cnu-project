@@ -883,8 +883,14 @@ function loadProgress() {
         }, 150);
         $(this).find(".bar02-text").text("已上" + completed + "堂");
       });
+    } else {
+      $("#progress-status").text("進度資料暫時無法取得");
     }
+  };
+  xhr.onerror = function () {
+    $("#progress-status").text("進度資料暫時無法取得");
   };
   xhr.send();
 }
+
 loadProgress();
