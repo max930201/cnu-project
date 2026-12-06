@@ -855,7 +855,10 @@ function loadServerStatus() {
     xhr.onload = function () {
         if (xhr.status === 200) {              // ③ 成功的狀態碼
             const data = JSON.parse(xhr.responseText);  // ④ 收到的文字
-            $("#server-status").text("運行 " + data.uptime + " 秒，Node " + data.nodeVersion);  // ⑤⑥ 兩個欄位名
+            const total = Math.floor(data.uptime);              // ① 總秒數（去掉小數）
+            const minutes = Math.floor(total / 60);         // ② 一分鐘幾秒
+            const seconds = total % 60;                    // ③ 求餘數的符號
+$("#server-status").text("伺服器已運行 " + minutes + " 分 " + seconds + " 秒，Node " + data.nodeVersion);
         } else {
             $("#server-status").text("伺服器狀態：暫時無法取得");
         }
