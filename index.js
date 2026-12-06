@@ -66,6 +66,13 @@ app.get("/api/time", function (req, res) {          // ① 路徑：/api/time
         nodeVersion: process.version              // ③ Node 版本（注意：這個不是函式）
     })
 })
+app.get("/api/progress", function (req, res) {
+    const classes = [
+        { name: "嘉藥---資管實務專題", whole: 18, completed: 12 },
+        { name: "聯成---前端網頁開發", whole: 16, completed: 10 }
+    ]
+    res.json({ courses: classes })
+})
 app.listen(3000, function () {
     console.log("開始執行express")
 })
