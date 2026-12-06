@@ -869,3 +869,4 @@ $("#server-status").text("伺服器已運行 " + minutes + " 分 " + seconds + "
     xhr.send();
 }
 loadServerStatus();
+setInterval(loadServerStatus, 1000);   //一秒開一次伺服器(防止伺服器掛了秒數還是繼續跑)
