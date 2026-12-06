@@ -850,13 +850,13 @@ function loadServerStatus() {
       const total = Math.floor(data.uptime);              // ① 總秒數（去掉小數）
       const minutes = Math.floor(total / 60);         // ② 一分鐘幾秒
       const seconds = total % 60;                    // ③ 求餘數的符號
-      $("#server-status").text("伺服器已運行 " + minutes + " 分 " + seconds + " 秒，Node " + data.nodeVersion);
+      $("#server-status, #tab5-server-status").text("伺服器已運行 " + minutes + " 分 " + seconds + " 秒，Node " + data.nodeVersion).addClass("online").removeClass("offline");
     } else {
-      $("#server-status").text("伺服器狀態：暫時無法取得");
+      $("#server-status, #tab5-server-status").text("伺服器狀態：暫時無法取得").addClass("offline").removeClass("online");
     }
   };
   xhr.onerror = function () {
-    $("#server-status").text("伺服器狀態：暫時無法取得");
+    $("#server-status, #tab5-server-status").text("伺服器狀態：暫時無法取得").addClass("offline").removeClass("online"); 
   };
   xhr.send();
 }

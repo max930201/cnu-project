@@ -609,12 +609,16 @@ pre{
     background-color: darkred;
 }
 
-#server-status{
+.server-status.online{
     border: 2px outset black;
+    font-weight: bold;
     display: inline-block;
     text-align: center;
     padding: 10px;
-    background-color: var(--server-status-bgc);
+    background-color: rgb(8, 204, 8);
+}
+.server-status.offline{
+    background-color: red;
 }
 #tab5 table {
     width: 100%;
