@@ -1,0 +1,255 @@
+.lobster-regular {
+  font-family: "Lobster", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+/*設定共用顏色*/
+:root{
+    --white:#fff;
+    --lightgray:#e3dddd6b;
+    --kaki:#efab3c;
+    --active_color:#e06d34;
+}
+body{
+    background-color: var(--kaki);
+    font-family: "Lobster", sans-serif;
+    /*overflow: hidden; 超出容器的內容隱藏起來*/
+}
+.container{
+    width: 1800px; /*容器寬度固定1200px*/
+    border: 1px solid var(--white);/*設定1px且顏色是於全域定義過的變數(white)的實現邊框*/
+    max-width: 100%;
+    margin: 50px auto 0;/*上方留50px 左右auto(水平置中) 下方0*/
+    display: grid;/*百這個容器變成grid格線容器*/
+    grid-template-columns: 200px auto 300px;/*定義三個欄位:左:200px 中間:auto(吃掉剩下的空間) 右邊:300px*/
+    padding: 20px;
+    border-radius: 30px;
+    min-height: 80vh;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.container .menu{
+    background-color: var(--white);
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    /*border-radius: 30px 0 0 30px*/
+}
+
+.container .cart{
+    background-color: var(--white);
+    border-radius: 0    30px  30px  0;
+         /* 左上 右上  右下  左下                  */
+}
+.container .center{
+    background-color: var(--white);
+    border-left: 1px solid var(--white);
+    border-right:1px solid var(--white);
+}
+.menu ul{
+    text-align: left;
+    padding: 20px 0  20px 20px;
+            /*上  右  下   左*/
+    list-style: none;
+    
+}
+
+#fb{
+    text-decoration: underline wavy;
+}
+#ig{
+    text-decoration: underline wavy;
+}
+#thread{
+    text-decoration: underline wavy;
+}
+.menu .logo{
+    padding: 20px;
+    font-family: "Lobster", sans-serif;
+    font-size: 25px;
+    height: 30px;
+}
+.menu ul li i{
+    margin-right: 10px;
+}
+.menu ul li.active{
+    color: var(--kaki);
+    border-right: 3px solid var(--active_color)
+}
+.menu ul li:hover{
+    color: var(--kaki);
+    border-right: 3px solid var(--active_color)
+}
+.search{
+    background-color: var(--white);
+    padding: 20px;
+    height: 40px;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+}
+.center .search .form{
+    width: max-content;
+    border: 1px solid var(--lightgray);
+    border-radius: 15px;
+    color:black;
+    font-weight: bold;
+}
+.center .search .form input{
+    border: none;
+    padding: 0 10px;
+    outline: none;/*設定如果用tab或滑鼠點擊選到這個按鈕也不要有焦點外框*/
+    width: 100px;
+}
+.center .search .form button{
+    border: none;
+    background-color: var(--kaki);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-left: 30px;
+}
+img{
+    max-width: 80%;
+    height: auto;
+}
+/*從這裡繼續寫css下面那行一定要寫在最下面。這樣才能響應式*/
+.date{
+    border: 5px double;
+    font-weight: bold;
+    display: inline-block;
+    padding: 5px;
+    margin: 5px;
+    font-style: italic;
+    text-decoration: underline wavy;
+    border-radius: 10px;
+}
+.center h2{
+    padding: 20px;
+}
+.center .list{
+    padding: 0 20px 20px;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 20px;
+    row-gap: 20px;
+}
+.item{
+    background-color: var(--lightgray);
+    display: grid;
+    grid-template-columns: 50% auto;
+    padding: auto;
+    column-gap: 20px;
+    border-radius: 20px;
+    font-size: auto;
+}
+.item .img .img{
+    width: 100%;
+    max-width: 100%;
+}
+.content input{
+    width: 100%;/* 寬度 = 父元素 .content 的寬度 */
+    box-sizing: border-box;/*讓 padding、border 算進寬度裡,才不會超出*/
+}
+.content{
+    text-align: left;
+}
+.price{
+    display: block;
+    text-align: center;
+}
+.item .count{
+    width: 50px;
+    border-radius: 10px;
+    margin-right: 10px;
+    padding: 3px 5px;
+    border: 1px solid var(--lightgray);
+    outline: none;
+}
+.item .content .add{
+    margin-top: 5px;
+    background-color: var(--active_color);
+    color: var(--white);
+    padding: 5px 10px;
+    border: none;
+    border-radius: 10px;
+}
+.item .content .remove{
+    padding: 5px;
+    border: none;
+    margin-top: 5px;
+    border-radius: 10px;
+    display: none;
+}
+.cart .name{
+    padding: 20px;
+    height: 40px;
+    font-weight: bold;
+    font-size:25px;
+    border-bottom: 1px solid var(--lightgray);
+}
+.cart .item{
+    grid-template-columns: 40% 1fr;
+    column-gap: 20px;
+}
+.cart .content{
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+    .container{
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .container .menu{
+    background-color: var(--white);
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    border-bottom-left-radius: 0px;
+    /*border-radius: 30px 0 0 30px*/
+}
+    .container .cart{
+        background-color: var(--white);
+        border-radius: 0  0px  30px  30px;
+                /* 左上 右上   右下  左下                  */
+    }
+    .cart .item{
+        grid-template-columns: 1fr;
+    }
+    
+    /* 螢幕寬度 ≤ 768px 時,才套用這裡的規則 */
+}

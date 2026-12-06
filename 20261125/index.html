@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web_project(個人專案)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="menu">
+            <div class="logo">
+                WEB<span>project</span>
+            </div>
+            <ul>
+                <li class="active"><i class="fa-solid fa-house"></i>Home</li>
+                <li><i class="fa-regular fa-user"></i>member</li>
+                <li><i class="fa-solid fa-star"></i>Favorite</li>
+            </ul>
+            <ul id="shareware">
+                <li id="fb"><i class="fa-brands fa-square-facebook"></i>Facebook</li>
+                <li id="ig"><i class="fa-brands fa-instagram"></i>Instagram</li>
+                <li id="thread"><i class="fa-brands fa-square-threads"></i>Thread</li>
+            </ul>
+        </div>
+        <div class="center">
+            <div class="search">
+                <div class="form">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input class="innersearch" type="text" placeholder="Search...">
+                    <button>按我搜尋</button>
+                </div>
+            </div>
+            <h2>product</h2>
+            <div class="list">
+                <div class="item" data-key="1">
+                    <div class="img">
+                        <img src="images/pic01.jpg" width="600px">
+                    </div>
+                    <div class="content">
+                        <div class="title">瑞穗牛奶(家庭號)1</div>
+                        <div class="docs">家庭號的瑞穗牛奶</div>
+                        <div class="price">$149</div>
+                        <input type="number" class="count" min="1" value="1">
+                        <button class="add">Add to cart</button>
+                        <button class="remove"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="item" data-key="2">
+                    <div class="img">
+                        <img src="images/pic01.jpg" width="600px">
+                    </div>
+                    <div class="content">
+                        <div class="title">瑞穗牛奶(家庭號)2</div>
+                        <div class="docs">家庭號的瑞穗牛奶</div>
+                        <div class="price">$149</div>
+                        <input type="number" class="count" min="1" value="1">
+                        <button class="add">Add to cart</button>
+                        <button class="remove"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="item" data-key="3">
+                    <div class="img">
+                        <img src="images/pic01.jpg" width="600px">
+                    </div>
+                    <div class="content">
+                        <div class="title">瑞穗牛奶(家庭號)3</div>
+                        <div class="docs">家庭號的瑞穗牛奶</div>
+                        <div class="price">$149</div>
+                        <input type="number" class="count" min="1" value="1">
+                        <button class="add">Add to cart</button>
+                        <button class="remove"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="item" data-key="4">
+                    <div class="img">
+                        <img src="images/pic01.jpg" width="600px">
+                    </div>
+                    <div class="content">
+                        <div class="title">瑞穗牛奶(家庭號)4</div>
+                        <div class="docs">家庭號的瑞穗牛奶</div>
+                        <div class="price">$149</div>
+                        <input type="number" class="count" min="1" value="1">
+                        <button class="add">Add to cart</button>
+                        <button class="remove"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cart">
+            <div class="name">CART</div>
+        </div>
+            
+    </div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
