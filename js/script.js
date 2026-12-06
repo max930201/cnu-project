@@ -41,7 +41,7 @@ $('#btncc').mouseleave(function () {
 function updateThemeText() {
   if ($("body").hasClass("dark")) {
     $("#toggleTheme").text("切換淺色主題");
-  } else { 
+  } else {
     $("#toggleTheme").text("切換深色主題");
   }
 }
@@ -50,7 +50,7 @@ if (localStorage.getItem("theme") === "dark") {
   $("body").addClass("dark");
 }
 updateThemeText();
-$("#toggleTheme").on("click",function () {
+$("#toggleTheme").on("click", function () {
   $("body").toggleClass("dark");
   localStorage.setItem("theme", $("body").hasClass("dark") ? "dark" : "light");
   updateThemeText();
@@ -637,24 +637,15 @@ $('.copy-btn').on('click', function () {
     btn.text('複製')
   }, 1500);
 });
-$(".bar02-child").each(function () {
-  let completed = $(this).data("completed");
-  let whole = $(this).data("whole");
-  let percent = completed / whole * 100;
-  let item = $(this);
-  setTimeout(function () {
-    item.find(".inner").css("width", percent + "%");
-  }, 150);
-  $(this).find(".bar02-text").text("已上" + completed + "堂");
-});
+
 $("#options").on("change", function () {
   let value = $(this).val();
   $("#demo-lab").css("display", value);
-  if ( value === "flex" ) {
+  if (value === "flex") {
     $(".excss").css("display", "block");
-} else {
+  } else {
     $(".excss").css("display", value);
-}
+  }
   $("#css-code").text(`#demo-lab { display: ${value}; }`);
   switch (value) {
     case "block":
@@ -694,7 +685,7 @@ $("#options").on("change", function () {
                 <li>靠下:<code>align-items: flex-end;</code></li>
                 <li>寫在哪:<span style="color: red;">外層容器</span></li>
               </ol></li></ul>`);
-        break;
+      break;
     case "inline-block":
       $('#introduce-lab').html(`<h2 style='background-color: gray; padding-left: 5px; color: white'>特性</h2>
         <ul><li>元素<span style='color: red;'>水平排列</span></li>
@@ -714,7 +705,7 @@ $("#options").on("change", function () {
                 <li>靠下:<code>vertical-align: bottom;</code></li>
                 <li>寫在哪:<code> text-align </code>寫在<span style="color: red">外層容器</span>，<code> vertical-align </code> 寫在<span style="color: red">自己</span></li>
               </ol></li></ul>`);
-        break;
+      break;
     case "none":
       $('#introduce-lab').html(`<h2 style='background-color: gray; padding-left: 5px; color: white'>特性</h2>
         <ul><li>元素是<span style='color: red;'>隱藏</span>的</li>
@@ -766,24 +757,24 @@ $("#options").on("change", function () {
                 </tr>   
             </table>
         `);
-        break;
+      break;
   }
 });
 $("#options").trigger("change");
 
-$("#msg-name").on("input", function(){ 
+$("#msg-name").on("input", function () {
   const word_count = $("#msg-name").val().length;
   $("#name-count").text(word_count + "/20");
- });
+});
 
-$("#msg-content").on("input", function(){ 
+$("#msg-content").on("input", function () {
   const word_count = $("#msg-content").val().length;
   $("#content-count").text(word_count + "/100");
- });
+});
 
-function renderMessages(messages){
+function renderMessages(messages) {
   $("#msg-list").empty();
-    if (messages.length === 0) {
+  if (messages.length === 0) {
     $("#msg-list").text("目前還沒有留言");
     return;
   }
@@ -794,7 +785,7 @@ function renderMessages(messages){
     const content = $("<p>").text(m.content);
     const head_name = m.name.charAt(0);
     const head = $("<span>").addClass("avatar").text(head_name);
-    const image = $("<div>").addClass("msg-header").append(head,title)
+    const image = $("<div>").addClass("msg-header").append(head, title)
     const date = new Date(m.created_at.replace(" ", "T") + "Z");
     const time = $("<small>").text(date.toLocaleString("zh-TW"));
     item.append(image, content, time);
@@ -802,24 +793,25 @@ function renderMessages(messages){
   }
 }
 
- function loadMessages(){
+function loadMessages() {
   const xhr = new XMLHttpRequest();
   xhr.open("GET", "/api/messages");
-  xhr.onload = function(){
-    if (xhr.status === 200){
+  xhr.onload = function () {
+    if (xhr.status === 200) {
       const data = JSON.parse(xhr.responseText);
       renderMessages(data.messages);
-    }else{$("#msg-list").text("留言載入失敗");
+    } else {
+      $("#msg-list").text("留言載入失敗");
     }
   };
-    xhr.onerror = function(){
+  xhr.onerror = function () {
     $("#msg-list").text("無法連線到伺服器");
   };
   xhr.send();
 }
 
 loadMessages();
-$("#message-form").on("submit", function(e){
+$("#message-form").on("submit", function (e) {
   e.preventDefault();
   $("#msg-submit").prop("disabled", true).text("送出中...");
   $("#msg-status").text("").removeClass("success error");
@@ -828,9 +820,9 @@ $("#message-form").on("submit", function(e){
   const xhr = new XMLHttpRequest();
   xhr.open("POST", "/api/messages");
   xhr.setRequestHeader("Content-Type", "application/json");
-  xhr.onload = function(){
-        $("#msg-submit").prop("disabled", false).text("送出留言");
-    if (xhr.status === 201){
+  xhr.onload = function () {
+    $("#msg-submit").prop("disabled", false).text("送出留言");
+    if (xhr.status === 201) {
       $("#msg-name").val("");
       $("#msg-content").val("");
       $("#name-count").text("0/20");
@@ -842,7 +834,7 @@ $("#message-form").on("submit", function(e){
       $("#msg-status").text(err.error).addClass("error");
     }
   };
-    xhr.onerror = function(){
+  xhr.onerror = function () {
     $("#msg-submit").prop("disabled", false).text("送出留言");
     $("#msg-status").text("無法連線到伺服器").addClass("error");
   };
@@ -850,23 +842,49 @@ $("#message-form").on("submit", function(e){
 });
 //給前端的server-status資料
 function loadServerStatus() {
-    const xhr = new XMLHttpRequest();
-    xhr.open("GET", "/api/time");              // ② 方法
-    xhr.onload = function () {
-        if (xhr.status === 200) {              // ③ 成功的狀態碼
-            const data = JSON.parse(xhr.responseText);  // ④ 收到的文字
-            const total = Math.floor(data.uptime);              // ① 總秒數（去掉小數）
-            const minutes = Math.floor(total / 60);         // ② 一分鐘幾秒
-            const seconds = total % 60;                    // ③ 求餘數的符號
-$("#server-status").text("伺服器已運行 " + minutes + " 分 " + seconds + " 秒，Node " + data.nodeVersion);
-        } else {
-            $("#server-status").text("伺服器狀態：暫時無法取得");
-        }
-    };
-    xhr.onerror = function () {
-        $("#server-status").text("伺服器狀態：暫時無法取得");
-    };
-    xhr.send();
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", "/api/time");              // ② 方法
+  xhr.onload = function () {
+    if (xhr.status === 200) {              // ③ 成功的狀態碼
+      const data = JSON.parse(xhr.responseText);  // ④ 收到的文字
+      const total = Math.floor(data.uptime);              // ① 總秒數（去掉小數）
+      const minutes = Math.floor(total / 60);         // ② 一分鐘幾秒
+      const seconds = total % 60;                    // ③ 求餘數的符號
+      $("#server-status").text("伺服器已運行 " + minutes + " 分 " + seconds + " 秒，Node " + data.nodeVersion);
+    } else {
+      $("#server-status").text("伺服器狀態：暫時無法取得");
+    }
+  };
+  xhr.onerror = function () {
+    $("#server-status").text("伺服器狀態：暫時無法取得");
+  };
+  xhr.send();
 }
 loadServerStatus();
 setInterval(loadServerStatus, 1000);   //一秒開一次伺服器(防止伺服器掛了秒數還是繼續跑)
+
+
+
+
+function loadProgress() {
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", "/api/progress");
+  xhr.onload = function () {
+    if (xhr.status === 200) {
+      const data = JSON.parse(xhr.responseText);
+      const courses = data.courses;
+      $(".bar02-child").each(function (index) {
+        let completed = courses[index].completed;
+        let whole = courses[index].whole;
+        let percent = completed / whole * 100;
+        let item = $(this);
+        setTimeout(function () {
+          item.find(".inner").css("width", percent + "%");
+        }, 150);
+        $(this).find(".bar02-text").text("已上" + completed + "堂");
+      });
+    }
+  };
+  xhr.send();
+}
+loadProgress();
