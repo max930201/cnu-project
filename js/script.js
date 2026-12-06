@@ -848,3 +848,21 @@ $("#message-form").on("submit", function(e){
   };
   xhr.send(JSON.stringify({ name: name, content: content }));
 });
+//給前端的server-status資料
+function loadServerStatus() {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "/api/time");              // ② 方法
+    xhr.onload = function () {
+        if (xhr.status === 200) {              // ③ 成功的狀態碼
+            const data = JSON.parse(xhr.responseText);  // ④ 收到的文字
+            $("#server-status").text("運行 " + data.uptime + " 秒，Node " + data.nodeVersion);  // ⑤⑥ 兩個欄位名
+        } else {
+            $("#server-status").text("伺服器狀態：暫時無法取得");
+        }
+    };
+    xhr.onerror = function () {
+        $("#server-status").text("伺服器狀態：暫時無法取得");
+    };
+    xhr.send();
+}
+loadServerStatus();
