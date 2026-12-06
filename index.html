@@ -485,7 +485,7 @@
         <div id="msg-list"></div>
     </div>
     <div id="tab5" class="tab-content">
-        <h2>Node.js+Express 後端說明</h2>
+        <h2 style="background-color: var(--showmsg-bgcolor); color:--showmsg-color;">Node.js+Express 後端說明</h2>
         <h3>前端與後端的分工</h3>
         <div class="table-wrap">
             <table>
@@ -518,8 +518,57 @@
             <li>後端先判斷長度及有無空白，不合格就回狀態碼 400</li>
             <li>合格的話，用INSERT把資料寫進資料庫，寫入時用&nbsp;?&nbsp;佔位符防止 SQL 注入</li>
             <li>後端回傳狀態碼201給前端</li>
-            <li>前端重新載入列表，用.text()顯示留言內容，不用.html()是因為，瀏覽器會把留言內容當成真正的 HTML 與程式來執行。如果有人留言&lt;img src=x onerror=alert(1)&gt;，其他訪客打開留言板時，那段程式碼會在他們的瀏覽器裡執行，攻擊者可以藉此偷資料或假冒使用者。這種攻擊叫 XSS（跨站腳本攻擊）。用 .text() 的話，同一串字只會當成普通文字顯示在畫面上。</li>
+            <li>前端重新載入列表，用.text()顯示留言內容，不用.html()是因為，瀏覽器會把留言內容當成真正的 HTML 與程式來執行。如果有人留言&lt;img src=x
+                onerror=alert(1)&gt;，其他訪客打開留言板時，那段程式碼會在他們的瀏覽器裡執行，攻擊者可以藉此偷資料或假冒使用者。這種攻擊叫 XSS（跨站腳本攻擊）。用 .text()
+                的話，同一串字只會當成普通文字顯示在畫面上。</li>
         </ol>
+        <h3>API 清單</h3>
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>方法</th>
+                    <th>網址</th>
+                    <th>做什麼(哪個畫面在用它)</th>
+                    <th>需要密碼嗎</th>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/messages</td>
+                    <td>取得留言列表(最新在前，最多50筆)</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/messages</td>
+                    <td>發布留言，後端檢查名字 1～20 字、內容 1～100 字</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/messages/:id</td>
+                    <td>刪除留言板的留言，找不到狀態碼回404</td>
+                    <td>需要</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/admin/messages</td>
+                    <td>取得全部留言，最新的在前，不限筆數（管理後台用）</td>
+                    <td>需要</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/time</td>
+                    <td>回傳伺服器已運行的秒數與 Node.js 版本（首頁伺服器狀態用）</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/progress</td>
+                    <td>回傳兩門課的名稱、總堂數與已上堂數（首頁進度條用）</td>
+                    <td>不需要</td>
+                </tr>
+            </table>
+        </div>
     </div>
 
     <!-- 返回頂部按鈕：放在所有頁籤外面，每個頁籤都看得到 -->
