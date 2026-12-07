@@ -195,6 +195,12 @@ img{
 .cart .content{
     text-align: center;
 }
+.cart .item .content .remove{
+    display: inline-block;
+}
+.cart .item .content .add{
+    display: none;
+}
 
 
 

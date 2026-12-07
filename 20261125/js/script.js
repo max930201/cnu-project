@@ -14,6 +14,7 @@ function bindCart() {
                     }
                 });
                 if (!isExist) {
+                    itemNew.querySelector('.count').min = 0;
                     document.querySelector('.cart').appendChild(itemNew);
                 }
             }
@@ -46,3 +47,23 @@ function loadProducts() {
 }
 
 loadProducts();
+document.querySelector('.cart').addEventListener('click', function (event) {
+    if (event.target.closest('.remove')) {
+        const item = event.target.closest('.item');
+        const input = item.querySelector('.count');
+        const number = Number(input.value) - 1;
+
+        if (number <= 0) {
+            item.remove();
+        } else {
+            input.value = number;
+        }
+    }
+});
+document.querySelector('.cart').addEventListener('input', function (event) {
+    if (event.target.classList.contains('count')) {
+        if (event.target.value === "0") {
+            event.target.closest('.item').remove();
+        }
+    }
+});
