@@ -77,6 +77,15 @@ app.get("/api/products", function (req, res) {
     const rows = db.prepare("SELECT id, name, docs, price FROM products").all()
     res.json({ products: rows })
 })
+app.get("/api/products/:id/image", function (req, res) {
+    const id = Number(req.params.id)
+    const row = db.prepare("SELECT image, image_type FROM products WHERE id = ?").get(id)
+    if (!row) {
+        return res.status(404).json({ error: "找不到商品" })
+    }
+    res.type(row.image_type)
+    res.send(row.image)
+})
 app.listen(3000, function () {
     console.log("開始執行express")
 })
