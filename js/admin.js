@@ -57,3 +57,30 @@ xhr.onerror = function () {                    // ④ 連不上時的事件
     xhr.send();                                   // ⑤ 真正送出
 };
 loadMessages();
+function loadProducts() {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "/api/products");
+    xhr.onload = function () {
+        if (xhr.status === 200) {
+            const data = JSON.parse(xhr.responseText);
+            renderProducts(data.products);
+        } else {
+            $("#admin-status").text("商品載入失敗 " + xhr.status).removeClass("success").addClass("error");
+        }
+    };
+    xhr.send();
+}
+
+function renderProducts(products) {
+    $("#product-list").empty();
+    for (let i = 0; i < products.length; i++) {
+        const p = products[i];
+        const item = $("<div>").addClass("msg-item");
+        const title = $("<strong>").text(p.id + "　" + p.name);
+        const price = $("<p>").text("價格：$" + p.price);
+        item.append(title, price);
+        $("#product-list").append(item);
+    }
+}
+
+loadProducts();
