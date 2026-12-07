@@ -84,7 +84,16 @@ function renderProducts(products) {
                 deleteProduct(p.id);
             }
         });
-        item.append(title, price, btn);
+        const input = $("<input>").attr("type", "number").attr("min", 0).val(p.price);
+        const saveBtn = $("<button>").text("儲存價格");
+        saveBtn.on("click", function () {
+            if (input.val() === "") {
+                alert("請輸入價格");
+                return;
+            }
+            updatePrice(p.id, Number(input.val()));
+        });
+        item.append(title, price, input, saveBtn, btn);
         $("#product-list").append(item);
     }
 }
@@ -103,5 +112,22 @@ function deleteProduct(id) {
     };
     xhr.send();
 }
-
+function updatePrice(id, price) {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PATCH", "/api/products/" + id);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.onload = function () {
+        if (xhr.status === 200) {
+            $("#admin-status").text("價格已更新").removeClass("error").addClass("success");
+            loadProducts();
+        } else {
+            const err = JSON.parse(xhr.responseText);
+            $("#admin-status").text(err.error).removeClass("success").addClass("error");
+        }
+    };
+    xhr.onerror = function () {
+        $("#admin-status").text("連不到伺服器").removeClass("success").addClass("error");
+    };
+    xhr.send(JSON.stringify({ price: price }));
+}
 loadProducts();
