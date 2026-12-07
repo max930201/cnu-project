@@ -50,10 +50,10 @@ function deleteMessage(id) {
         }      // ③ 刪除失敗要顯示的字
     };
 
-xhr.onerror = function () {                    // ④ 連不上時的事件
-    $("#admin-status").text("連不到伺服器").removeClass("success").addClass("error");
-    // ⑤ 要顯示的字 
-};
+    xhr.onerror = function () {                    // ④ 連不上時的事件
+        $("#admin-status").text("連不到伺服器").removeClass("success").addClass("error");
+        // ⑤ 要顯示的字 
+    };
     xhr.send();                                   // ⑤ 真正送出
 };
 loadMessages();
@@ -78,9 +78,30 @@ function renderProducts(products) {
         const item = $("<div>").addClass("msg-item");
         const title = $("<strong>").text(p.id + "　" + p.name);
         const price = $("<p>").text("價格：$" + p.price);
-        item.append(title, price);
+        const btn = $("<button>").text("刪除商品").addClass("delete-btn");
+        btn.on("click", function () {
+            if (confirm("確定要刪除「" + p.name + "」嗎？")) {
+                deleteProduct(p.id);
+            }
+        });
+        item.append(title, price, btn);
         $("#product-list").append(item);
     }
+}
+function deleteProduct(id) {
+    const xhr = new XMLHttpRequest();
+    xhr.open("DELETE", "/api/products/" + id);
+    xhr.onload = function () {
+        if (xhr.status === 200) {
+            loadProducts();
+        } else {
+            $("#admin-status").text("刪除失敗 " + xhr.status).removeClass("success").addClass("error");
+        }
+    };
+    xhr.onerror = function () {
+        $("#admin-status").text("連不到伺服器").removeClass("success").addClass("error");
+    };
+    xhr.send();
 }
 
 loadProducts();
