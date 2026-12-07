@@ -1,7 +1,7 @@
 const path = require("path")
 const express = require("express");
 const app = express();
-const db = require("./db.js")
+const db = require("./database/db.js")
 app.use(express.json())
 function checkAuth(req, res, next) {
     const password = process.env.ADMIN_PASSWORD;    
