@@ -86,6 +86,11 @@ app.get("/api/products/:id/image", function (req, res) {
     res.type(row.image_type)
     res.send(row.image)
 })
+app.use("/shop/css", express.static(path.join(__dirname, "20261125", "css")))
+app.use("/shop/js", express.static(path.join(__dirname, "20261125", "js")))
+app.get("/shop", function (req, res) {
+    res.sendFile(path.join(__dirname, "20261125", "index.html"))
+})
 app.listen(3000, function () {
     console.log("開始執行express")
 })
