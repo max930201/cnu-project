@@ -94,6 +94,18 @@ app.delete("/api/products/:id", checkAuth, function (req, res) {
     }
     res.json({ message: "已刪除" })
 })
+app.patch("/api/products/:id", checkAuth, function (req, res) {
+    const id = Number(req.params.id)
+    const price = req.body.price
+    if (!Number.isInteger(price) || price < 0) {
+        return res.status(400).json({ error: "價格必須是 0 以上的整數" })
+    }
+    const result = db.prepare("UPDATE products SET price = ? WHERE id = ?").run(price, id)
+    if (result.changes === 0) {
+        return res.status(404).json({ error: "找不到這個商品" })
+    }
+    res.json({ message: "已更新" })
+})
 app.use("/shop/css", express.static(path.join(__dirname, "20261125", "css")))
 app.use("/shop/js", express.static(path.join(__dirname, "20261125", "js")))
 app.get("/shop", function (req, res) {
