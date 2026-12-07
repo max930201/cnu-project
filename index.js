@@ -73,6 +73,10 @@ app.get("/api/progress", function (req, res) {
     ]
     res.json({ courses: classes })
 })
+app.get("/api/products", function (req, res) {
+    const rows = db.prepare("SELECT id, name, docs, price FROM products").all()
+    res.json({ products: rows })
+})
 app.listen(3000, function () {
     console.log("開始執行express")
 })
