@@ -20,6 +20,14 @@ ADMIN_PASSWORD=自己設定的管理密碼
 
 這個密碼是留言管理後台用的。**沒有 `.env` 檔案時，`npm start` 會直接報錯而無法啟動**；檔案存在但沒有 `ADMIN_PASSWORD` 這一行時，進入管理後台會顯示「伺服器尚未設定管理密碼」。
 
+接著把商品資料放進資料庫（第一次安裝時執行一次即可）：
+
+```
+node database/seed-products.js
+```
+
+資料庫檔案 `data.db` 不進 git，所以剛拿到專案時裡面沒有任何商品。這個指令會新增 4 筆商品，圖片直接存在資料庫裡。看到「新增完成」代表成功；重複執行會顯示「已經有商品了，不重複新增」，不會多出資料。
+
 然後啟動：
 
 ```
@@ -30,7 +38,7 @@ npm start
 
 - 停止伺服器：`Ctrl + C`
 - 請不要直接雙擊 `index.html` 或用 Live Server 開啟，留言板會連不到後端。
-- 資料庫檔案 `data.db` 不存在時會自動建立。
+- 資料庫檔案 `database/data.db` 不存在時會自動建立（資料表會建好，商品要另外執行上面的指令）。
 - `.env` 存放密碼，已列入 `.gitignore`，不會被上傳到 git。
 
 ### 留言管理後台
@@ -88,7 +96,7 @@ npm start
 
 ## 安全設計
 
-- **只開放前台檔案**：`express.static` 只指向 `css`、`js`、`images`，首頁另以路由回傳。`index.js`、`db.js`、`package.json`、`data.db` 無法從瀏覽器下載。
+- **只開放前台檔案**：`express.static` 只指向 `css`、`js`、`images`，首頁另以路由回傳。`index.js`、`package.json`、`database/` 資料夾（含 `db.js`、`data.db`）無法從瀏覽器下載。
 - **防 XSS**：留言內容一律用 `.text()` 顯示，輸入的 HTML 標籤只會呈現為文字。
 - **防 SQL 注入**：寫入資料庫使用 `?` 佔位符。
 - **後端驗證**：長度與空白檢查在伺服器端執行，不只依賴前端限制。
@@ -99,7 +107,11 @@ npm start
 
 ```
 ├─ index.js          伺服器：路由、驗證、密碼檢查、讀寫資料庫
-├─ db.js             資料庫連線與建立資料表
+├─ database/
+│  ├─ db.js          資料庫連線與建立資料表
+│  ├─ seed-products.js  把商品與圖片存進資料庫（執行一次）
+│  └─ data.db        資料庫檔案（自動建立，不進 git）
+├─ 20261125/         購物車練習頁面，商品圖片的來源
 ├─ index.html        網站頁面
 ├─ admin.html        留言管理頁面
 ├─ .env              管理密碼（自行建立，不進 git）
