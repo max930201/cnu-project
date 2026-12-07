@@ -86,6 +86,14 @@ app.get("/api/products/:id/image", function (req, res) {
     res.type(row.image_type)
     res.send(row.image)
 })
+app.delete("/api/products/:id", checkAuth, function (req, res) {
+    const id = Number(req.params.id)
+    const result = db.prepare("DELETE FROM products WHERE id = ?").run(id)
+    if (result.changes === 0) {
+        return res.status(404).json({ error: "找不到這個商品" })
+    }
+    res.json({ message: "已刪除" })
+})
 app.use("/shop/css", express.static(path.join(__dirname, "20261125", "css")))
 app.use("/shop/js", express.static(path.join(__dirname, "20261125", "js")))
 app.get("/shop", function (req, res) {
