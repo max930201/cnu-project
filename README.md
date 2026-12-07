@@ -26,7 +26,9 @@ ADMIN_PASSWORD=自己設定的管理密碼
 node database/seed-products.js
 ```
 
-資料庫檔案 `data.db` 不進 git，所以剛拿到專案時裡面沒有任何商品。這個指令會新增 4 筆商品，圖片直接存在資料庫裡。看到「新增完成」代表成功；重複執行會顯示「已經有商品了，不重複新增」，不會多出資料。
+資料庫檔案 `data.db` 不進 git，所以剛拿到專案時裡面沒有任何商品。這個指令會依照檔案裡的商品清單新增 5 筆商品（4 款牛奶、1 款綠茶），圖片直接存在資料庫裡。每新增一筆會顯示「新增：商品名稱」；已經存在的同名商品會顯示「已經有了，跳過」，重複執行不會多出資料。
+
+要增加商品時：把圖片（JPEG）放進 `20261125/images/`，在 `database/seed-products.js` 的清單多寫一行，再執行一次這個指令。這支腳本只會新增，不會修改或刪除已經在資料庫裡的商品。
 
 然後啟動：
 
@@ -59,6 +61,7 @@ npm start
 | git、github | git 使用步驟教學 |
 | 前端網頁開發 | CSS `display` 實驗室 |
 | 資管實務專題 | 留言板 |
+| `/shop` | 購物車頁面：商品與圖片來自資料庫，可加入購物車、調整數量、移除 |
 | `/admin`（需密碼） | 留言管理後台：列出全部留言、刪除留言 |
 
 ## 功能與技術對照
@@ -89,10 +92,15 @@ npm start
 | DELETE | `/api/messages/:id` | 刪除指定留言。成功回 200，找不到回 404。**需要管理密碼** |
 | GET | `/api/admin/messages` | 回傳 `{ messages: [...] }`，**全部**留言、最新的在前、不限筆數。**需要管理密碼** |
 | GET | `/admin` | 留言管理頁面。**需要管理密碼** |
+| GET | `/api/products` | 回傳 `{ products: [...] }`，每筆有 `id`、`name`、`docs`、`price`（不含圖片） |
+| GET | `/api/products/:id/image` | 回傳該商品的圖片。找不到回 404 |
+| GET | `/shop` | 購物車頁面 |
 
 標示「需要管理密碼」的路徑使用 HTTP Basic Auth。沒帶帳密或帳密錯誤回 401。`GET`／`POST /api/messages` 是公開的，訪客不用密碼。
 
 資料表 `messages`：`id`、`name`、`content`、`created_at`（以 UTC 儲存，畫面上轉為當地時間）。
+
+資料表 `products`：`id`、`name`、`docs`、`price`、`image`（BLOB，圖片本身）、`image_type`。
 
 ## 安全設計
 
@@ -109,7 +117,7 @@ npm start
 ├─ index.js          伺服器：路由、驗證、密碼檢查、讀寫資料庫
 ├─ database/
 │  ├─ db.js          資料庫連線與建立資料表
-│  ├─ seed-products.js  把商品與圖片存進資料庫（執行一次）
+│  ├─ seed-products.js  把商品清單與圖片存進資料庫
 │  └─ data.db        資料庫檔案（自動建立，不進 git）
 ├─ 20261125/         購物車練習頁面，商品圖片的來源
 ├─ index.html        網站頁面
