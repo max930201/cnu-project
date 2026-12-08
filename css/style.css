@@ -25,6 +25,8 @@
     --server-status-bgc: rgb(28, 218, 247);
     --table-bgc:rgb(123, 222, 196);
     --table-border: black;
+    --link-btn-bg: #efefef;
+    --link-btn-text: black;
 }
 .dark{
     --bg-color: black;
@@ -53,6 +55,8 @@
     --server-status-bgc: rgb(8, 200, 230);
     --table-bgc:rgb(126, 207, 185);
     --table-border: lightgray;
+    --link-btn-bg: #efefef;
+    --link-btn-text: black;
 }
 
 body{
@@ -112,6 +116,17 @@ header{
  background-color: var(--active-btn);
  color: var(--btn-word);
  border: double 15px;
+}
+#shop-link {
+    background-color: var(--link-btn-bg);
+    color: var(--link-btn-text);
+    text-decoration: none;      /* 拿掉底線 */
+    font-family: sans-serif;
+    font-size: 13px;
+    font-weight: normal;
+    padding: 2px 8px;
+    border: 1px solid gray;
+    border-radius: 3px;
 }
 .tab-content {
  display: none;
