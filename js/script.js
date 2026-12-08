@@ -359,23 +359,23 @@ $('#btn13').on('click', function () {
 });
 
 $("#html_content12").text(`<div class="accordion-item">
-    <div class="accordion-title">常見問題：如何使用 slideToggle？</div>
-    <div class="accordion-content">slideToggle() 可以自動根據當前狀態切
+    <div class="accordion-title02">常見問題：如何使用 slideToggle？</div>
+    <div class="accordion-content02">slideToggle() 可以自動根據當前狀態切
     換展開與收合動畫。</div>
     </div>`);
-$(`#css_content12`).text(`.accordion-title {
+$(`#css_content12`).text(`.accordion-title02 {
 background-color: #f1f1f1;
 padding: 12px;
 cursor: pointer;
 font-weight: bold;
 }
-.accordion-content {
+.accordion-content02 {
 display: none;
 padding: 12px;
 border: 1px solid #f1f1f1;
 }`);
-$(`#js_content12`).text(`$('.accordion-title').on('click', function() {
-$(this).next('.accordion-content').slideToggle();
+$(`#js_content12`).text(`$('.accordion-title02').on('click', function() {
+$(this).next('.accordion-content02').slideToggle();
 });`);
 $('.accordion-title02').on('click', function () {
   $(this).next('.accordion-content02').slideToggle();
