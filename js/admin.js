@@ -2,14 +2,14 @@ console.log("admin.js 有載入");
 if (localStorage.getItem("theme") === ("dark")) {   // ① 讀取的方法  ② 深色時存的值
     $("body").addClass("dark");                    // ③ jQuery 加 class
 }
-function loadMessages() {
+function loadMessages(okText) {
     const xhr = new XMLHttpRequest();
     xhr.open("GET", "/api/admin/messages");
     xhr.onload = function () {
         if (xhr.status === 200) {
             const data = JSON.parse(xhr.responseText);
             renderMessages(data.messages);
-            $("#admin-status").text("連線成功 " + xhr.status).removeClass("error").addClass("success");
+            $("#admin-status").text(okText || "連線成功 " + xhr.status).removeClass("error").addClass("success");
         } else {
             $("#admin-status").text("載入失敗 " + xhr.status).removeClass("success").addClass("error");
         }
@@ -44,10 +44,14 @@ function deleteMessage(id) {
     xhr.open('DELETE', "/api/messages/" + id);   // ① 方法  ② 要刪哪一則 
     xhr.onload = function () {
         if (xhr.status === 200) {
-            loadMessages();
-        } else {                                // ② 否則
-            $("#admin-status").text("刪除失敗，找不到這則留言 " + xhr.status).removeClass("success").addClass("error");
-        }      // ③ 刪除失敗要顯示的字
+            loadMessages("已刪除");
+        } else if(xhr.status === 401){                                
+            $("#admin-status").text("請重新登入").removeClass("success").addClass("error")
+        }  else if(xhr.status === 404){                                
+            $("#admin-status").text("找不到這筆資料").removeClass("success").addClass("error")
+        }  else{                              
+            $("#admin-status").text("刪除失敗" + xhr.status).removeClass("success").addClass("error")
+        }  // ③ 刪除失敗要顯示的字
     };
 
     xhr.onerror = function () {                    // ④ 連不上時的事件
@@ -103,8 +107,13 @@ function deleteProduct(id) {
     xhr.onload = function () {
         if (xhr.status === 200) {
             loadProducts();
-        } else {
-            $("#admin-status").text("刪除失敗 " + xhr.status).removeClass("success").addClass("error");
+            $("#admin-status").text("已刪除").removeClass("error").addClass("success");
+        } else if(xhr.status === 401){
+            $("#admin-status").text("請重新登入 " + xhr.status).removeClass("success").addClass("error");
+        }else if(xhr.status === 404){
+            $("#admin-status").text("找不到這筆資料" + xhr.status).removeClass("success").addClass("error");
+        }else{
+            $("#admin-status").text("刪除失敗" + xhr.status).removeClass("success").addClass("error");
         }
     };
     xhr.onerror = function () {
