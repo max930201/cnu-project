@@ -62,20 +62,6 @@
                     jqyery範例2的accordion收好每次上課的練習</p>
             </div>
         </div>
-
-
-
-        <!-- <div class="btn_hover">
-                <p style=" text-align: center; border: outset 5px;">滑鼠移入、移出變換樣式</p>
-                <p class="type">html</p>
-                <p id="html_content" class="content"></p>
-                <p class="type">css</p>
-                <pre><code id="css_content" class="content"></code></pre>
-                <p class="type">js</p>
-                <pre><code id="js_content" class="content"></code></pre>
-                <p class="type">成果⬇️⬇️</p>
-                 <div style="text-align: center;"><button id="btncc" class="btnb1">Hover_me_to_change_color</button></div>
-            </div> -->
         <div class="accordion-title">2026/09/22</div>
         <div class="accordion-content">
             <div id="pra01" class="dom01">
@@ -318,135 +304,134 @@
         </h1>
 
         <div style="justify-content: left;">
-            <form>
-                <ul class="ulcss">
-                    <li>git是什麼?
-                        <blockquote cite="https://git-scm.com">
-                            <p>Git 是一個免費開源的 分散式
-                                <span style="background-color:  yellow;"
-                                    id="git-intro">版本控制系統</span>，旨在快速且有效率地處理從小到大的各種專案。<br>
-                                Git速度極快，並且擁有龐大的 GUI、 託管服務和 命令列工俱生態系統。
-                            </p>
-                            <footer>—— <cite>Git</cite></footer>
-                        </blockquote>
-                    </li>
-                    <li>前置作業
-                        <ol>
-                            <li>首先要先安裝git:<a class="download-link"
-                                    href="https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe"><span
-                                        class="download-link">點我下載2.56.1版</span></a>
-                            </li>
-                            <li>再安裝vs&nbsp;code:<a class="download-link"
-                                    href="https://code.visualstudio.com/thank-you?dv=win32arm64user&build=stable"><span
-                                        class="download-link">點我下載Windows版的VS&nbsp;code</span></a>
-                            </li>
-                        </ol>
-                    </li>
-                    <li>正式使用
-                        <ol>
-                            <li>檢查git版本
-                                <pre><code>git -v 或 git version</code></pre><img src="images/pic05.png"
-                                    class="git-add-code">
-                            </li>
-                            <li>儲存作者資訊
-                                <pre><code>git config --global user.name "使用者名稱"</code>
+
+            <ul class="ulcss">
+                <li>git是什麼?
+                    <blockquote cite="https://git-scm.com">
+                        <p>Git 是一個免費開源的 分散式
+                            <span style="background-color:  yellow;"
+                                id="git-intro">版本控制系統</span>，旨在快速且有效率地處理從小到大的各種專案。<br>
+                            Git速度極快，並且擁有龐大的 GUI、 託管服務和 命令列工俱生態系統。
+                        </p>
+                        <footer>—— <cite>Git</cite></footer>
+                    </blockquote>
+                </li>
+                <li>前置作業
+                    <ol>
+                        <li>首先要先安裝git:<a class="download-link"
+                                href="https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe"><span
+                                    class="download-link">點我下載2.56.1版</span></a>
+                        </li>
+                        <li>再安裝vs&nbsp;code:<a class="download-link"
+                                href="https://code.visualstudio.com/thank-you?dv=win32arm64user&build=stable"><span
+                                    class="download-link">點我下載Windows版的VS&nbsp;code</span></a>
+                        </li>
+                    </ol>
+                </li>
+                <li>正式使用
+                    <ol>
+                        <li>檢查git版本
+                            <pre><code>git -v 或 git version</code></pre><img src="images/pic05.png"
+                                class="git-add-code">
+                        </li>
+                        <li>儲存作者資訊
+                            <pre><code>git config --global user.name "使用者名稱"</code>
 <code>git config --global user.email "電子郵件"</code></pre>
-                            </li>
-                            <li>將資料夾轉成具有版本管理功能的git儲存庫
-                                <ul>
-                                    <li>需要執行git init的指令</li>
-                                    <li>執行完後會在當前資料夾出現一個隱藏的.git資料夾用來儲存變更的歷史，如果不慎把它刪除掉，所有的歷史及備分紀錄皆會消失</li>
-                                </ul>
-                                <pre><code>git init</code></pre>
-                            </li>
-                            <li>使用clear清除終端機的內容
-                                <pre><code>clear</code></pre>
-                            </li>
-                            <li>使用git status查看當前資料夾裡的檔案狀態
-                                <pre><code>git status</code></pre>
-                                <div class="table-wrap">
-                                    <table>
-                                        <tr>
-                                            <th>狀態</th>
-                                            <th>意思</th>
-                                            <th>如何進入此狀態</th>
-                                            <th>VS Code 檔名旁標記</th>
-                                        </tr>
+                        </li>
+                        <li>將資料夾轉成具有版本管理功能的git儲存庫
+                            <ul>
+                                <li>需要執行git init的指令</li>
+                                <li>執行完後會在當前資料夾出現一個隱藏的.git資料夾用來儲存變更的歷史，如果不慎把它刪除掉，所有的歷史及備分紀錄皆會消失</li>
+                            </ul>
+                            <pre><code>git init</code></pre>
+                        </li>
+                        <li>使用clear清除終端機的內容
+                            <pre><code>clear</code></pre>
+                        </li>
+                        <li>使用git status查看當前資料夾裡的檔案狀態
+                            <pre><code>git status</code></pre>
+                            <div class="table-wrap">
+                                <table>
+                                    <tr>
+                                        <th>狀態</th>
+                                        <th>意思</th>
+                                        <th>如何進入此狀態</th>
+                                        <th>VS Code 檔名旁標記</th>
+                                    </tr>
 
-                                        <tr>
-                                            <td>Untracked(未追蹤)</td>
-                                            <td>新檔案，git還不認識</td>
-                                            <td>在已<code>git init</code>的資料夾新增檔案</td>
-                                            <td><strong>U</strong></td>
-                                        </tr>
+                                    <tr>
+                                        <td>Untracked(未追蹤)</td>
+                                        <td>新檔案，git還不認識</td>
+                                        <td>在已<code>git init</code>的資料夾新增檔案</td>
+                                        <td><strong>U</strong></td>
+                                    </tr>
 
-                                        <tr>
-                                            <td>Unmodified(已追蹤，未修改)</td>
-                                            <td>git已追蹤，內容與最後一次相同</td>
-                                            <td><code>git commit</code>完成之後</td>
-                                            <td>無標記</td>
-                                        </tr>
+                                    <tr>
+                                        <td>Unmodified(已追蹤，未修改)</td>
+                                        <td>git已追蹤，內容與最後一次相同</td>
+                                        <td><code>git commit</code>完成之後</td>
+                                        <td>無標記</td>
+                                    </tr>
 
-                                        <tr>
-                                            <td>Modified(已修改)</td>
-                                            <td>已追蹤，內容改了但還沒<code>git add</code></td>
-                                            <td>編輯已提交的檔案</td>
-                                            <td>M</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Staged(已暫存)</td>
-                                            <td>已加入暫存區，等待提交</td>
-                                            <td><code>git add 檔名</code></td>
-                                            <td>新檔案顯示A，既有檔案顯示M</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Committed(已提交)</td>
-                                            <td>已寫入版本紀錄</td>
-                                            <td><code>git commit -m "提交摘要"</code></td>
-                                            <td>無標記(回到unmodified)</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Deleted(已刪除)</td>
-                                            <td>已追蹤的檔案被刪除</td>
-                                            <td>刪除已提交的檔案</td>
-                                            <td>D</td>
-                                        </tr>
-                                    </table>
-                                </div>
-                            </li>
-                            <li>使用git add將檔案由未追蹤改為已追蹤<br>
-                                <pre><code>git add 檔名</code></pre>
-                                <img src="images/pic06.png" class="git-add-code">
-                            </li>
-                            <li>將當前檔案存成一個版本紀錄，並附上一句說明這次做了什麼
-                                <pre><code>git commit -m “簡短訊息”</code></pre>
-                                <img src="images/pic07.png" class="git-add-code">
-                            </li>
-                            <li>修改多個檔案並一次加入暫存區使用
-                                <ul>
-                                    <li><code>git add *.md</code>&nbsp;:&nbsp;表示將所有附檔名為.md的文件，加入暫存區</li>
-                                    <li><code>git add .</code>&nbsp;:&nbsp;表示提交所有有變更的檔案到暫存區</li>
-                                </ul>
-                            </li>
-                            <li>查看所有變更歷史
-                                <pre><code>git log</code></pre>
-                                <img src="images/pic08.png" class="git-add-code" style="width: 60%; height: 60%;">
-                                <div style="display: flex; justify-content: center; align-items: center;">
-                                    <p style="display: inline-block;  border: outset 5px;" padding="5px">按Q可以離開log模式</p>
-                                </div>
-                            </li>
-                            <li>查看log模式簡單版(適合快速瀏覽歷史提交紀錄)
-                                <pre><code>git log --oneline</code></pre>
-                                <img src="images/pic09.png" class="git-add-code">
-                            </li>
-                            <li>還原至歷史的某版本
-                                <pre><code>git checkout 欲還原版本 --欲還原之檔名</code></pre>
-                                <img src="images/pic10.png" class="git-add-code" style="width: 60%; height: 60%;">
-                            </li>
-                        </ol>
-                    </li>
-                </ul>
-            </form>
+                                    <tr>
+                                        <td>Modified(已修改)</td>
+                                        <td>已追蹤，內容改了但還沒<code>git add</code></td>
+                                        <td>編輯已提交的檔案</td>
+                                        <td>M</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Staged(已暫存)</td>
+                                        <td>已加入暫存區，等待提交</td>
+                                        <td><code>git add 檔名</code></td>
+                                        <td>新檔案顯示A，既有檔案顯示M</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Committed(已提交)</td>
+                                        <td>已寫入版本紀錄</td>
+                                        <td><code>git commit -m "提交摘要"</code></td>
+                                        <td>無標記(回到unmodified)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Deleted(已刪除)</td>
+                                        <td>已追蹤的檔案被刪除</td>
+                                        <td>刪除已提交的檔案</td>
+                                        <td>D</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </li>
+                        <li>使用git add將檔案由未追蹤改為已追蹤<br>
+                            <pre><code>git add 檔名</code></pre>
+                            <img src="images/pic06.png" class="git-add-code">
+                        </li>
+                        <li>將當前檔案存成一個版本紀錄，並附上一句說明這次做了什麼
+                            <pre><code>git commit -m “簡短訊息”</code></pre>
+                            <img src="images/pic07.png" class="git-add-code">
+                        </li>
+                        <li>修改多個檔案並一次加入暫存區使用
+                            <ul>
+                                <li><code>git add *.md</code>&nbsp;:&nbsp;表示將所有附檔名為.md的文件，加入暫存區</li>
+                                <li><code>git add .</code>&nbsp;:&nbsp;表示提交所有有變更的檔案到暫存區</li>
+                            </ul>
+                        </li>
+                        <li>查看所有變更歷史
+                            <pre><code>git log</code></pre>
+                            <img src="images/pic08.png" class="git-add-code" style="width: 60%; height: 60%;">
+                            <div style="display: flex; justify-content: center; align-items: center;">
+                                <p style="display: inline-block;  border: outset 5px;" padding="5px">按Q可以離開log模式</p>
+                            </div>
+                        </li>
+                        <li>查看log模式簡單版(適合快速瀏覽歷史提交紀錄)
+                            <pre><code>git log --oneline</code></pre>
+                            <img src="images/pic09.png" class="git-add-code">
+                        </li>
+                        <li>還原至歷史的某版本
+                            <pre><code>git checkout 欲還原版本 --欲還原之檔名</code></pre>
+                            <img src="images/pic10.png" class="git-add-code" style="width: 60%; height: 60%;">
+                        </li>
+                    </ol>
+                </li>
+            </ul>
         </div>
     </div>
     <div id="tab3" class="tab-content">
@@ -487,7 +472,8 @@
         <div id="msg-list"></div>
     </div>
     <div id="tab5" class="tab-content">
-        <h2 style="background-color: var(--showmsg-bgcolor); color:--showmsg-color;padding: 20px; ">Node.js+Express 後端說明</h2>
+        <h2 style="background-color: var(--showmsg-bgcolor); color:--showmsg-color;padding: 20px; ">Node.js+Express 後端說明
+        </h2>
         <p id="tab5-server-status" class="server-status"></p>
         <h3>前端與後端的分工</h3>
         <div class="table-wrap">

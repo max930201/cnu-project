@@ -32,12 +32,6 @@ $('.tab-btn').on('click', function () {
   $(window).scrollTop(0); //切換頁籤#bar就到最左邊，從頭開始
 });
 
-$('#btncc').mouseenter(function () {
-  $(this).removeClass('btnb1').addClass('btnb2')
-})
-$('#btncc').mouseleave(function () {
-  $(this).removeClass('btnb2').addClass('btnb1')
-})
 function updateThemeText() {
   if ($("body").hasClass("dark")) {
     $("#toggleTheme").text("切換淺色主題");
@@ -55,24 +49,6 @@ $("#toggleTheme").on("click", function () {
   localStorage.setItem("theme", $("body").hasClass("dark") ? "dark" : "light");
   updateThemeText();
 });
-$('#html_content').text(`<button id="btncc" class="btnb1">Hover_me_to_change_color</button>`);
-$('#js_content').text(`$("#btncc").mouseenter(function(){
-    $(this).removeClass("btnb1").addClass("btnb2")
-})
-$("#btncc").mouseleave(function(){
-    $(this).removeClass("btnb2").addClass("btnb1")
-})`)
-$('#css_content').text(`.btnb1{
-    color: rgb(10, 13, 15);
-    background-color: aqua;
-}
-
-.btnb2{
-    color:white;
-    background-color: brown;
-}
-`)
-
 $('#html_content02').text(`<p id="currentTime"></p>
  <p id="Number"></p>`);
 $('#css_content02').text(`body{

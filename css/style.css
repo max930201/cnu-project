@@ -150,24 +150,10 @@ header{
 .tab-content02.active {
  display: block;
 }
-#btncc{
-    font-size: 20px;
-    padding: 10px;
-}
 .btn_hover{
     border: solid;
     padding: 5px;
     min-width: 0;
-}
-.btnb1{
-    color: rgb(10, 13, 15);
-    background-color: aqua;
-
-}
-
-.btnb2{
-    color:white;
-    background-color: brown;
 }
 
 .dom01{
