@@ -129,7 +129,11 @@ function updatePrice(id, price) {
         if (xhr.status === 200) {
             $("#admin-status").text("價格已更新").removeClass("error").addClass("success");
             loadProducts();
-        } else {
+        } else if (xhr.status === 401) {
+             $("#admin-status").text("請重新登入").removeClass("success").addClass("error");
+            loadProducts();
+        }
+        else {
             const err = JSON.parse(xhr.responseText);
             $("#admin-status").text(err.error).removeClass("success").addClass("error");
         }
