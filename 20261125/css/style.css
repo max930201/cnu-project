@@ -12,7 +12,7 @@
 }
 body{
     background-color: var(--kaki);
-    font-family: "Lobster", sans-serif;
+    font-family: "Lobster","Huninn", sans-serif;
     /*overflow: hidden; 超出容器的內容隱藏起來*/
 }
 .container{
@@ -201,7 +201,12 @@ img{
 .cart .item .content .add{
     display: none;
 }
-
+.content{
+        text-align: center;
+    }
+button, input{
+    font-family: inherit;     /* 意思是「跟父層一樣」 */
+}
 
 
 
@@ -256,6 +261,19 @@ img{
     .cart .item{
         grid-template-columns: 1fr;
     }
-    
+    .content{
+        text-align: center;
+    }
     /* 螢幕寬度 ≤ 768px 時,才套用這裡的規則 */
+}
+@media (max-width: 500px) {
+    .item img{
+        max-width: 100%;     
+    }
+     .item{
+        grid-template-columns: 1fr;
+    }
+    .content{
+        text-align: center;
+    }
 }

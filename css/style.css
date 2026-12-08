@@ -666,8 +666,8 @@ pre{
 
 
 
-@media (max-width: 600px) {
-    /* 這裡面的規則，只有寬度 600px 以下才生效 */
+@media (max-width: 780px) {
+    
     header{
         flex-direction: column;
         height: auto;
