@@ -1,4 +1,4 @@
-# 2026-12-09 今日進度：API 表、函式計算器、事件三種寫法
+# 2026-12-09 今日進度：API 表、函式計算器、事件三種寫法、切換 A/B
 
 <callout icon="💡" color="blue_bg">
 	**一句話總結**：今天把網站的「API 清單表格」補完整，並在新的「實驗室」頁籤做出兩個小實驗：**會算數的計算器**，和**三種把按鈕接上功能的寫法對照**。
@@ -18,9 +18,28 @@
 | 1-7 | API 表補完整 | ✅ | 每個後端網址都寫進表格：方法、網址、做什麼、要不要密碼 |
 | 2-1 | 函式計算器 | ✅ | 輸入兩個數字按「相加」，並對照「有沒有轉型」的差別 |
 | 2-2 | 事件三種寫法 | ✅ | 同一個功能，用三種不同寫法綁在按鈕上 |
+| 2-3 | 切換 A/B（純 JS 對照 jQuery） | ✅ | 一個「切換」鈕讓內容在 A、B 之間換，用純 JS 和 jQuery 各做一份對照 |
+
+### 今天改到哪些檔案、各改了什麼
+
+| 項目 | 檔案 | 改了什麼 |
+|---|---|---|
+| 1-5 | `js/admin.js` | 刪除留言、刪除商品失敗時，依狀態碼（401、404、其他）顯示不同訊息；修正拼錯的 id 與 class |
+| 1-6 | `js/admin.js` | `updatePrice` 遇到 401 時顯示「請重新登入」，不再因為 `JSON.parse` 失敗而沒反應 |
+| 1-7 | `index.html` | 「Node.js+Express」頁籤的 API 表，新增 4 列，並刪掉多餘的 `<tr>` |
+| 2-1 | `index.html` | 實驗室頁籤（`#tab6`）新增「函式計算器」卡片 |
+| 2-1 | `js/script.js` | 新增 `addNumbers` 函式和「相加」按鈕的點擊事件（含空白提醒） |
+| 2-1 | `css/style.css` | 新增 `.lab-card` 卡片樣式；手機版 media query 讓輸入框、+、按鈕直排 |
+| 2-2 | `index.html` | 實驗室新增「事件三種寫法」卡片，含三顆按鈕和三個空的程式碼框 |
+| 2-2 | `js/script.js` | 三種綁定寫法，以及把程式碼文字塞進三個框 |
+| 2-2 | `css/style.css` | 新增 `pre code { display: block; overflow-x: auto; }`，刪掉 `pre` 的 `overflow-x`，修正複製鈕跟著捲動 |
+| 2-3 | `index.html` | 實驗室新增「切換 A/B」卡片，上面純 JS、下面 jQuery |
+| 2-3 | `css/style.css` | 新增 `.ab-box`、`.ab-b`、`.show-b` 相關規則，決定 A、B 誰顯示 |
+| 2-3 | `js/script.js` | 純 JS 版與 jQuery 版的切換事件 |
+| 其他 | `index.html` | 頁籤名稱改成「前端網頁開發--display」、「資管實務專題--留言板」 |
 
 <callout icon="🧭" color="gray_bg">
-	**怎麼讀這份筆記**：每個項目都有「做了什麼」、「重點觀念」、「我踩到的坑」。點開灰色的小三角（toggle）可以看細節和程式碼。最後一章有**今天最重要的注意事項整理**。
+	**怎麼讀這份筆記**：每個項目依序寫「做了什麼」、「改在哪些檔案、改了什麼」、「程式碼」、「需要知道的觀念」、「我踩到的坑」。點開灰色的小三角（toggle）可以看細節和程式碼。最後一章有**今天最重要的注意事項整理**。
 </callout>
 
 ---
@@ -437,7 +456,178 @@ pre code {
 
 ---
 
-## 五、今天的「注意事項」總整理
+## 五、2-3　切換 A/B：純 JavaScript 對照 jQuery
+
+<callout icon="🔀" color="yellow_bg">
+	**做了什麼**：實驗室頁籤新增第三張卡片。卡片裡**上下**各有一個「切換」按鈕和一個內容區：
+	- 上面是**純 JavaScript** 版
+	- 下面是 **jQuery** 版
+
+	按「切換」，內容在「內容 A」和「內容 B」之間換。兩份做的事完全一樣，只是寫法不同，用來對照看出兩種寫法的差別。兩份互不影響，按上面的不會動到下面。
+</callout>
+
+### 改在哪些檔案、改了什麼
+
+| 檔案 | 改了什麼 | 目的 |
+|---|---|---|
+| `index.html` | 在 `#tab6` 新增一張 `lab-card`，裡面有兩個 `ab-col`（純 JS、jQuery），各有一顆按鈕和一個 `ab-box` 區塊 | 放按鈕和 A、B 兩段內容 |
+| `css/style.css` | 新增 4 條規則：`.ab-box`、`.ab-box .ab-b`、`.ab-box.show-b .ab-a`、`.ab-box.show-b .ab-b` | 決定平常和按下切換後，誰看得見、誰藏起來 |
+| `js/script.js` | 新增兩段事件：一段純 JS、一段 jQuery | 按下按鈕時，開關區塊的 `show-b` class |
+
+### 完整程式碼
+
+<details>
+<summary>index.html：新增的卡片</summary>
+
+```html
+<div class="lab-card">
+    <h2>切換 A/B：純 JS 與 jQuery 對照</h2>
+    <div class="ab-wrap">
+        <div class="ab-col">
+            <h3>純 JavaScript</h3>
+            <button type="button" id="ab-btn-js">切換</button>
+            <div id="ab-box-js" class="ab-box">
+                <span class="ab-a">內容 A</span>
+                <span class="ab-b">內容 B</span>
+            </div>
+        </div>
+        <div class="ab-col">
+            <h3>jQuery</h3>
+            <button type="button" id="jquery-ab-btn-js">切換</button>
+            <div id="jquery-ab-box-js" class="ab-box">
+                <span class="ab-a">內容 A</span>
+                <span class="ab-b">內容 B</span>
+            </div>
+        </div>
+    </div>
+</div>
+```
+
+**白話說明：**
+- 兩份的 `class` 一樣（`ab-box`、`ab-a`、`ab-b`），所以共用同一份 CSS
+- 兩份的 `id` **一定要不同**，因為 `id` 在整頁只能有一個
+- A 和 B 兩段文字**一開始就都放在 HTML 裡**，由 CSS 決定誰看得見
+</details>
+
+<details>
+<summary>css/style.css：新增的規則</summary>
+
+```css
+.ab-box {
+    padding: 8px;
+    border: 1px dashed var(--card-border);
+    margin-bottom: 16px;
+}
+.ab-box .ab-b {
+    display: none;
+}
+.ab-box.show-b .ab-a {
+    display: none;
+}
+.ab-box.show-b .ab-b {
+    display: inline;
+}
+```
+
+**白話說明：**
+
+| 狀態 | 內容 A | 內容 B |
+|---|---|---|
+| 平常（沒有 `show-b`） | 看得見 | `none` 藏起來 |
+| 加上 `show-b` 之後 | `none` 藏起來 | `inline` 看得見 |
+
+- 邊框顏色用 `var(--card-border)`，是現有的 CSS 變數，深色模式會自動換色
+</details>
+
+<details>
+<summary>js/script.js：新增的程式（純 JS 與 jQuery）</summary>
+
+```js
+// 純 JS 版：切換 A/B
+document.getElementById("ab-btn-js").addEventListener("click", function () {
+  document.getElementById("ab-box-js").classList.toggle("show-b");
+});
+
+// jQuery 版：切換 A/B
+$("#jquery-ab-btn-js").on("click", function () {
+  $("#jquery-ab-box-js").toggleClass("show-b");
+});
+```
+
+**逐行白話解釋：**
+
+| 程式 | 白話 |
+|---|---|
+| `document.getElementById("ab-btn-js")` | 找到純 JS 那顆按鈕 |
+| `.addEventListener("click", function () {...})` | 當它被按下，就執行大括號裡的事（2-2 的「寫法三」） |
+| `document.getElementById("ab-box-js").classList.toggle("show-b")` | 找到區塊，把 `show-b` 這個 class「開關」一次 |
+| `$("#jquery-ab-btn-js").on("click", ...)` | jQuery 的寫法：找按鈕，按下時執行 |
+| `$("#jquery-ab-box-js").toggleClass("show-b")` | jQuery 的寫法：找區塊，開關 `show-b` |
+</details>
+
+### 需要知道的觀念
+
+<callout icon="🔁" color="blue_bg">
+	**原生 JavaScript 和 jQuery 的對照表**（今天最重要的收穫）
+	| 要做的事 | 純 JavaScript | jQuery |
+	|---|---|---|
+	| 找元素 | `document.getElementById("id")` | `$("#id")` |
+	| 綁定點擊 | `.addEventListener("click", ...)` | `.on("click", ...)` |
+	| 開關 class | `.classList.toggle("show-b")` | `.toggleClass("show-b")` |
+
+	jQuery 是把原生寫法**包得比較短**，兩種做的是同一件事。網站大多用 jQuery，但看得懂原生寫法，才知道 jQuery 底下在做什麼。
+</callout>
+
+<callout icon="🎚️" color="blue_bg">
+	**`toggle` 是「開關」**
+	有這個 class 就**拿掉**，沒有就**加上**。按第一次加上、按第二次拿掉，所以內容會 A、B、A、B 輪流出現。
+</callout>
+
+<callout icon="🧩" color="blue_bg">
+	**分工：JS 只開關 class，CSS 決定長相**
+	JavaScript 沒有直接去改「誰顯示、誰隱藏」，只負責加上或拿掉 `show-b`。真正的顯示隱藏寫在 CSS。好處是：想改外觀（例如換成淡入效果）只要改 CSS，不用動 JS。
+</callout>
+
+<callout icon="🔗" color="blue_bg">
+	**CSS 選擇器：有沒有空格差很多**
+	| 寫法 | 意思 |
+	|---|---|
+	| `.ab-box.show-b` | **同一個元素**同時有 `ab-box` 和 `show-b` 兩個 class（中間沒有空格） |
+	| `.ab-box .ab-b` | `ab-box` **裡面的** `ab-b`（中間有空格，是父子關係） |
+	| `.ab-box.show-b .ab-b` | 同時有 `ab-box` 和 `show-b` 的元素，**裡面的** `ab-b` |
+</callout>
+
+<callout icon="📐" color="blue_bg">
+	**排成「上下」還是「左右」，是 CSS 決定的**
+	`<div>` 是 block 元素，**預設就是上下排**，所以不用寫任何 CSS 就會是純 JS 在上、jQuery 在下。要排成左右，才需要另外加 `display: flex`。
+</callout>
+
+<callout icon="🆔" color="blue_bg">
+	**`id` 不能重複，`class` 可以重複**
+	兩份的 `id` 要不同（`ab-box-js`、`jquery-ab-box-js`），JS 才找得到各自的那一個。`class` 相同沒關係，這樣兩份可以共用同一份 CSS。
+</callout>
+
+### 我踩到的坑
+
+<details>
+<summary>點開看：2-3 踩到的所有坑</summary>
+
+| # | 坑 | 原因與解法 |
+|---|---|---|
+| 1 | CSS：加上 `show-b` 後，A **沒有**消失，變成 A、B 同時出現 | `.ab-box.show-b .ab-a` 寫成 `display: inline`，A 這時候要被藏起來，應該是 `none` |
+| 2 | 改完又出問題：A、B **都不見** | 改 A 那條的時候，連隔壁 `.ab-box.show-b .ab-b` 也一起改成 `none`，B 這時候要被看到，應該是 `inline`。**改到隔壁那條**是我常犯的錯 |
+| 3 | 純 JS 寫成 `classList.toggleClass(...)` | `toggleClass` 是 jQuery 的名字，原生 `classList` 沒有這個方法，按下去 Console 會出現 `classList.toggleClass is not a function`。原生要寫 `classList.toggle(...)`，沒有 `Class` |
+| 4 | 搞不清楚 jQuery 版的 `id` | 右邊的 `id` 是 `jquery-ab-btn-js`、`jquery-ab-box-js`，結尾也是 `js`，很容易和純 JS 那份搞混。要逐字對照 HTML 抄 |
+
+**學到：**
+- 兩條相似的規則要一次檢查一條，改完再看隔壁有沒有被牽連
+- 原生和 jQuery 的方法名稱很像，但不一樣，混用會直接報錯
+- 驗收時除了按按鈕，還要打開 F12 看 Console 有沒有紅字
+</details>
+
+---
+
+## 六、今天的「注意事項」總整理
 
 <callout icon="📌" color="red_bg">
 	**最重要的一條：`.onclick =` 會覆蓋前值**
@@ -461,10 +651,15 @@ pre code {
 | 13 | 會捲動的盒子裡的絕對定位元素會跟著捲 | 讓裡面的 `code` 捲，不要讓 `pre` 捲 |
 | 14 | 拼字錯誤不一定報錯 | `type="numner"` 不會出錯，只是變成普通文字框 |
 | 15 | 改完 JS／CSS 後要 Ctrl+F5 | 不然看到的是舊的快取 |
+| 16 | 原生和 jQuery 的方法名稱很像但不同 | `classList.toggle` ↔ `.toggleClass`，混用會報 `is not a function` |
+| 17 | JS 只開關 class，CSS 決定顯示隱藏 | 要改外觀只改 CSS |
+| 18 | CSS 選擇器有沒有空格差很多 | `.a.b` 是同一個元素有兩個 class；`.a .b` 是 a 裡面的 b |
+| 19 | `id` 不能重複，`class` 可以 | 兩份對照的功能，`id` 要各自取名、`class` 可以共用 |
+| 20 | 改一條規則時要檢查隔壁那條 | 一次改一處，改完看有沒有牽連到相似的規則 |
 
 ---
 
-## 六、驗收清單（我是這樣確認有做對的）
+## 七、驗收清單（我是這樣確認有做對的）
 
 <details>
 <summary>2-1 函式計算器</summary>
@@ -491,10 +686,22 @@ pre code {
 - [x] Console 沒有紅字
 </details>
 
+<details>
+<summary>2-3 切換 A/B</summary>
+
+- [x] 平常上下兩塊都只有「內容 A」
+- [x] 按純 JavaScript 的「切換」：只有它自己會 A↔B
+- [x] 按 jQuery 的「切換」：只有它自己會 A↔B，兩份互不影響
+- [x] 視窗縮到 375px，兩份都沒有超出卡片
+- [x] 深色模式看得清楚
+- [x] Console 沒有紅字
+</details>
+
 ---
 
-## 七、接下來
+## 八、接下來
 
-- **2-3　純 JS 切換 A/B**：用 `getElementById` 和 `classList.toggle` 做一個切換功能，旁邊放 jQuery 版對照，會再用到今天學到的「原生 DOM 和 jQuery 的差別」
+- **2-4　Email 格式檢查**：輸入框下方即時提示，沒有 `@` 顯示紅字「格式不正確」，有 `@` 顯示綠字，會用到 `trim()` 和 `includes("@")`
+- **2-5　成績／BMI 計算器**：用 `if` 和三元運算式判斷
 - **1-8　問老師繳交格式**：後端、`node_modules`、資料庫、`.env` 要不要交，最晚 1/5 前問到
 - 繳交日期：**2027/1/12**
