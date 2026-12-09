@@ -634,6 +634,27 @@ pre{
 #tab5 th{
     background-color:  var(--table-bgc);
 }
+.lab-card {
+    background-color: var(--form-bg);
+    color: var(--text-color);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -666,5 +687,19 @@ pre{
         flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
+    }
+    .lab-card input {
+        display: block;
+        margin: 8px 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+     #calc-add {
+        display: block;
+        margin-top: 8px;
+    }
+    .calc-plus{
+        display: block;
+        text-align: center;
     }
 }

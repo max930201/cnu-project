@@ -832,7 +832,7 @@ function loadServerStatus() {
     }
   };
   xhr.onerror = function () {
-    $("#server-status, #tab5-server-status").text("伺服器狀態：暫時無法取得").addClass("offline").removeClass("online"); 
+    $("#server-status, #tab5-server-status").text("伺服器狀態：暫時無法取得").addClass("offline").removeClass("online");
   };
   xhr.send();
 }
@@ -870,3 +870,18 @@ function loadProgress() {
 }
 
 loadProgress();
+
+function addNumbers(a, b) {
+  return a + b;
+}
+
+$("#calc-add").on("click", function () {
+  const a = $("#calc-a").val();
+  const b = $("#calc-b").val();
+  if (a === '' || b === '') {
+    alert("請輸入數字");
+    return;
+  }
+  $("#change").text(addNumbers(Number(a), Number(b)) + "  (數字+數字)");
+  $("#unchange").text(addNumbers(a, b) + "  (字串+字串)");
+});
