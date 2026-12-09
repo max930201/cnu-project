@@ -557,12 +557,34 @@
                     <td>不需要</td>
                 </tr>
                 <tr>
-                <tr>
                     <td>GET</td>
                     <td>/api/products</td>
                     <td>取得所有商品的編號、名稱、說明、價格（購物車頁和管理後台用）</td>
                     <td>不需要</td>
                 </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/products/:id/image</td>
+                    <td>回傳商品圖片，找不到回 404（購物車頁用）</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/products/:id</td>
+                    <td>依照id刪除資料庫裡的商品，找不到回404（管理員介面用）</td>
+                    <td>需要</td>
+                </tr>
+                <tr>
+                    <td>PATCH</td>
+                    <td>/api/products/:id</td>
+                    <td>依照id更改資料庫裡的商品價錢，若更改價格不是0以上的整數回傳400；若找不到該商品則回傳404（管理員介面用）</td>
+                    <td>需要</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/shop</td>
+                    <td>回傳購物車首頁(20261125/index.html)</td>
+                    <td>不需要</td>
                 </tr>
             </table>
         </div>
