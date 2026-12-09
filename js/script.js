@@ -910,3 +910,12 @@ $("#event_code02").text(`document.getElementById("btn-onclick").onclick = functi
 $("#event_code03").text(`document.getElementById("btn-listener").addEventListener("click", function () {
   $("#event-result").text("我是用 addEventListener 寫法綁定的");
 });`);
+
+// 純 JS 版：切換 A/B
+document.getElementById("ab-btn-js").addEventListener("click", function () {
+  document.getElementById("ab-box-js").classList.toggle("show-b");
+});
+// jQuery 版：切換 A/B
+$("#jquery-ab-btn-js").on("click", function () {
+  $("#jquery-ab-box-js").toggleClass("show-b");
+});

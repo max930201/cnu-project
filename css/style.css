@@ -645,6 +645,44 @@ pre{
     padding: 16px;
     margin: 16px 0;
 }
+.ab-box {
+    padding: 8px;
+    border: 1px dashed var(--card-border);
+    margin-bottom: 16px;
+}
+.ab-box .ab-b {
+    display: none;
+}
+.ab-box.show-b .ab-a {
+    display: none;
+}
+.ab-box.show-b .ab-b {
+    display: inline;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
