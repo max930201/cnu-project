@@ -919,3 +919,20 @@ document.getElementById("ab-btn-js").addEventListener("click", function () {
 $("#jquery-ab-btn-js").on("click", function () {
   $("#jquery-ab-box-js").toggleClass("show-b");
 });
+
+// Email 格式檢查
+$("#email-input").on("input", function () {
+  const email = $(this).val().trim();
+  const hint = $("#email-hint");
+
+  if (email === "") {
+    hint.text("").removeClass("success error");
+    return;
+  }
+
+  if (email.includes("@")) {
+    hint.text("格式正確").removeClass("error").addClass("success");
+  } else {
+    hint.text("格式不正確").removeClass("success").addClass("error");
+  }
+});
