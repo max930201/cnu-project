@@ -164,10 +164,13 @@ header{
 
 
 pre{
-    overflow-x: auto;
     background-color: var(--code-bg-color);
     color: white;
     padding: 10px;
+}
+pre code {
+    display: block;
+    overflow-x: auto;
 }
 
 #code_html{

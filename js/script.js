@@ -885,3 +885,28 @@ $("#calc-add").on("click", function () {
   $("#change").text(addNumbers(Number(a), Number(b)) + "  (數字+數字)");
   $("#unchange").text(addNumbers(a, b) + "  (字串+字串)");
 });
+
+// 寫法一：HTML 的 onclick="showByAttr()" 會來找這個函式
+function showByAttr() {
+  $("#event-result").text("我是用 HTML onclick 屬性 寫法綁定的");
+}
+
+// 寫法二：元素的 onclick 屬性
+document.getElementById("btn-onclick").onclick = function () {
+  $("#event-result").text("我是用 element.onclick 寫法綁定的");
+};
+
+// 寫法三：addEventListener 方法
+document.getElementById("btn-listener").addEventListener("click", function () {
+  $("#event-result").text("我是用 addEventListener 寫法綁定的");
+});
+
+$("#event_code01").text(`<button type="button" onclick="showByAttr()">寫法一</button>`);
+
+$("#event_code02").text(`document.getElementById("btn-onclick").onclick = function () {
+  $("#event-result").text("我是用 element.onclick 寫法綁定的");
+};`);
+
+$("#event_code03").text(`document.getElementById("btn-listener").addEventListener("click", function () {
+  $("#event-result").text("我是用 addEventListener 寫法綁定的");
+});`);

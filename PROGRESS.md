@@ -55,6 +55,7 @@
 - 1-6 商品後台驗收（12/09）完成：修正改價遇到 401 時 `JSON.parse` 出錯；學到不是每個回應都是 JSON
 - 1-7 API 表（12/09）：卡在方法填成 `send`／網址、`/shop` 以為是回首頁；學到方法看 `app.` 後面那個字、`res.send` 是回應不是方法、`/api` 開頭給程式拿資料而沒有的是給人看的網頁
 - 2-1 函式計算器（12/09）：卡在 `type="numner"` 拼錯、input 要用 `.val()` 不是 `.text()`、`Number` 寫成 `num`、`<span>` 內嵌 `style` 讓寬螢幕也換行；學到輸入框的值是字串（`"2"+"3"` 是 `"23"`）、`Number("")` 是 0 所以要先擋空字串、jQuery `.val()` 對應原生 `.value`、窄螢幕用 media query 把 input／button 改 block
+- 2-2 事件三種寫法（12/09）：無大卡關；學到 `.onclick =` 是屬性、重複賦值會覆蓋前值，`addEventListener` 可綁多個；`onclick`／`addEventListener` 是原生 DOM 才有，jQuery 物件要用 `.on()`；展示程式碼用 `.text()` 不用跳脫 `<`；既有 bug：`pre` 自己捲動時裡面的絕對定位複製鈕會跟著捲，改成 `pre code { display:block; overflow-x:auto }` 讓 `code` 捲動
 
 ## 提醒
 - 每步完成後做一次 git commit
