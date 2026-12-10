@@ -979,7 +979,8 @@ $("#email-input").on("input", function () {
     hint.text("格式不正確").removeClass("success").addClass("error");
   }
 });
-$('#email_code').text(`/*JS*/$("#email-input").on("input", function () {
+$('#email_code').text(`/*JS*/
+  $("#email-input").on("input", function () {
   const email = $(this).val().trim();
   const hint = $("#email-hint");
 
@@ -1089,7 +1090,7 @@ $("#bmi_code").text(`$("#bmi-btn").on("click", function () {
   }
 
   $("#bmi-result").text("BMI：" + bmi.toFixed(1) + "（" + type + "）");
-});`);                                                             // (2) 結尾
+});`);                                                             
 
 // 2-6 switch：星期幾
 $("#day-btn").on("click", function () {
