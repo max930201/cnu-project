@@ -885,6 +885,20 @@ $("#calc-add").on("click", function () {
   $("#change").text(addNumbers(Number(a), Number(b)) + "  (數字+數字)");
   $("#unchange").text(addNumbers(a, b) + "  (字串+字串)");
 });
+$("#calc_code").text(`function addNumbers(a, b) {
+  return a + b;
+}
+
+$("#calc-add").on("click", function () {
+  const a = $("#calc-a").val();
+  const b = $("#calc-b").val();
+  if (a === '' || b === '') {
+    alert("請輸入數字");
+    return;
+  }
+  $("#change").text(addNumbers(Number(a), Number(b)) + "  (數字+數字)");
+  $("#unchange").text(addNumbers(a, b) + "  (字串+字串)");
+});`)
 
 // 寫法一：HTML 的 onclick="showByAttr()" 會來找這個函式
 function showByAttr() {
@@ -920,6 +934,35 @@ $("#jquery-ab-btn-js").on("click", function () {
   $("#jquery-ab-box-js").toggleClass("show-b");
 });
 
+$('#ab_code').text(`// 純 JavaScript
+  document.getElementById("ab-btn-js").addEventListener("click", function () {
+  document.getElementById("ab-box-js").classList.toggle("show-b");
+});
+// jQuery
+$("#jquery-ab-btn-js").on("click", function () {
+  $("#jquery-ab-box-js").toggleClass("show-b");
+});
+
+
+/* CSS：.show-b 出現時，A 隱藏、B 顯示 */
+.ab-box {
+    padding: 8px;
+    border: 1px dashed var(--card-border);
+    margin-bottom: 16px;
+}
+
+.ab-box .ab-b {
+    display: none;
+}
+
+.ab-box.show-b .ab-a {
+    display: none;
+}
+
+.ab-box.show-b .ab-b {
+    display: inline;
+}`);
+
 // Email 格式檢查
 $("#email-input").on("input", function () {
   const email = $(this).val().trim();
@@ -936,9 +979,46 @@ $("#email-input").on("input", function () {
     hint.text("格式不正確").removeClass("success").addClass("error");
   }
 });
+$('#email_code').text(`/*JS*/$("#email-input").on("input", function () {
+  const email = $(this).val().trim();
+  const hint = $("#email-hint");
 
+  if (email === "") {
+    hint.text("").removeClass("success error");
+    return;
+  }
+
+  if (email.includes("@")) {
+    hint.text("格式正確").removeClass("error").addClass("success");
+  } else {
+    hint.text("格式不正確").removeClass("success").addClass("error");
+  }
+});
+    /*css*/
+    #email-hint.success {
+      color: var(--hint-ok);
+}
+
+#email-hint.error {
+  color: var(--hint-bad);
+}
+/* 顏色來自 CSS 變數，:root 和 .dark 各有一份 */
+    `);
 // 成績判斷
 $("#score-btn").on("click", function () {
+  const score = $("#score-input").val();
+  if (score === "") {
+    alert("請輸入分數");
+    return;
+  }
+  if (Number(score) < 0 || Number(score) > 100) {
+    alert("請輸入0~100的分數");
+    return;
+  }
+  const result = Number(score) >= 60 ? "及格" : "不及格";
+  $("#score-result").text(result);
+});
+$("#score_code").text(`$("#score-btn").on("click", function () {
   const score = $("#score-input").val();
   if (score === "")  {
     alert("請輸入分數");
@@ -950,8 +1030,7 @@ $("#score-btn").on("click", function () {
   }
   const result = Number(score) >= 60 ? "及格" : "不及格";
   $("#score-result").text(result);
-});
-
+});`)
 // BMI 計算
 $("#bmi-btn").on("click", function () {
   const height = $("#bmi-height").val();
@@ -982,10 +1061,71 @@ $("#bmi-btn").on("click", function () {
 
   $("#bmi-result").text("BMI：" + bmi.toFixed(1) + "（" + type + "）");
 });
+$("#bmi_code").text(`$("#bmi-btn").on("click", function () {
+  const height = $("#bmi-height").val();
+  const weight = $("#bmi-weight").val();
+
+  if (height === "" || weight === "") {
+    alert("請輸入身高和體重");
+    return;
+  }
+  if (Number(height) <= 0 || Number(weight) <= 0) {
+    alert("身高和體重必須大於 0");
+    return;
+  }
+
+  const meter = Number(height) / 100;
+  const bmi = Number(weight) / (meter * meter);
+
+  let type;
+  if (bmi < 18.5) {
+    type = "過輕";
+  } else if (bmi < 24) {
+    type = "正常";
+  } else if (bmi < 27) {
+    type = "過重";
+  } else {
+    type = "肥胖";
+  }
+
+  $("#bmi-result").text("BMI：" + bmi.toFixed(1) + "（" + type + "）");
+});`);                                                             // (2) 結尾
 
 // 2-6 switch：星期幾
 $("#day-btn").on("click", function () {
-    let day = Number($("#day-input").val());   //把文字轉成數字
+  let day = Number($("#day-input").val());   //把文字轉成數字
+  let text;
+
+  switch (day) {
+    case 1:
+      text = "星期一";
+      break;
+    case 2:
+      text = "星期二";
+      break;
+    case 3:
+      text = "星期三";
+      break;
+    case 4:
+      text = "星期四";
+      break;
+    case 5:
+      text = "星期五";
+      break;
+    case 6:
+      text = "星期六";
+      break;
+    case 7:
+      text = "星期日";
+      break;
+    default:                                //上面都不符合時走這裡
+      text = "查無";
+  }
+
+  $("#day-result").text(text);
+});
+$("#day_code").text(`$("#day-btn").on("click", function () {
+    let day = Number($("#day-input").val());
     let text;
 
     switch (day) {
@@ -1010,44 +1150,73 @@ $("#day-btn").on("click", function () {
         case 7:
             text = "星期日";
             break;
-        default:                                //上面都不符合時走這裡
+        default:  //較特殊
             text = "查無";
     }
 
     $("#day-result").text(text);
-});
+});`);
 // 2-6 || 與 ?? 的差別
 $("#or-btn").on("click", function () {
-    let result = 0 || 100;                       
+  let result = 0 || 100;
+  $("#logic-result").text("0 || 100 的結果是 " + result);
+  $("#logic-note").text("|| 把 0、空字串、false 都當成「沒有值」");
+});
+$("#logic_code").text(`// 0 || 100
+$("#or-btn").on("click", function () {
+    let result = 0 || 100;
     $("#logic-result").text("0 || 100 的結果是 " + result);
     $("#logic-note").text("|| 把 0、空字串、false 都當成「沒有值」");
-}); 
+});
+
+// 0 ?? 100
+$("#nullish-btn").on("click", function () {
+    let result = 0 ?? 100;
+    $("#logic-result").text("0 ?? 100 的結果是 " + result);
+    $("#logic-note").text("?? 只有左邊是 null／undefined 才換成右邊");
+});`);
 
 $("#nullish-btn").on("click", function () {
-    let result = 0 ?? 100;                       
-    $("#logic-result").text("0 ?? 100 的結果是 " + result );
-    $("#logic-note").text(" ?? 只有左邊是 null／undefined 才換成右邊");
+  let result = 0 ?? 100;
+  $("#logic-result").text("0 ?? 100 的結果是 " + result);
+  $("#logic-note").text(" ?? 只有左邊是 null／undefined 才換成右邊");
 });
 
 
 //var 迴圈
 $("#var-btn").on("click", function () {
-    $("#var-result").text("");                         // 先清空，才能重複按
-    for (var i = 0; i < 3; i++) {                   //跑 3 圈 0,1,2
+  $("#var-result").text("");                         // 先清空，才能重複按
+  for (var i = 0; i < 3; i++) {                   //跑 3 圈 0,1,2
+    setTimeout(function () {
+      $("#var-result").text($("#var-result").text() + i + " ");   //印出 i，後面加空格
+    }, 100);
+  }
+});
+$("#var_code").text(`$("#var-btn").on("click", function () {
+    $("#var-result").text("");
+    for (var i = 0; i < 3; i++) {
         setTimeout(function () {
-            $("#var-result").text($("#var-result").text() + i + " ");   //印出 i，後面加空格
+            $("#var-result").text($("#var-result").text() + i + " ");
         }, 100);
     }
-});
+});`);
 // let 迴圈
 $("#let-btn").on("click", function () {
+  $("#let-result").text("");
+  for (let i = 0; i < 3; i++) {
+    setTimeout(function () {
+      $("#let-result").text($("#let-result").text() + i + " ");
+    }, 100);
+  }
+});
+$("#let_code").text(`$("#let-btn").on("click", function () {
     $("#let-result").text("");
-    for (let i = 0; i < 3; i++) {                    
+    for (let i = 0; i < 3; i++) {
         setTimeout(function () {
             $("#let-result").text($("#let-result").text() + i + " ");
         }, 100);
     }
-});
+});`);
 
 
 
