@@ -59,6 +59,7 @@
 - 2-3 純 JS 切換 A/B（12/09）：卡在 CSS 兩條規則的 `none`／`inline` 改到隔壁那條（A、B 都被藏起來）、純 JS 寫成 jQuery 的 `classList.toggleClass`（原生是 `classList.toggle`）；學到對照：`getElementById`↔`$("#id")`、`addEventListener`↔`.on`、`classList.toggle`↔`.toggleClass`，顯示／隱藏交給 CSS、JS 只開關 class
 - 2-4 Email 格式檢查（12/10）：卡在 `type="email"` 沒改成 `text`（瀏覽器會先檢查，看不出自己寫的程式）、事件寫成 `click`（要 `input` 才會每打一字就觸發）、`contain` 寫錯（正確是 `includes`）；學到 `trim()` 去前後空白、`.includes()` 判斷包含、`$(this)` 指目前觸發的元素、用 `removeClass` 再 `addClass` 避免紅綠同時存在、顏色用 CSS 變數且 `:root`／`.dark` 都要定義
 - 2-5 成績／BMI 計算器（12/10）：卡在 `elif` 與 `else if` 分不清、`Number(score >100)` 括號位置錯（碰巧能用）、BMI 分類多寫 `&& bmi > 18.5` 造成剛好 18.5 或 24 變「肥胖」、想不起 `toFixed`；學到三元運算式（兩選一）、`if / else if` 由上往下成立就停、邊界值要測、`Number("")` 是 0 要先擋、flex 並排＋手機版 media query 改直排；Console 的 `favicon.ico 404` 是既有狀況，與程式無關
+- 2-6 switch／邏輯運算小遊戲（12/10）：卡在 `switch` 的「其他情況」寫法（`default:`）、`.text()` 會把 `&nbsp;` 原樣印出（要空行改用兩個 `<p>` 分行）；學到 `switch` 用嚴格相等所以要先 `Number()`、每個 `case` 要 `break`、`||` 把 0／空字串／false 當沒有值而 `??` 只認 null／undefined（0 是有效值時用 `??`）
 
 ## 提醒
 - 每步完成後做一次 git commit

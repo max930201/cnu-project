@@ -982,3 +982,49 @@ $("#bmi-btn").on("click", function () {
 
   $("#bmi-result").text("BMI：" + bmi.toFixed(1) + "（" + type + "）");
 });
+
+// 2-6 switch：星期幾
+$("#day-btn").on("click", function () {
+    let day = Number($("#day-input").val());   //把文字轉成數字
+    let text;
+
+    switch (day) {
+        case 1:
+            text = "星期一";
+            break;
+        case 2:
+            text = "星期二";
+            break;
+        case 3:
+            text = "星期三";
+            break;
+        case 4:
+            text = "星期四";
+            break;
+        case 5:
+            text = "星期五";
+            break;
+        case 6:
+            text = "星期六";
+            break;
+        case 7:
+            text = "星期日";
+            break;
+        default:                                //上面都不符合時走這裡
+            text = "查無";
+    }
+
+    $("#day-result").text(text);
+});
+// 2-6 || 與 ?? 的差別
+$("#or-btn").on("click", function () {
+    let result = 0 || 100;                       
+    $("#logic-result").text("0 || 100 的結果是 " + result);
+    $("#logic-note").text("|| 把 0、空字串、false 都當成「沒有值」");
+}); 
+
+$("#nullish-btn").on("click", function () {
+    let result = 0 ?? 100;                       
+    $("#logic-result").html("<span style: padding 3px;> 0 ?? 100 的結果是</span> " + result );
+    $("#logic-note").html(" ?? 只有左邊是 null／undefined 才換成右邊");
+});
