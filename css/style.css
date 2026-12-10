@@ -894,3 +894,14 @@ pre {
         text-align: center;
     }
 }
+#logic-note {
+    display: inline-block;          /* (1) 之前 inline 寫的是 inline-block */
+    font-style: italic;       
+    border: 1px solid var(--card-border);
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+#logic-note:empty {                           
+    display: none;
+}

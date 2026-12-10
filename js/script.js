@@ -1025,6 +1025,6 @@ $("#or-btn").on("click", function () {
 
 $("#nullish-btn").on("click", function () {
     let result = 0 ?? 100;                       
-    $("#logic-result").html("<span style: padding 3px;> 0 ?? 100 的結果是</span> " + result );
-    $("#logic-note").html(" ?? 只有左邊是 null／undefined 才換成右邊");
+    $("#logic-result").text("0 ?? 100 的結果是 " + result );
+    $("#logic-note").text(" ?? 只有左邊是 null／undefined 才換成右邊");
 });
