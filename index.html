@@ -600,6 +600,7 @@
             <p>有用 Number() 轉型：<span id="change"></span></p>
             <p>沒有轉型：<span id="unchange"></span></p>
         </div>
+        <br>
         <div class="lab-card">
             <h2>事件三種寫法</h2>
             <button type="button" onclick="showByAttr()">寫法一</button>
@@ -613,6 +614,7 @@
             <p>寫法三的程式碼：</p>
             <pre><code id="event_code03"></code></pre>
         </div>
+        <br>
         <div class="lab-card">
             <h2>切換 A/B：純 JS 與 jQuery 對照</h2>
             <div class="ab-wrap">
@@ -634,10 +636,26 @@
                 </div>
             </div>
         </div>
+        <br>
         <div class="lab-card">
             <h2>Email 格式檢查</h2>
-            <input type="text" id="email-input" placeholder="請輸入 Email">
+            <input type="text" id="email-input" placeholder="請輸入 Email" style="width: 70%;">
             <p id="email-hint"></p>
+        </div>
+        <div class="lab-row">
+            <div class="lab-card">
+                <h2>成績判斷</h2>
+                <input type="number" id="score-input" placeholder="請輸入分數">
+                <button type="button" id="score-btn">判斷</button>
+                <p id="score-result"></p>
+            </div>
+            <div class="lab-card">
+                <h2>BMI 計算</h2>
+                <input type="number" id="bmi-height" placeholder="身高(公分)">
+                <input type="number" id="bmi-weight" placeholder="體重(公斤)">
+                <button type="button" id="bmi-btn">計算</button>
+                <p id="bmi-result"></p>
+            </div>
         </div>
     </div>
 

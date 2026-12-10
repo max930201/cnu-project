@@ -58,6 +58,7 @@
 - 2-2 事件三種寫法（12/09）：無大卡關；學到 `.onclick =` 是屬性、重複賦值會覆蓋前值，`addEventListener` 可綁多個；`onclick`／`addEventListener` 是原生 DOM 才有，jQuery 物件要用 `.on()`；展示程式碼用 `.text()` 不用跳脫 `<`；既有 bug：`pre` 自己捲動時裡面的絕對定位複製鈕會跟著捲，改成 `pre code { display:block; overflow-x:auto }` 讓 `code` 捲動
 - 2-3 純 JS 切換 A/B（12/09）：卡在 CSS 兩條規則的 `none`／`inline` 改到隔壁那條（A、B 都被藏起來）、純 JS 寫成 jQuery 的 `classList.toggleClass`（原生是 `classList.toggle`）；學到對照：`getElementById`↔`$("#id")`、`addEventListener`↔`.on`、`classList.toggle`↔`.toggleClass`，顯示／隱藏交給 CSS、JS 只開關 class
 - 2-4 Email 格式檢查（12/10）：卡在 `type="email"` 沒改成 `text`（瀏覽器會先檢查，看不出自己寫的程式）、事件寫成 `click`（要 `input` 才會每打一字就觸發）、`contain` 寫錯（正確是 `includes`）；學到 `trim()` 去前後空白、`.includes()` 判斷包含、`$(this)` 指目前觸發的元素、用 `removeClass` 再 `addClass` 避免紅綠同時存在、顏色用 CSS 變數且 `:root`／`.dark` 都要定義
+- 2-5 成績／BMI 計算器（12/10）：卡在 `elif` 與 `else if` 分不清、`Number(score >100)` 括號位置錯（碰巧能用）、BMI 分類多寫 `&& bmi > 18.5` 造成剛好 18.5 或 24 變「肥胖」、想不起 `toFixed`；學到三元運算式（兩選一）、`if / else if` 由上往下成立就停、邊界值要測、`Number("")` 是 0 要先擋、flex 並排＋手機版 media query 改直排；Console 的 `favicon.ico 404` 是既有狀況，與程式無關
 
 ## 提醒
 - 每步完成後做一次 git commit

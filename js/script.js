@@ -936,3 +936,49 @@ $("#email-input").on("input", function () {
     hint.text("格式不正確").removeClass("success").addClass("error");
   }
 });
+
+// 成績判斷
+$("#score-btn").on("click", function () {
+  const score = $("#score-input").val();
+  if (score === "")  {
+    alert("請輸入分數");
+    return;
+  }
+  if (Number(score) < 0 || Number(score) >100){
+    alert("請輸入0~100的分數");
+    return;
+  }
+  const result = Number(score) >= 60 ? "及格" : "不及格";
+  $("#score-result").text(result);
+});
+
+// BMI 計算
+$("#bmi-btn").on("click", function () {
+  const height = $("#bmi-height").val();
+  const weight = $("#bmi-weight").val();
+
+  if (height === "" || weight === "") {
+    alert("請輸入身高和體重");
+    return;
+  }
+  if (Number(height) <= 0 || Number(weight) <= 0) {
+    alert("身高和體重必須大於 0");
+    return;
+  }
+
+  const meter = Number(height) / 100;
+  const bmi = Number(weight) / (meter * meter);
+
+  let type;
+  if (bmi < 18.5) {
+    type = "過輕";
+  } else if (bmi < 24) {
+    type = "正常";
+  } else if (bmi < 27) {
+    type = "過重";
+  } else {
+    type = "肥胖";
+  }
+
+  $("#bmi-result").text("BMI：" + bmi.toFixed(1) + "（" + type + "）");
+});

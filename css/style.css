@@ -764,12 +764,42 @@ pre {
 .ab-box.show-b .ab-b {
     display: inline;
 }
+
 #email-hint.success {
     color: var(--hint-ok);
 }
+
 #email-hint.error {
     color: var(--hint-bad);
 }
+
+.lab-row {
+    display: flex;
+    gap: 16px;
+}
+
+.lab-row .lab-card {
+    flex: 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -847,6 +877,11 @@ pre {
         margin: 8px 0;
         width: 100%;
         box-sizing: border-box;
+    }
+
+    .lab-row {
+        flex-direction: column;
+        gap: 0;
     }
 
     #calc-add {
