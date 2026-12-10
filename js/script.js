@@ -1028,3 +1028,27 @@ $("#nullish-btn").on("click", function () {
     $("#logic-result").text("0 ?? 100 的結果是 " + result );
     $("#logic-note").text(" ?? 只有左邊是 null／undefined 才換成右邊");
 });
+
+
+//var 迴圈
+$("#var-btn").on("click", function () {
+    $("#var-result").text("");                         // 先清空，才能重複按
+    for (var i = 0; i < 3; i++) {                   //跑 3 圈 0,1,2
+        setTimeout(function () {
+            $("#var-result").text($("#var-result").text() + i + " ");   //印出 i，後面加空格
+        }, 100);
+    }
+});
+// let 迴圈
+$("#let-btn").on("click", function () {
+    $("#let-result").text("");
+    for (let i = 0; i < 3; i++) {                    
+        setTimeout(function () {
+            $("#let-result").text($("#let-result").text() + i + " ");
+        }, 100);
+    }
+});
+
+
+
+
