@@ -781,7 +781,12 @@ pre {
 .lab-row .lab-card {
     flex: 1;
 }
-
+.str-btns {
+    display: flex;
+    flex-wrap: wrap;   /* 空間不夠時自動換行：wrap */
+    gap: 8px;
+    margin: 8px 0;
+}
 
 
 

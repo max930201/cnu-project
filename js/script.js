@@ -1218,6 +1218,99 @@ $("#let_code").text(`$("#let-btn").on("click", function () {
         }, 100);
     }
 });`);
+// 2-8 字串方法實驗室
+$(".str-btn").on("click", function () {
+  const str = $("#str-input").val();
+  const method = $(this).attr("data-method");
+  let code;
+  let result;
+
+  switch (method) {
+    case "trim":
+      code = 'str.trim()';
+      result = str.trim();
+      break;
+    case "replace":
+      code = 'str.replace("o", "0")';
+      result = str.replace("o", "0");
+      break;
+    case "replaceAll":
+      code = 'str.replaceAll("o", "0")';             
+      result = str.replaceAll("o", "0");
+      break;
+    case "slice":
+      code = 'str.slice(2, 7)';               
+      result = str.slice(2, 7);
+      break;
+    case "split":
+      code = 'str.split(" ")';         
+      result = JSON.stringify(str.split(" "));
+      break;
+  }
+
+  $("#str-origin").text('"' + str + '"');                  
+  $("#str-code").text(code);
+  $("#str-result").text(result);
+});
+$('#str_code').text(`//html
+
+  <div class="lab-card">
+    <h2>字串方法實驗室</h2>
+    <input type="text" id="str-input" placeholder="請輸入文字" value="  hello world  ">
+     <div class="str-btns">
+        <button type="button" class="str-btn" data-method="trim">trim</button>
+        <button type="button" class="str-btn" data-method="replace">replace</button>
+        <button type="button" class="str-btn" data-method="replaceAll">replaceAll</button>
+        <button type="button" class="str-btn" data-method="slice">slice</button>
+        <button type="button" class="str-btn" data-method="split">split</button>
+    </div>
+    <p>原字串：<span id="str-origin"></span></p>
+    <p>使用的程式：<span id="str-code"></span></p>
+    <p>結果：<span id="str-result"></span></p>
+    <pre><code id="str_code"></code></pre>
+ </div>
+
+ //JS
+  $(".str-btn").on("click", function () {
+  const str = $("#str-input").val();
+  const method = $(this).attr("data-method");
+  let code;
+  let result;
+
+  switch (method) {
+    case "trim":
+      code = 'str.trim()';
+      result = str.trim();
+      break;
+    case "replace":
+      code = 'str.replace("o", "0")';
+      result = str.replace("o", "0");
+      break;
+    case "replaceAll":
+      code = 'str.replaceAll("o", "0")';             
+      result = str.replaceAll("o", "0");
+      break;
+    case "slice":
+      code = 'str.slice(2, 7)';               
+      result = str.slice(2, 7);
+      break;
+    case "split":
+      code = 'str.split(" ")';         
+      result = JSON.stringify(str.split(" "));
+      break;
+  }
+
+  $("#str-origin").text('"' + str + '"');                  
+  $("#str-code").text(code);
+  $("#str-result").text(result);
+});`)
+
+
+
+
+
+
+
 
 
 
