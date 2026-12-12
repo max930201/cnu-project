@@ -1090,7 +1090,7 @@ $("#bmi_code").text(`$("#bmi-btn").on("click", function () {
   }
 
   $("#bmi-result").text("BMI：" + bmi.toFixed(1) + "（" + type + "）");
-});`);                                                             
+});`);
 
 // 2-6 switch：星期幾
 $("#day-btn").on("click", function () {
@@ -1235,20 +1235,20 @@ $(".str-btn").on("click", function () {
       result = str.replace("o", "0");
       break;
     case "replaceAll":
-      code = 'str.replaceAll("o", "0")';             
+      code = 'str.replaceAll("o", "0")';
       result = str.replaceAll("o", "0");
       break;
     case "slice":
-      code = 'str.slice(2, 7)';               
+      code = 'str.slice(2, 7)';
       result = str.slice(2, 7);
       break;
     case "split":
-      code = 'str.split(" ")';         
+      code = 'str.split(" ")';
       result = JSON.stringify(str.split(" "));
       break;
   }
 
-  $("#str-origin").text('"' + str + '"');                  
+  $("#str-origin").text('"' + str + '"');
   $("#str-code").text(code);
   $("#str-result").text(result);
 });
@@ -1305,7 +1305,49 @@ $('#str_code').text(`//html
   $("#str-result").text(result);
 });`)
 
+// 註冊問卷
+$("#survey-form").on("submit", function (e) {
+  e.preventDefault();
+  const name = $("#sv-name").val();
+  $("#sv-result").text("已收到，" + name + " 的問卷");
+});
+$("#sv_code").text(`html
 
+  <h2>註冊問卷</h2>
+    <form id="survey-form">
+      <p>
+        <label for="sv-name">姓名：</label>
+        <input type="text" id="sv-name" required>
+     </p>
+     <p>
+        <label for="sv-email">Email：</label>
+        <input type="email" id="sv-email" required>
+     </p>
+      <p>
+        <label for="sv-birth">生日：</label>
+        <input type="date" id="sv-birth" required>
+      </p>
+      <p>
+         性別：
+        <label><input type="radio" name="sv-gender" value="男" required> 男</label>
+        <label><input type="radio" name="sv-gender" value="女"> 女</label>
+      </p>
+      <p>
+         興趣：
+        <label><input type="checkbox" name="sv-hobby" value="閱讀"> 閱讀</label>
+        <label><input type="checkbox" name="sv-hobby" value="遊戲"> 遊戲</label>
+        <label><input type="checkbox" name="sv-hobby" value="運動"> 運動</label>
+      </p>
+      <button type="submit">送出</button>
+   </form>
+   
+   JS
+  $("#survey-form").on("submit", function (e) {
+  e.preventDefault();
+  const name = $("#sv-name").val();
+  $("#sv-result").text("已收到，" + name + " 的問卷");
+});`);
+   
 
 
 

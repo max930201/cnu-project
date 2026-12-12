@@ -599,7 +599,10 @@
 
             <p>有用 Number() 轉型：<span id="change"></span></p>
             <p>沒有轉型：<span id="unchange"></span></p>
-            <pre><code id="calc_code"></code></pre>
+            <details>
+                <summary>看程式碼</summary>
+                <pre><code id="calc_code"></code></pre>
+            </details>
         </div>
         <br>
         <div class="lab-card">
@@ -608,12 +611,18 @@
             <button type="button" id="btn-onclick">寫法二</button>
             <button type="button" id="btn-listener">寫法三</button>
             <p id="event-result"></p>
-            <p>寫法一的程式碼：</p>
-            <pre><code id="event_code01"></code></pre>
-            <p>寫法二的程式碼：</p>
-            <pre><code id="event_code02"></code></pre>
-            <p>寫法三的程式碼：</p>
-            <pre><code id="event_code03"></code></pre>
+            <details>
+                <summary>寫法一的程式碼</summary>
+                <pre><code id="event_code01"></code></pre>
+            </details>
+            <details>
+                <summary>寫法二的程式碼</summary>
+                <pre><code id="event_code02"></code></pre>
+            </details>
+            <details>
+                <summary>寫法三的程式碼</summary>
+                <pre><code id="event_code03"></code></pre>
+            </details>
         </div>
         <br>
         <div class="lab-card">
@@ -636,14 +645,20 @@
                     </div>
                 </div>
             </div>
-            <pre><code id="ab_code"></code></pre>
+            <details>
+                <summary>看程式碼</summary>
+                <pre><code id="ab_code"></code></pre>
+            </details>
         </div>
         <br>
         <div class="lab-card">
             <h2>Email 格式檢查</h2>
             <input type="text" id="email-input" placeholder="請輸入 Email" style="width: 70%;">
             <p id="email-hint"></p>
-            <pre><code id="email_code"></code></pre>
+            <details>
+                <summary>看程式碼</summary>
+                <pre><code id="email_code"></code></pre>
+            </details>
         </div>
         <div class="lab-row">
             <div class="lab-card">
@@ -651,7 +666,10 @@
                 <input type="number" id="score-input" placeholder="請輸入分數">
                 <button type="button" id="score-btn">判斷</button>
                 <p id="score-result"></p>
-                <pre><code id="score_code"></code></pre>
+                <details>
+                    <summary>看程式碼</summary>
+                    <pre><code id="score_code"></code></pre>
+                </details>
             </div>
             <div class="lab-card">
                 <h2>BMI 計算</h2>
@@ -659,7 +677,10 @@
                 <input type="number" id="bmi-weight" placeholder="體重(公斤)">
                 <button type="button" id="bmi-btn">計算</button>
                 <p id="bmi-result"></p>
-                <pre><code id="bmi_code"></code></pre>
+                <details>
+                    <summary>看程式碼</summary>
+                    <pre><code id="bmi_code"></code></pre>
+                </details>
             </div>
         </div>
         <div class="lab-row">
@@ -668,7 +689,10 @@
                 <input type="number" id="day-input" placeholder="輸入 1～7">
                 <button type="button" id="day-btn">查詢</button>
                 <p id="day-result"></p>
-                <pre><code id="day_code"></code></pre>
+                <details>
+                    <summary>看程式碼</summary>
+                    <pre><code id="day_code"></code></pre>
+                </details>
             </div>
             <div class="lab-card">
                 <h2>|| 與 ?? 的差別</h2>
@@ -678,7 +702,10 @@
                 </div>
                 <p id="logic-result"></p>
                 <p id="logic-note"></p>
-                <pre><code id="logic_code"></code></pre>
+                <details>
+                    <summary>看程式碼</summary>
+                    <pre><code id="logic_code"></code></pre>
+                </details>
             </div>
         </div>
         <div class="lab-row">
@@ -686,30 +713,104 @@
                 <h2>var 迴圈</h2>
                 <button type="button" id="var-btn">執行</button>
                 <p id="var-result"></p>
-                <pre><code id="var_code"></code></pre>
+                <details>
+                    <summary>看程式碼</summary>
+                    <pre><code id="var_code"></code></pre>
+                </details>
             </div>
             <div class="lab-card">
                 <h2>let 迴圈</h2>
                 <button type="button" id="let-btn">執行</button>
                 <p id="let-result"></p>
-                <pre><code id="let_code"></code></pre>
+                <details>
+                    <summary>看程式碼</summary>
+                    <pre><code id="let_code"></code></pre>
+                </details>
             </div>
         </div>
         <div class="lab-card">
             <h2>字串方法實驗室</h2>
-            <input type="text" id="str-input" placeholder="請輸入文字" value="  hello world  ">
-            <div class="str-btns">
-                <button type="button" class="str-btn" data-method="trim">trim</button>
-                <button type="button" class="str-btn" data-method="replace">replace</button>
-                <button type="button" class="str-btn" data-method="replaceAll">replaceAll</button>
-                <button type="button" class="str-btn" data-method="slice">slice</button>
-                <button type="button" class="str-btn" data-method="split">split</button>
+            <div class="lab-split">
+                <div class="lab-main">
+                    <input type="text" id="str-input" placeholder="請輸入文字" value="  hello world  ">
+                    <div class="str-btns">
+                        <button type="button" class="str-btn" data-method="trim">trim</button>
+                        <button type="button" class="str-btn" data-method="replace">replace</button>
+                        <button type="button" class="str-btn" data-method="replaceAll">replaceAll</button>
+                        <button type="button" class="str-btn" data-method="slice">slice</button>
+                        <button type="button" class="str-btn" data-method="split">split</button>
+                    </div>
+                    <p>原字串：<span id="str-origin"></span></p>
+                    <p>使用的程式：<span id="str-code"></span></p>
+                    <p>結果：<span id="str-result"></span></p>
+                    <details>
+                        <summary>看程式碼</summary>
+                        <pre><code id="str_code"></code></pre>
+                    </details>
+                </div>
+                <div class="lab-note">
+                    <h3>五個方法在做什麼</h3>
+                    <ul>
+                        <li><b>trim</b>：將字串前後空格去掉</li>
+                        <li><b>replace</b>：只換從左邊數來第一個符合的文字</li>
+                        <li><b>replaceAll</b>：換掉整個字串所有符合的文字</li>
+                        <li><b>slice</b>：取出一段，含頭不含尾</li>
+                        <li><b>split</b>：切割字串並且切開後得到的是「陣列」</li>
+                    </ul>
+                </div>
             </div>
-            <p>原字串：<span id="str-origin"></span></p>
-            <p>使用的程式：<span id="str-code"></span></p>
-            <p>結果：<span id="str-result"></span></p>
-            <pre><code id="str_code"></code></pre>
         </div>
+        <div class="lab-card">
+            <h2>註冊問卷</h2>
+            <div class="lab-split">
+                <div class="lab-main">
+                        <form id="survey-form">
+                            <p>
+                                <label for="sv-name">姓名：</label>
+                                <input type="text" id="sv-name" required>
+                            </p>
+                            <p>
+                                <label for="sv-email">Email：</label>
+                                <input type="email" id="sv-email" required>
+                            </p>
+                            <p>
+                                <label for="sv-birth">生日：</label>
+                                <input type="date" id="sv-birth" required>
+                            </p>
+                            <p>
+                                性別：
+                                <label><input type="radio" name="sv-gender" value="男" required> 男</label>
+                                <label><input type="radio" name="sv-gender" value="女"> 女</label>
+                            </p>
+                            <p>
+                                興趣：
+                                <label><input type="checkbox" name="sv-hobby" value="閱讀"> 閱讀</label>
+                                <label><input type="checkbox" name="sv-hobby" value="遊戲"> 遊戲</label>
+                                <label><input type="checkbox" name="sv-hobby" value="運動"> 運動</label>
+                            </p>
+                            <button type="submit">送出</button>
+                        </form>
+                        <p id="sv-result"></p>
+                        <details>
+                            <summary>看程式碼</summary>
+                            <pre><code id="sv_code"></code></pre>
+                        </details>
+                </div>
+                <div class="lab-note">
+                    <h3>這張表單用到的功能</h3>
+                    <ul>
+                        <li><b>required</b>：要求一定要填寫，不能空白</li>
+                        <li><b>input &nbsp;type="email"</b>：要求一定要是正確的email格式(要有@且@前後都要有內容)</li>
+                        <li><b>input &nbsp;type="date"</b>：跳出日期選擇器，不用自己打日期</li>
+                        <li><b>input &nbsp;type="radio"（單選）</b>：只能選一個(同一組要用相同的name)</li>
+                        <li><b>input &nbsp;type="checkbox"（複選）</b>：可以同時勾多個</li>
+                        <li><b>input &nbsp;type="submit" 事件</b>：按「送出」或按 Enter 都會觸發</li>
+                        <li><b>preventDefault()</b>：取消表單送出的預設行為，所以頁面不會重新整理，輸入的內容才不會消失，改由 JS 處理。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <!-- 返回頂部按鈕：放在所有頁籤外面，每個頁籤都看得到 -->

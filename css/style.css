@@ -70,6 +70,7 @@ body {
     color: var(--text-color);
 }
 
+
 .title {
     display: flex;
     justify-content: center;
@@ -787,7 +788,22 @@ pre {
     gap: 8px;
     margin: 8px 0;
 }
+.lab-split {
+    display: flex;                /* (1) 讓左右兩欄並排 */
+    gap: 20px;
+}
 
+.lab-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.lab-note {
+    flex: 1;
+    min-width: 0;
+    border-left: 1px solid var(--card-border);
+    padding-left: 20px;
+}
 
 
 
@@ -897,6 +913,19 @@ pre {
     .calc-plus {
         display: block;
         text-align: center;
+    }
+    #home{
+        font-size: 15px;
+    } 
+        .lab-split {
+        flex-direction: column;     /* (2) 上下排：column */
+    }
+
+    .lab-note {
+        border-left: none;
+        border-top: 1px solid var(--card-border);
+        padding-left: 0;
+        padding-top: 12px;
     }
 }
 #logic-note {

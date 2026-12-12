@@ -63,6 +63,7 @@
 - 2-7 var／let／const 迴圈示範（12/10）：卡在 `＿＿` 空格忘了換成 `i`（留著會語法錯誤）、`i < 4` 多跑一圈（從 0 數，3 圈是 `< 3`）；學到 `var` 只有一個 `i`、`setTimeout` 到時迴圈早跑完所以印 `3 3 3`，`let` 每圈各有自己的 `i` 所以印 `0 1 2`；另學到 HTML 標籤上的 inline `style` 優先權高於 CSS 檔（2-6 加框時踩到）
 - 2-7a 每個實驗室功能加程式碼展示（12/10，使用者新增）：卡在 `＿＿` 沒換掉、展示文字（反引號內）誤留提示註解、複製貼上沒改乾淨（`let` 展示還寫 `var`）、`/*JS*/` 標示黏在程式第一行、展示漏掉結尾 `});`、縮排亂；學到展示用 `<pre><code id>` 放空的、JS 用 `.text()` 塞反引號多行字串，內容必須與實際程式逐行一致，反引號內的註解會顯示在畫面，一張卡片一張卡片做並驗收
 - 2-8 字串方法實驗室（12/11）：卡在 `data-method` 與 `case` 名稱複製貼上沒改乾淨（`replaceAll` 按鈕寫成 `replace`、`spilt` 拼錯）、展示文字拼錯（`replacwAll`）、`code = 'code' = ...` 多一個 `=` 造成語法錯誤讓全站 JS 停擺、程式碼展示漏掉函式開頭；學到五顆按鈕共用 class＋`data-method`＋`$(this).attr()` 只寫一段、字串方法不改原字串要用變數接、`slice` 含頭不含尾、陣列顯示用 `JSON.stringify`、`code`（展示）與 `result`（真實執行）要成對
+- 2-9 註冊／問卷表單（12/12）：卡在程式碼展示的 id 連字號與底線搞混（`#sv-result` 被塞整段 HTML、`#sv-code` 找不到元素 jQuery 不報錯）、展示內容放進外層卡片標籤、把 `required` 的行為誤說成 `preventDefault()` 的作用；學到 `required`／`type="email"`／`type="date"` 瀏覽器自己檢查、radio 同一個 `name` 才是同一組、監聽 `submit` 不是按鈕 `click`、`e.preventDefault()` 取消送出預設的重新整理；另做：實驗室程式碼區塊用 `<details><summary>` 收起（14 個）、字串／問卷卡片用 `.lab-split` 左右兩欄加說明（flex 欄位要加 `min-width: 0` 避免被長程式撐開）；我方提供的位置說明讓問卷卡片被包進字串卡片，已修正
 
 ## 提醒
 - 每步完成後做一次 git commit
