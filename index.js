@@ -60,16 +60,16 @@ app.get("/api/admin/messages", checkAuth, function (req, res) {
     const messages = db.prepare(`SELECT * FROM messages ORDER BY id DESC `).all()
     res.json({ messages: messages })
 })
-app.get("/api/time", function (req, res) {          // ① 路徑：/api/time
+app.get("/api/time", function (req, res) {          
     res.json({
-        uptime: process.uptime(),                // ② 伺服器已經執行幾秒
-        nodeVersion: process.version              // ③ Node 版本（注意：這個不是函式）
+        uptime: process.uptime(),               
+        nodeVersion: process.version              
     })
 })
 app.get("/api/progress", function (req, res) {
     const classes = [
         { name: "嘉藥---資管實務專題", whole: 18, completed: 12 },
-        { name: "聯成---前端網頁開發", whole: 16, completed: 10 }
+        { name: "聯成---前端網頁開發", whole: 16, completed: 11 }
     ]
     res.json({ courses: classes })
 })
