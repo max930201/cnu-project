@@ -67,6 +67,7 @@
 - 2-10 單選複選結果讀取（12/13）：無大卡關；學到 `:checked` 只選被選中的、單選 `.val()` 取一個、複選用 `.each()` 配 `$(this).val()` 收進陣列再 `join("、")`、沒勾選用三元運算式顯示「未選擇」、同一個表單只留一個 `submit` 事件；改了實際程式，程式碼展示要同步更新
 - 3-1 float 文繞圖示範（12/13）：卡在 jQuery 方法名拼成 `addclass`（應為 `addClass`，語法檢查抓不到）、程式碼展示漏放 CSS（文繞圖核心在 CSS）又把外層卡片整段貼進去、`#float-img` 的 id 選擇器蓋掉 `.float-box img` 的寬度；學到 `float` 只有 `left`／`right`／`none`（沒有 bottom，要做得換 flex 的 `column-reverse`）、浮動後父元素高度會塌所以用 `::after { clear: both; display: table }` 清除、顯示狀態交給 CSS 只用 JS 切 class（`removeClass` 再 `addClass`）、id 選擇器優先權高於 class
 - 3-2 overflow 三種並排（12/13）：卡在三個方塊文字不一致（`auto` 多了一段，差別就不單純是 `overflow`）、一長串數字沒空格不會換行（要加 `word-break: break-all`）、程式碼展示又貼了整張卡片與超長文字、id 留著 `＿＿` 沒換；學到 `overflow` 的 `hidden`（裁掉）／`scroll`（永遠有捲軸）／`auto`（超出才有），比較時要控制變因只改一個條件
+- 排程調整（12/13）：實驗室頁籤太長，使用者決定階段 3 的 3-3～3-7（flex 分欄、背景圖、選擇器、position/flex/box-sizing、jQuery 動畫）不做，排程標 `[-]`；3-1、3-2 已完成保留；下一個做階段 4 的 4-1 自我介紹
 
 ## 提醒
 - 每步完成後做一次 git commit
