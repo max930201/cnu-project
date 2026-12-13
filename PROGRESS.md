@@ -66,6 +66,7 @@
 - 2-9 註冊／問卷表單（12/12）：卡在程式碼展示的 id 連字號與底線搞混（`#sv-result` 被塞整段 HTML、`#sv-code` 找不到元素 jQuery 不報錯）、展示內容放進外層卡片標籤、把 `required` 的行為誤說成 `preventDefault()` 的作用；學到 `required`／`type="email"`／`type="date"` 瀏覽器自己檢查、radio 同一個 `name` 才是同一組、監聽 `submit` 不是按鈕 `click`、`e.preventDefault()` 取消送出預設的重新整理；另做：實驗室程式碼區塊用 `<details><summary>` 收起（14 個）、字串／問卷卡片用 `.lab-split` 左右兩欄加說明（flex 欄位要加 `min-width: 0` 避免被長程式撐開）；我方提供的位置說明讓問卷卡片被包進字串卡片，已修正
 - 2-10 單選複選結果讀取（12/13）：無大卡關；學到 `:checked` 只選被選中的、單選 `.val()` 取一個、複選用 `.each()` 配 `$(this).val()` 收進陣列再 `join("、")`、沒勾選用三元運算式顯示「未選擇」、同一個表單只留一個 `submit` 事件；改了實際程式，程式碼展示要同步更新
 - 3-1 float 文繞圖示範（12/13）：卡在 jQuery 方法名拼成 `addclass`（應為 `addClass`，語法檢查抓不到）、程式碼展示漏放 CSS（文繞圖核心在 CSS）又把外層卡片整段貼進去、`#float-img` 的 id 選擇器蓋掉 `.float-box img` 的寬度；學到 `float` 只有 `left`／`right`／`none`（沒有 bottom，要做得換 flex 的 `column-reverse`）、浮動後父元素高度會塌所以用 `::after { clear: both; display: table }` 清除、顯示狀態交給 CSS 只用 JS 切 class（`removeClass` 再 `addClass`）、id 選擇器優先權高於 class
+- 3-2 overflow 三種並排（12/13）：卡在三個方塊文字不一致（`auto` 多了一段，差別就不單純是 `overflow`）、一長串數字沒空格不會換行（要加 `word-break: break-all`）、程式碼展示又貼了整張卡片與超長文字、id 留著 `＿＿` 沒換；學到 `overflow` 的 `hidden`（裁掉）／`scroll`（永遠有捲軸）／`auto`（超出才有），比較時要控制變因只改一個條件
 
 ## 提醒
 - 每步完成後做一次 git commit
