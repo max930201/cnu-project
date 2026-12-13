@@ -1309,7 +1309,16 @@ $('#str_code').text(`//html
 $("#survey-form").on("submit", function (e) {
   e.preventDefault();
   const name = $("#sv-name").val();
-  $("#sv-result").text("已收到，" + name + " 的問卷");
+
+  const gender = $("input[name='sv-gender']:checked").val();   
+  const hobbies = [];
+  $("input[name='sv-hobby']:checked").each(function () {     
+    hobbies.push($(this).val());
+  });
+
+  const hobbyText = hobbies.length === 0 ? "未選擇" : hobbies.join("、");
+
+  $("#sv-result").text("已收到，" + name + " 的問卷　性別：" + gender + "；興趣：" + hobbyText);
 });
 $("#sv_code").text(`html
 
@@ -1342,12 +1351,17 @@ $("#sv_code").text(`html
    </form>
    
    JS
-  $("#survey-form").on("submit", function (e) {
+ $("#survey-form").on("submit", function (e) {
   e.preventDefault();
   const name = $("#sv-name").val();
-  $("#sv-result").text("已收到，" + name + " 的問卷");
-});`);
-   
+
+  const gender = $("input[name='sv-gender']:checked").val();   
+  const hobbies = [];
+  $("input[name='sv-hobby']:checked").each(function () {     
+    hobbies.push($(this).val());
+  });
+
+  const hobbyText = hobbies.length === 0 ? "未選擇" : hobbies.join("、");`)
 
 
 
