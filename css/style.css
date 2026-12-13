@@ -805,6 +805,33 @@ pre {
     padding-left: 20px;
 }
 
+.float-box img {
+    width: 150px;
+    margin: 8px 16px;      
+}
+
+.float-box.float-left img {
+    float: left;           
+}
+
+.float-box.float-right img {
+    float: right;            
+}
+
+.float-box.float-none img {
+    float: none;
+}
+
+.float-box::after {
+    content: "";
+    display: table;          
+    clear: both;
+}
+
+#float-img{
+    width:500px;
+    height:auto;
+}
 
 
 

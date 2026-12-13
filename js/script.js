@@ -1361,7 +1361,74 @@ $("#sv_code").text(`html
     hobbies.push($(this).val());
   });
 
-  const hobbyText = hobbies.length === 0 ? "未選擇" : hobbies.join("、");`)
+  const hobbyText = hobbies.length === 0 ? "未選擇" : hobbies.join("、");
+  $("#sv-result").text("已收到，" + name + " 的問卷　性別：" + gender + "；興趣：" + hobbyText);`)
+
+// float 文繞圖
+$(".float-btn").on("click", function () {
+  const value = $(this).attr("data-float");                 
+
+$(".float-box")
+  .removeClass("float-left float-right float-none")        
+  .addClass("float-" + value);                                  
+});
+$("#float_code").text(`//html
+  <div class="lab-card">
+    <h2>float 文繞圖</h2>
+      <div class="float-buttons">
+        <button type="button" class="float-btn" data-float="left">left</button>
+        <button type="button" class="float-btn" data-float="right">right</button>
+        <button type="button" class="float-btn" data-float="none">none</button>
+      </div>
+      <div class="float-box">
+        <img src="images/pic11.jpg" alt="開班會" id="float-img">
+                <p>這是嘉藥資管113甲&nbsp;三年級上學期，資管實務專題期中考結束後開班會的照片</p>
+      </div>
+      <details>
+        <summary>看程式碼</summary>
+        <pre><code id="float_code"></code></pre>
+      </details>
+  </div>
+
+//css
+
+.float-box img {
+    width: 150px;
+    margin: 8px 16px;      
+}
+
+.float-box.float-left img {
+    float: left;           
+}
+
+.float-box.float-right img {
+    float: right;            
+}
+
+.float-box.float-none img {
+    float: none;
+}
+
+.float-box::after {
+    content: "";
+    display: table;          
+    clear: both;
+}
+
+#float-img{
+    width:500px;
+    height:auto;
+}
+
+//js
+
+$(".float-btn").on("click", function () {
+  const value = $(this).attr("data-float");
+
+  $(".float-box")
+    .removeClass("float-left float-right float-none")
+    .addClass("float-" + value);
+});`);
 
 
 
