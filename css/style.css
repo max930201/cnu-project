@@ -782,14 +782,18 @@ pre {
 .lab-row .lab-card {
     flex: 1;
 }
+
 .str-btns {
     display: flex;
-    flex-wrap: wrap;   /* 空間不夠時自動換行：wrap */
+    flex-wrap: wrap;
+    /* 空間不夠時自動換行：wrap */
     gap: 8px;
     margin: 8px 0;
 }
+
 .lab-split {
-    display: flex;                /* (1) 讓左右兩欄並排 */
+    display: flex;
+    /* (1) 讓左右兩欄並排 */
     gap: 20px;
 }
 
@@ -807,15 +811,15 @@ pre {
 
 .float-box img {
     width: 150px;
-    margin: 8px 16px;      
+    margin: 8px 16px;
 }
 
 .float-box.float-left img {
-    float: left;           
+    float: left;
 }
 
 .float-box.float-right img {
-    float: right;            
+    float: right;
 }
 
 .float-box.float-none img {
@@ -824,14 +828,15 @@ pre {
 
 .float-box::after {
     content: "";
-    display: table;          
+    display: table;
     clear: both;
 }
 
-#float-img{
-    width:500px;
-    height:auto;
+#float-img {
+    width: 500px;
+    height: auto;
 }
+
 .ov-row {
     display: flex;
     gap: 16px;
@@ -846,23 +851,53 @@ pre {
     height: 80px;
     border: 2px solid var(--card-border);
     padding: 8px;
-    word-break: break-all;        /* 長字串也能換行 */
+    word-break: break-all;
+    /* 長字串也能換行 */
 }
 
 .ov-hidden {
-    overflow: hidden;               /* (1) 超出的裁掉 */
+    overflow: hidden;
+    /* 超出的裁掉 */
 }
 
 .ov-scroll {
-    overflow: scroll;               /* (2) 永遠有捲軸 */
+    overflow: scroll;
+    /* 永遠有捲軸 */
 }
 
 .ov-auto {
-    overflow: auto;               /* (3) 超出才有捲軸 */
+    overflow: auto;
+    /* 超出才有捲軸 */
 }
 
+.intro {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+}
 
+.intro-avatar {
+    flex: 1;
+    width: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+}
 
+.intro-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.bar-title {
+    margin-left: 10px;
+}
+
+.intro-group {
+    display: flex;
+    gap: 20px;
+}
 
 
 
@@ -968,11 +1003,14 @@ pre {
         display: block;
         text-align: center;
     }
-    #home{
+
+    #home {
         font-size: 15px;
-    } 
-        .lab-split {
-        flex-direction: column;     /* (2) 上下排：column */
+    }
+
+    .lab-split {
+        flex-direction: column;
+        /* (2) 上下排：column */
     }
 
     .lab-note {
@@ -981,19 +1019,25 @@ pre {
         padding-left: 0;
         padding-top: 12px;
     }
-        .ov-row {
+
+    .ov-row {
+        flex-direction: column;
+    }
+
+    .intro-group {
         flex-direction: column;
     }
 }
+
 #logic-note {
-    display: inline-block;          /* (1) 之前 inline 寫的是 inline-block */
-    font-style: italic;       
+    display: inline-block;
+    /* (1) 之前 inline 寫的是 inline-block */
+    font-style: italic;
     border: 1px solid var(--card-border);
     padding: 8px 16px;
     border-radius: 6px;
 }
 
-#logic-note:empty {                           
+#logic-note:empty {
     display: none;
 }
-
