@@ -71,6 +71,7 @@
 - 4-1 自我介紹（12/16）：卡在 float 讓文字掉到圖片下面、`.intro-group` 規則改版時被誤刪、`<ul>` 放進 `<p>`／`<h3>`、`<un>` 拼錯、多餘 `</div>` 讓進度條跑出 `#home_page`；學到三人並排用外層 `display:flex` 加 `gap`、每張卡片 `flex:1` 等寬、卡片內再用 flex 做左圖右字（取代 float；flex 容器內的 `::after` 會變成多餘欄位所以要刪）、`aspect-ratio:1/1` 加 `border-radius:50%` 做圓形、窄螢幕用 `flex-direction:column`
 - 排程更新（12/16）：新增階段 E「EJS 版購物車」（老師 12/15 範例，期末評分重點），以根目錄 `期末網站_開發進度排程.md` 為最新標準；下一個做 E-0 備份、E-1 安裝 EJS
 - E-1 安裝 EJS（12/16）：卡在不知道固定名稱 `view engine`、`urlencoded`、`res.render` 誤寫成 `res.sendFile`（語法檢查會過，要實際開頁面才發現）、static 的資料夾名誤填成副檔名 `jpg`；學到 `app.set('view engine','ejs')`、表單要 `express.urlencoded` 才拆得開、`res.render('shop')` 會自動找 `views/shop.ejs`、`sendFile` 原封不動送而 `render` 先填資料再送
+- E-2 商品陣列與 EJS 畫出商品清單（12/16）：卡在從 seed 複製漏 `id` 且欄位留著 `file`、`<%` 與 `<%=` 搞混、`products`（整張表）／`image`（欄位）／`images`（資料夾）混淆、欄位寫成 `describe`（實際叫 `docs`）、迴圈忘了用 `}) ` 關閉；學到 `<% %>` 做事、`<%= %>` 印出、`<%# %>` 註解、`forEach((p) => {})` 的 `p` 是現在這一樣商品、檢視原始碼找得到商品文字代表是伺服器畫的
 
 ## 提醒
 - 每步完成後做一次 git commit

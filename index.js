@@ -3,8 +3,15 @@ const express = require("express");
 const app = express();
 const db = require("./database/db.js")
 app.use(express.json())
+/*shop (ejs測試)*/
 app.set('view engine', 'ejs')
 app.use(express.urlencoded({ extended: false }))
+const products = [
+    { id: 1, name: "樂事原味洋芋片", docs: "最好吃的口味(85g)", price: 45, image: "pic01.jpg" },
+    { id: 2, name: "卡拉姆久", docs: "適合不敢吃很辣的人", price:149, image: "pic03.jpg" },
+    { id: 3, name: "德扶巧克力", docs: "平價巧克力", price: 44, image: "pic04.jpg" },
+    { id: 4, name: "原萃日式綠茶", docs: "好喝的日式綠茶", price: 27, image: "pic02.jpg" }
+]
 function checkAuth(req, res, next) {
     const password = process.env.ADMIN_PASSWORD;    
     if (!password) {
@@ -110,9 +117,9 @@ app.patch("/api/products/:id", checkAuth, function (req, res) {
 })
 app.use("/shop/css", express.static(path.join(__dirname, "20261125", "css")))
 app.use("/shop/js", express.static(path.join(__dirname, "20261125", "js")))
-app.use("/shop/images", express.static(path.join(__dirname, "20261125", "images")))
+app.use("/shop/images", express.static(path.join(__dirname, "20261125", "images")))/*允許瀏覽器拿圖片 */
 app.get("/shop", function (req, res) {
-        res.render('shop', { products: [] })
+        res.render('shop', { products: products })
 })
 app.listen(3000, function () {
     console.log("開始執行express")
