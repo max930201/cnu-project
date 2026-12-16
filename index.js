@@ -120,7 +120,12 @@ app.use("/shop/css", express.static(path.join(__dirname, "20261125", "css")))
 app.use("/shop/js", express.static(path.join(__dirname, "20261125", "js")))
 app.use("/shop/images", express.static(path.join(__dirname, "20261125", "images")))/*允許瀏覽器拿圖片 */
 app.get("/shop", function (req, res) {
-    res.render('shop', { products: products })
+    const cartItems = []
+    cart.forEach((c) => {
+        const p = products.find((x) => x.id === c.id)
+        cartItems.push({ id: c.id, name: p.name, price: p.price, qty: c.qty })
+    })
+    res.render('shop', { products: products, cartItems: cartItems })
 })
 // 【加入購物車】有人按 Add to cart 的時候，跑這一整段
 // app.post：只收用 POST 寄來的請求（表單寫的 method="POST"）
@@ -148,14 +153,13 @@ app.post("/shop/cart/:id/add", function (req, res) {
         cart.push({ id: id, qty: 1 })
     }
 
-    // 4. 把購物車現在的樣子印在「終端機」（不是瀏覽器 Console），給我自己檢查用
     console.log(cart)
 
-    // 5. 做完了，把客人送回購物車頁
+
     // 每個請求都一定要回應，不回的話瀏覽器會一直轉圈等
-    // redirect：我不直接給你頁面，我叫你「改去開另一個網址」
-    // '/shop'：要他去開的網址，也就是購物車頁
-    // 303：意思是「你的 POST 我做完了，請改用 GET 去看這一頁」
+    // redirect：不直接給你頁面，改去開另一個網址
+    // '/shop'：改開購物車頁
+    // 303：意思是「你的 POST 我做完了，請改用 GET 去看購物車頁」
     // 流程：按按鈕 → POST /shop/cart/2/add → 收到 303 → 瀏覽器自己 GET /shop → EJS 重畫頁面
     // 這樣網址會停在 /shop，客人按 F5 只是重看頁面，不會重送訂單、多買一個
     res.redirect(303, '/shop')

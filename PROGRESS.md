@@ -73,6 +73,7 @@
 - E-1 安裝 EJS（12/16）：卡在不知道固定名稱 `view engine`、`urlencoded`、`res.render` 誤寫成 `res.sendFile`（語法檢查會過，要實際開頁面才發現）、static 的資料夾名誤填成副檔名 `jpg`；學到 `app.set('view engine','ejs')`、表單要 `express.urlencoded` 才拆得開、`res.render('shop')` 會自動找 `views/shop.ejs`、`sendFile` 原封不動送而 `render` 先填資料再送
 - E-2 商品陣列與 EJS 畫出商品清單（12/16）：卡在從 seed 複製漏 `id` 且欄位留著 `file`、`<%` 與 `<%=` 搞混、`products`（整張表）／`image`（欄位）／`images`（資料夾）混淆、欄位寫成 `describe`（實際叫 `docs`）、迴圈忘了用 `}) ` 關閉；學到 `<% %>` 做事、`<%= %>` 印出、`<%# %>` 註解、`forEach((p) => {})` 的 `p` 是現在這一樣商品、檢視原始碼找得到商品文字代表是伺服器畫的
 - E-3 加入購物車（12/16）：卡在表單網址填成 `p.price`（送出 149 號）又填成 `p.products`、以為要去 `seed-products.js` 加 id、`cart.post`（應為 `cart.push`，錯誤訊息 `is not a function` 先查方法名）、改後端忘了重啟（404）；學到 `<form action method="POST">`、路由 `:id` 與 `req.params.id`（拿到的是文字要 `Number()`）、`res.redirect(303, '/shop')`、`cart.find` 找不到回 `undefined` 所以可接 if、各檔案變數互不相通
+- E-4 進行中（12/17 收工）：第 1 步完成（`/shop` 路由整理出 `cartItems` 傳給樣板，畫面顯示「購物車有 N 種商品」）；卡在 `cartItems: products`、`cartItems: c.cartItems`（`c` 出了 forEach 就不存在）、沒存檔與沒重啟；下次從第 2 步「用 `cartItems.forEach` 畫出購物車」開始，接著「－」與垃圾桶。筆記：`筆記/2026-12-17_首頁自我介紹與EJS購物車_給Notion.md`
 
 ## 提醒
 - 每步完成後做一次 git commit
