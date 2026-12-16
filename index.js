@@ -3,6 +3,8 @@ const express = require("express");
 const app = express();
 const db = require("./database/db.js")
 app.use(express.json())
+app.set('view engine', 'ejs')
+app.use(express.urlencoded({ extended: false }))
 function checkAuth(req, res, next) {
     const password = process.env.ADMIN_PASSWORD;    
     if (!password) {
@@ -108,8 +110,9 @@ app.patch("/api/products/:id", checkAuth, function (req, res) {
 })
 app.use("/shop/css", express.static(path.join(__dirname, "20261125", "css")))
 app.use("/shop/js", express.static(path.join(__dirname, "20261125", "js")))
+app.use("/shop/images", express.static(path.join(__dirname, "20261125", "images")))
 app.get("/shop", function (req, res) {
-    res.sendFile(path.join(__dirname, "20261125", "index.html"))
+        res.render('shop', { products: [] })
 })
 app.listen(3000, function () {
     console.log("開始執行express")

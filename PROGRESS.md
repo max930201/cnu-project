@@ -70,6 +70,7 @@
 - 排程調整（12/13）：實驗室頁籤太長，使用者決定階段 3 的 3-3～3-7（flex 分欄、背景圖、選擇器、position/flex/box-sizing、jQuery 動畫）不做，排程標 `[-]`；3-1、3-2 已完成保留；下一個做階段 4 的 4-1 自我介紹
 - 4-1 自我介紹（12/16）：卡在 float 讓文字掉到圖片下面、`.intro-group` 規則改版時被誤刪、`<ul>` 放進 `<p>`／`<h3>`、`<un>` 拼錯、多餘 `</div>` 讓進度條跑出 `#home_page`；學到三人並排用外層 `display:flex` 加 `gap`、每張卡片 `flex:1` 等寬、卡片內再用 flex 做左圖右字（取代 float；flex 容器內的 `::after` 會變成多餘欄位所以要刪）、`aspect-ratio:1/1` 加 `border-radius:50%` 做圓形、窄螢幕用 `flex-direction:column`
 - 排程更新（12/16）：新增階段 E「EJS 版購物車」（老師 12/15 範例，期末評分重點），以根目錄 `期末網站_開發進度排程.md` 為最新標準；下一個做 E-0 備份、E-1 安裝 EJS
+- E-1 安裝 EJS（12/16）：卡在不知道固定名稱 `view engine`、`urlencoded`、`res.render` 誤寫成 `res.sendFile`（語法檢查會過，要實際開頁面才發現）、static 的資料夾名誤填成副檔名 `jpg`；學到 `app.set('view engine','ejs')`、表單要 `express.urlencoded` 才拆得開、`res.render('shop')` 會自動找 `views/shop.ejs`、`sendFile` 原封不動送而 `render` 先填資料再送
 
 ## 提醒
 - 每步完成後做一次 git commit
