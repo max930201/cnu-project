@@ -57,7 +57,9 @@
                             </div>
                             <div class="price">$<%= p.price %>
                             </div>
-                            <button class="add">Add to cart</button>
+                            <form action="/shop/cart/<%= p.id %>/add" method="POST">
+                                <button class="add">Add to cart</button>
+                            </form>
                         </div>
                     </div>
                     <% }) %>

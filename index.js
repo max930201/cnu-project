@@ -8,17 +8,18 @@ app.set('view engine', 'ejs')
 app.use(express.urlencoded({ extended: false }))
 const products = [
     { id: 1, name: "樂事原味洋芋片", docs: "最好吃的口味(85g)", price: 45, image: "pic01.jpg" },
-    { id: 2, name: "卡拉姆久", docs: "適合不敢吃很辣的人", price:149, image: "pic03.jpg" },
+    { id: 2, name: "卡拉姆久", docs: "適合不敢吃很辣的人", price: 149, image: "pic03.jpg" },
     { id: 3, name: "德扶巧克力", docs: "平價巧克力", price: 44, image: "pic04.jpg" },
     { id: 4, name: "原萃日式綠茶", docs: "好喝的日式綠茶", price: 27, image: "pic02.jpg" }
 ]
+let cart = []
 function checkAuth(req, res, next) {
-    const password = process.env.ADMIN_PASSWORD;    
+    const password = process.env.ADMIN_PASSWORD;
     if (!password) {
         return res.status(500).send("伺服器尚未設定管理密碼");
     }
-    const correct = "Basic " + Buffer.from("admin:" + password).toString("base64");   
-    if (req.headers.authorization === correct ){   // 和上面的correct變數比對
+    const correct = "Basic " + Buffer.from("admin:" + password).toString("base64");
+    if (req.headers.authorization === correct) {   // 和上面的correct變數比對
         return next();                          // 放行
     }
     res.set("WWW-Authenticate", 'Basic realm="admin"');
@@ -69,10 +70,10 @@ app.get("/api/admin/messages", checkAuth, function (req, res) {
     const messages = db.prepare(`SELECT * FROM messages ORDER BY id DESC `).all()
     res.json({ messages: messages })
 })
-app.get("/api/time", function (req, res) {          
+app.get("/api/time", function (req, res) {
     res.json({
-        uptime: process.uptime(),               
-        nodeVersion: process.version              
+        uptime: process.uptime(),
+        nodeVersion: process.version
     })
 })
 app.get("/api/progress", function (req, res) {
@@ -119,7 +120,45 @@ app.use("/shop/css", express.static(path.join(__dirname, "20261125", "css")))
 app.use("/shop/js", express.static(path.join(__dirname, "20261125", "js")))
 app.use("/shop/images", express.static(path.join(__dirname, "20261125", "images")))/*允許瀏覽器拿圖片 */
 app.get("/shop", function (req, res) {
-        res.render('shop', { products: products })
+    res.render('shop', { products: products })
+})
+// 【加入購物車】有人按 Add to cart 的時候，跑這一整段
+// app.post：只收用 POST 寄來的請求（表單寫的 method="POST"）
+// :id：網址裡挖的洞，按卡拉姆久是 /shop/cart/2/add，洞裡就是 2 =>index.js:9~14有定義products變數每一樣商品的id
+app.post("/shop/cart/:id/add", function (req, res) {
+
+    // req.params.id 會把<form action="/shop/cart/<%= p.id %>/add" method="POST"><%= p.id %>裡的值拿出來，但拿到的是文字 "2"
+    // Number() 把它轉成數字 2，因為帳本裡存的是數字，而 "2"(數字) === 2(數值) 是 false,===值以及型別都要一樣才行
+    const id = Number(req.params.id)
+
+    // 找找看這一個id的商品買過了沒
+    // c 代表現在翻到的那一列
+    // c.id === id：c這一列的編號，等於客人這次買的編號嗎？
+    // 找到 → item 是那一列；找不到 → item 是 undefined
+    const item = cart.find((c) => c.id === id)
+
+    //  依照item的結果，走兩條路其中一條
+    // if 會把購物車裡有當成 true，把 undefined 當成 false
+    if (item) {
+        // 買過了：不新增，把那一列原本的數量加 1
+        item.qty = item.qty + 1
+    } else {
+        // 若item是undefined代表沒買過=>用 push 在購物車最後面新增一列，數量從 1 開始
+        // id: id → 左邊是欄位名稱，右邊是Number(req.params.id)算出來的id
+        cart.push({ id: id, qty: 1 })
+    }
+
+    // 4. 把購物車現在的樣子印在「終端機」（不是瀏覽器 Console），給我自己檢查用
+    console.log(cart)
+
+    // 5. 做完了，把客人送回購物車頁
+    // 每個請求都一定要回應，不回的話瀏覽器會一直轉圈等
+    // redirect：我不直接給你頁面，我叫你「改去開另一個網址」
+    // '/shop'：要他去開的網址，也就是購物車頁
+    // 303：意思是「你的 POST 我做完了，請改用 GET 去看這一頁」
+    // 流程：按按鈕 → POST /shop/cart/2/add → 收到 303 → 瀏覽器自己 GET /shop → EJS 重畫頁面
+    // 這樣網址會停在 /shop，客人按 F5 只是重看頁面，不會重送訂單、多買一個
+    res.redirect(303, '/shop')
 })
 app.listen(3000, function () {
     console.log("開始執行express")
