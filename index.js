@@ -164,6 +164,50 @@ app.post("/shop/cart/:id/add", function (req, res) {
     // 這樣網址會停在 /shop，客人按 F5 只是重看頁面，不會重送訂單，多買一個
     res.redirect(303, '/shop')
 })
+// 有人按購物車裡的「－」按鈕的時候，跑這一段code
+// 按洋芋片的「－」是 POST /shop/cart/1/minus，洞 :id 裡就是 1
+app.post("/shop/cart/:id/minus", function (req, res) {
+    // 網址裡拿到的是字串 "1"，用 Number() 轉成數字 1，後面 === 比對才會成功
+    const id = Number(req.params.id)
+
+    // 在 cart 裡找這個編號那一列，找到 → item有增加過；找不到 → item 是 undefined(還未增加)
+    const item = cart.find((c) => c.id === id)
+
+    // !item：! 是「相反」，undefined 是 false，加 ! 變成 true，意思是「沒找到」
+    // 購物車裡根本沒有這個商品（例如有人手動亂打網址），回 404 表示找不到該商品
+    // return：回應送出後結束整段程式
+    if (!item) {
+        return res.status(404).send("購物車裡沒有這個商品")
+    }
+
+    // 找到了：把那一列的數量減 1
+    item.qty = item.qty - 1
+
+    // 減完如果是 0（或小於0），原本在購物車的商品就要刪掉
+    if (item.qty <= 0) {
+        // findIndex：跟 find 很像，但回傳的是「第幾格」(使用者加入購物車的順序決定是第幾格)（從 0 開始數），
+        // 例：cart 是 [洋芋片, 綠茶]，找綠茶的 id，index 就是 1
+        const index = cart.findIndex((c) => c.id === id)
+        // splice(從第幾格開始, 刪幾個)：從第 index 格開始，刪掉 1 個，也就是把這一列拿掉
+        // 例：splice(1, 1) 之後，cart 只剩 [洋芋片]
+        cart.splice(index, 1)/*刪資料的是這一行，但只改記憶體的資料*/
+    }
+
+    // 用 303 叫瀏覽器改用 GET 去開 /shop，EJS 依據最新記憶體裡的cart 重畫
+    res.redirect(303, '/shop')
+})
+app.post("/shop/cart/:id/remove", function (req, res) {
+    const id = Number(req.params.id)
+    const index = cart.findIndex((c) => c.id === id)
+/*找不到商品就回傳-1(這是js規定的)*/
+    if (index === -1) {
+        return res.status(404).send("購物車裡沒有這個商品")
+    }
+
+    cart.splice(index, 1)
+
+    res.redirect(303, '/shop')
+})
 app.listen(3000, function () {
     console.log("開始執行express")
 })

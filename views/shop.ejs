@@ -69,10 +69,16 @@
             <div class="name">CART</div>
             <% cartItems.forEach((item)=> { %>
                 <div class="cart-item">
+                    <form action="/shop/cart/<%= item.id %>/minus" method="POST">
+                        <button>－</button>
+                    </form>
+                    <form action="/shop/cart/<%= item.id %>/remove" method="POST">
+                        <button><i class="fa-solid fa-trash"></i></button>
+                    </form>
                     <div>
                         <%= item.name %>
                     </div>
-                    <div>$<%= item.price %> x <%= item.qty %>
+                    <div>$<%= item.price %> x <%= item.qty %> <!--數量變數名是qty不是quantity -->
                     </div>
                 </div>
                 <% }) %>
