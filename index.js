@@ -135,6 +135,11 @@ app.post("/shop/cart/:id/add", function (req, res) {
     // req.params.id 會把<form action="/shop/cart/<%= p.id %>/add" method="POST"><%= p.id %>裡的值拿出來，但拿到的是文字 "2"
     // Number() 把它轉成數字 2，因為帳本裡存的是數字，而 "2"(數字) === 2(數值) 是 false,===值以及型別都要一樣才行
     const id = Number(req.params.id)
+    const product = products.find((p) => p.id === id)
+
+    if (!product) {
+        return res.status(404).send("沒有這個商品")
+    }
 
     // 找找看這一個id的商品買過了沒
     // c 代表現在翻到的那一列
@@ -156,7 +161,7 @@ app.post("/shop/cart/:id/add", function (req, res) {
     console.log(cart)
 
 
-    
+
     // redirect:不直接給你頁面，改去開另一個網址
     // '/shop':改開購物車頁
     // 303:是「POST 完了，改用 GET 去看購物車頁」
@@ -199,7 +204,7 @@ app.post("/shop/cart/:id/minus", function (req, res) {
 app.post("/shop/cart/:id/remove", function (req, res) {
     const id = Number(req.params.id)
     const index = cart.findIndex((c) => c.id === id)
-/*找不到商品就回傳-1(這是js規定的)*/
+    /*找不到商品就回傳-1(這是js規定的)*/
     if (index === -1) {
         return res.status(404).send("購物車裡沒有這個商品")
     }
