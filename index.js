@@ -156,12 +156,12 @@ app.post("/shop/cart/:id/add", function (req, res) {
     console.log(cart)
 
 
-    // 每個請求都一定要回應，不回的話瀏覽器會一直轉圈等
-    // redirect：不直接給你頁面，改去開另一個網址
-    // '/shop'：改開購物車頁
-    // 303：意思是「你的 POST 我做完了，請改用 GET 去看購物車頁」
-    // 流程：按按鈕 → POST /shop/cart/2/add → 收到 303 → 瀏覽器自己 GET /shop → EJS 重畫頁面
-    // 這樣網址會停在 /shop，客人按 F5 只是重看頁面，不會重送訂單、多買一個
+    
+    // redirect:不直接給你頁面，改去開另一個網址
+    // '/shop':改開購物車頁
+    // 303:是「POST 完了，改用 GET 去看購物車頁」
+    // 流程：按按鈕 -> POST /shop/cart/2/add ->收到 303 -> 瀏覽器自己 GET /shop -> EJS 重畫頁面
+    // 這樣網址會停在 /shop，客人按 F5 只是重看頁面，不會重送訂單，多買一個
     res.redirect(303, '/shop')
 })
 app.listen(3000, function () {
