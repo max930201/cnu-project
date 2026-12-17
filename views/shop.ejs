@@ -67,7 +67,15 @@
         </div>
         <div class="cart">
             <div class="name">CART</div>
-            <p>購物車有 <%= cartItems.length %> 種商品</p>
+            <% cartItems.forEach((item)=> { %>
+                <div class="cart-item">
+                    <div>
+                        <%= item.name %>
+                    </div>
+                    <div>$<%= item.price %> x <%= item.qty %>
+                    </div>
+                </div>
+                <% }) %>
         </div>
 
     </div>
