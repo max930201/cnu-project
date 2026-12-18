@@ -8,7 +8,7 @@ app.set('view engine', 'ejs')
 app.use(express.urlencoded({ extended: false }))
 const products = [
     { id: 1, name: "樂事原味洋芋片", docs: "最好吃的口味(85g)", price: 45, image: "pic01.jpg" },
-    { id: 2, name: "卡拉姆久", docs: "適合不敢吃很辣的人", price: 149, image: "pic03.jpg" },
+    { id: 2, name: "卡拉姆久", docs: "適合不敢吃很辣的人", price: 49, image: "pic03.jpg" },
     { id: 3, name: "德扶巧克力", docs: "平價巧克力", price: 44, image: "pic04.jpg" },
     { id: 4, name: "原萃日式綠茶", docs: "好喝的日式綠茶", price: 27, image: "pic02.jpg" }
 ]
@@ -125,7 +125,10 @@ app.get("/shop", function (req, res) {
         const p = products.find((x) => x.id === c.id)
         cartItems.push({ id: c.id, name: p.name, price: p.price, qty: c.qty })
     })
-    res.render('shop', { products: products, cartItems: cartItems })
+    const total = cartItems.reduce((sum, item) => sum +  item.price * item.qty, 0)
+    console.log("合計", total)
+                         /*左邊(key):給ejs的，所以一定要跟ejs那頁的名稱一樣。右邊(value):可以跟ejs的不一樣*/
+    res.render('shop', { products: products, cartItems: cartItems, total:total }) 
 })
 // 【加入購物車】有人按 Add to cart 的時候，跑這一整段
 // app.post：只收用 POST 寄來的請求（表單寫的 method="POST"）
