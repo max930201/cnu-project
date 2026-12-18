@@ -66,25 +66,25 @@
                 </div>
             </div>
         </div>
-    
-    <p id="server-status" class="server-status"></p>
-    <div class="bar02-father">
-        <p id="progress-status"></p>
-        <div class="bar02-child">
-            <span class="bar-title">嘉藥---資管實務專題</span>
-            <span class="bar02-text"></span>
-            <div class="outer">
-                <div class="inner"></div>
+
+        <p id="server-status" class="server-status"></p>
+        <div class="bar02-father">
+            <p id="progress-status"></p>
+            <div class="bar02-child">
+                <span class="bar-title">嘉藥---資管實務專題</span>
+                <span class="bar02-text"></span>
+                <div class="outer">
+                    <div class="inner"></div>
+                </div>
+            </div>
+            <div class="bar02-child">
+                <span class="bar-title">聯成---前端網頁開發</span>
+                <span class="bar02-text"></span>
+                <div class="outer">
+                    <div class="inner"></div>
+                </div>
             </div>
         </div>
-        <div class="bar02-child">
-            <span class="bar-title">聯成---前端網頁開發</span>
-            <span class="bar02-text"></span>
-            <div class="outer">
-                <div class="inner"></div>
-            </div>
-        </div>
-    </div>
     </div>
 
     <div id="tab1" class="tab-content">
@@ -595,13 +595,13 @@
                 <tr>
                     <td>GET</td>
                     <td>/api/products</td>
-                    <td>取得所有商品的編號、名稱、說明、價格（購物車頁和管理後台用）</td>
+                    <td>取得所有商品的編號、名稱、說明、價格（資料庫商品 API，shop.ejs已不使用，目前只有管理後台（js/admin.js）有用）</td>
                     <td>不需要</td>
                 </tr>
                 <tr>
                     <td>GET</td>
                     <td>/api/products/:id/image</td>
-                    <td>回傳商品圖片，找不到回 404（購物車頁用）</td>
+                    <td>回傳商品圖片，找不到回 404（目前沒有頁面在用）</td>
                     <td>不需要</td>
                 </tr>
                 <tr>
@@ -619,7 +619,25 @@
                 <tr>
                     <td>GET</td>
                     <td>/shop</td>
-                    <td>回傳購物車首頁(20261125/index.html)</td>
+                    <td>用 ejs 樣板畫出購物車頁（views/shop.ejs）</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/shop/cart/:id/add</td>
+                    <td>把商品加入購物車，已經有的話數量加 1；找不到商品回 404，完成後轉回 /shop</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/shop/cart/:id/minus</td>
+                    <td>把加入購物車的商品數量-1，減到0就把該商品從購物車裡移除，找不到時回404</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/shop/cart/:id/remove</td>
+                    <td>把原本在購物車的商品直接移除掉(不管原本商品數量有多少)，找不到時回404</td>
                     <td>不需要</td>
                 </tr>
             </table>
