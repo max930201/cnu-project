@@ -1,6 +1,6 @@
 # EJS 購物車：老師範例對照與口頭講稿
 
-> 摘要：老師 12/15 教的是「用 EJS 樣板在後端畫網頁」，範例是待辦清單（`20261215/node_todo_sample`）。`/shop` 購物車直接改成 EJS 版，照同樣流程做：商品和購物車都放在 `index.js` 的陣列，不連資料庫（老師沒教資料庫，資料庫示範由留言板負責）。
+> 摘要：老師 12/15 教的是「用 EJS 樣板在後端畫網頁」，範例是待辦清單（`20261215/node_todo_sample`）。`/shop` 購物車直接改成 EJS 版，照同樣流程做：商品放在資料庫（`database/data.db`），購物車放在 `index.js` 的陣列 `cart`。
 
 資料來源：`20261215/node_todo_sample/app/index.js`、`views/index.ejs`、`index02.ejs`、`app/package.json`、`20261215.docx` 講義截圖；商品清單來自 `database/seed-products.js`。
 
@@ -34,7 +34,7 @@
 
 | 老師（待辦） | `/shop`（購物車） |
 |---|---|
-| `let todos = [ ... ]` | `const products = [ ... ]`、`let cart = []` |
+| `let todos = [ ... ]` | 商品：`db.prepare(...).all()`；購物車：`let cart = []` |
 | `GET /1` | `GET /shop` |
 | `POST /todos` | `POST /shop/cart/:id/add` |
 | `POST /todos/:id/toggle` | `POST /shop/cart/:id/minus` |
@@ -42,7 +42,7 @@
 | `views/index.ejs` | `views/shop.ejs` |
 
 ### 骨架（自己填空，卡住兩次再要完整答案）
-
+> 這是開工前的練習骨架，商品後來改放資料庫，以 `index.js` 實際程式為準。
 index.js 新增（放在 `app.listen` 之前，並刪掉舊的 `app.get("/shop", ...sendFile...)`）：
 
 ```js
@@ -96,8 +96,7 @@ shop.ejs 重點：
 | 檢視原始碼 | 商品文字不在裡面 | 商品文字在裡面 |
 | 按「加入購物車」 | JS 複製 DOM，不換頁 | 表單 POST 給後端，導回後整頁重畫 |
 | 購物車存在哪 | 網頁 DOM，重新整理就消失 | 伺服器記憶體 `cart`，重新整理還在，重啟伺服器清空 |
-| 商品資料來源 | 資料庫 | `index.js` 的 `products` 陣列 |
-
+| 商品資料來源 | 資料庫（瀏覽器呼叫 API） | 資料庫（`/shop` 路由直接查，再交給 EJS） |
 ---
 
 ## 四、老師可能會問
@@ -114,9 +113,8 @@ A：避免使用者按重新整理時重複送出表單；303 叫瀏覽器改用
 **Q：購物車為什麼放陣列，不放資料庫？**
 A：照老師範例的做法，簡單好懂。缺點是重啟伺服器就清空，而且所有訪客共用同一個購物車；真正的網站會用 session 或資料庫分開記每個使用者。資料庫的部分我在留言板示範（SQLite）。
 
-**Q：商品為什麼也寫在陣列裡？**
-A：這次重點是示範 EJS 樣板，所以商品資料用陣列最直接。
-
+**Q：商品為什麼放資料庫，購物車卻放陣列？**
+A：商品要能在後台改價和刪除，重啟伺服器後也要保留，所以放資料庫。購物車照老師的 Express 範例放陣列就好。
 ---
 
 ## 五、卡關檢查表（每次驗收前看一次）
