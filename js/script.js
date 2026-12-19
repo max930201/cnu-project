@@ -44,10 +44,11 @@ if (localStorage.getItem("theme") === "dark") {
 }
 updateThemeText();
 $("#toggleTheme").on("click", function () {
-  $("body").toggleClass("dark");
+  $("body").toggleClass("dark");                          /*三元運算子*/
   localStorage.setItem("theme", $("body").hasClass("dark") ? "dark" : "light");
   updateThemeText();
 });
+/*==========期中練習示範開始========== */
 $('#html_content02').text(`<p id="currentTime"></p>
  <p id="Number"></p>`);
 $('#css_content02').text(`body{
@@ -591,7 +592,8 @@ $('#charCount').addClass('limit-exceeded');
 $('#charCount').removeClass('limit-exceeded');
     }
     });`)
-
+/*==========期中練習示範結束========== */
+/*留言板JS*/
 $('#userInput').on('input', function () {
   let len = $(this).val().length;
   $('#charCount').text(len);
@@ -603,6 +605,7 @@ $('#userInput').on('input', function () {
   }
 });
 
+/*複製程式碼功能鍵*/
 $(`pre`).append('<button class="copy-btn">複製</button>');
 $('.copy-btn').on('click', function () {
   let btn = $(this);
@@ -613,6 +616,7 @@ $('.copy-btn').on('click', function () {
   }, 1500);
 });
 
+/*前端網頁開發--display的JS開始*/
 $("#options").on("change", function () {
   let value = $(this).val();
   $("#demo-lab").css("display", value);
@@ -622,6 +626,7 @@ $("#options").on("change", function () {
     $(".excss").css("display", value);
   }
   $("#css-code").text(`#demo-lab { display: ${value}; }`);
+  /* 依選到的display值，切換 introduce-lab 區塊的說明文字（用 switch 取代多個 else if） */
   switch (value) {
     case "block":
       $("#introduce-lab").html(`<h2 style='background-color: gray; padding-left: 5px; color: white'>特性</h2>
@@ -735,6 +740,7 @@ $("#options").on("change", function () {
       break;
   }
 });
+/*為了避免剛進網頁時#introduce-lab 的說明區是空的，所以在載入網頁時就先執行一次 */
 $("#options").trigger("change");
 
 $("#msg-name").on("input", function () {
