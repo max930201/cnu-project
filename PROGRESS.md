@@ -76,6 +76,7 @@
 - E-4 完成（12/18）：第 3 步「－」（`/minus`：`find` 找那一列、`qty - 1`、`<= 0` 用 `findIndex` ＋ `splice` 移除）與第 4 步垃圾桶（`/remove`：`findIndex` 找不到是 `-1`、找到直接 `splice`）都驗收通過；卡在 `item.push`（欄位名寫成方法名，EJS 不報錯只印空白，網址變 `/cart//minus`）、`index === 404`（把狀態碼 404 誤當 `findIndex` 的 `-1`，會讓 `splice(-1, 1)` 默默刪掉最後一列）；學到 `find`（回那一列、找不到 `undefined`）對 `findIndex`（回第幾格、找不到 `-1`）、位置號碼從 0 數且由加入順序決定、`splice(位置, 刪幾個)`、`!item` 與 `return` 提早結束、「資料（`splice` 改記憶體）」與「畫面（redirect 後 EJS 重畫）」是兩件事。以下為 12/17 前兩步紀錄：第 1、2 步完成（`/shop` 整理出 `cartItems`，`shop.ejs` 用 `cartItems.forEach` 畫購物車，每樣顯示名字、價格、數量）；卡在 `cartItems: products`、`cartItems: c.cartItems`（`c` 出了 forEach 就不存在）、沒存檔與沒重啟、數量欄位寫成 `item.quantity`（實際叫 `qty`，EJS 欄位寫錯不報錯只印空白）；下次從第 3 步「－」按鈕開始，接著垃圾桶。筆記：`筆記/2026-12-17_首頁自我介紹與EJS購物車_給Notion.md`，交接：`筆記/交接_給下一個對話_2026-12-17.md`
 - E-5 合計金額與空購物車提示（12/19）：卡在 `reduce` 裡用了迴圈外不存在的 `p`、`<%=` 少打 `=`、`res.render` 的名字寫成 `price` 對不上樣板的 `total`、用 `cartItems.item`／`cartItems.0` 判斷空購物車（應為 `cartItems.length === 0`）、`forEach` 結尾放到 `</div>` 前面（最後的判斷與排版由 Claude 依使用者要求代改並加註解）；學到 `reduce` 把每列累加成一個值、`res.render` 冒號左邊是樣板用的名字、`<% if %> / else` 寫法、`<!-- -->` 會送到瀏覽器而 `<%# %>` 不會
 - E-6 入口連結與 API 表（12/19）：卡在 `/api/products` 的說明把「哪個頁面」填成 API 網址、以為改用 EJS 的 `shop.ejs` 還在呼叫它（其實只有管理後台用）；學到 API 表要跟 `index.js` 實際的路由一致（沒頁面在用但路由還在就保留並註明），`/shop` 由 EJS 在伺服器填資料、管理後台由前端呼叫 API
+- E-7 驗收與 XSS 對照（12/19）：卡在以為 `<%=` 的位置要自己打 `&lt`（那是 EJS 跳脫後的輸出結果）、`&lt` 沒刪乾淨造成 500、改完沒存檔；學到 `<%= %>` 會把 `<` `>` 轉成 `&lt;` `&gt;`，標籤只當文字顯示，可防 XSS；功能 10 項與 375px 驗收通過
 
 ## 提醒
 - 每步完成後做一次 git commit
