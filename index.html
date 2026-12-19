@@ -595,13 +595,13 @@
                 <tr>
                     <td>GET</td>
                     <td>/api/products</td>
-                    <td>取得所有商品的編號、名稱、說明、價格（資料庫商品 API，shop.ejs已不使用，目前只有管理後台（js/admin.js）有用）</td>
+                    <td>取得所有商品的編號、名稱、說明、價格（目前只有管理後台用；/shop 直接查資料庫(database/data.db)，不呼叫此 API）</td>
                     <td>不需要</td>
                 </tr>
                 <tr>
                     <td>GET</td>
                     <td>/api/products/:id/image</td>
-                    <td>回傳商品圖片，找不到回 404（目前沒有頁面在用）</td>
+                    <td>回傳商品圖片，找不到回 404（購物車頁用）</td>
                     <td>不需要</td>
                 </tr>
                 <tr>

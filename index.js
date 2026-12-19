@@ -6,12 +6,6 @@ app.use(express.json())
 /*shop (ejs測試)*/
 app.set('view engine', 'ejs')
 app.use(express.urlencoded({ extended: false }))
-const products = [
-    { id: 1, name: "樂事原味洋芋片", docs: "最好吃的口味(85g)", price: 45, image: "pic01.jpg" },
-    { id: 2, name: "卡拉姆久", docs: "適合不敢吃很辣的人", price: 49, image: "pic03.jpg" },
-    { id: 3, name: "德扶巧克力", docs: "平價巧克力", price: 44, image: "pic04.jpg" },
-    { id: 4, name: "原萃日式綠茶", docs: "好喝的日式綠茶", price: 27, image: "pic02.jpg" }
-]
 let cart = []
 function checkAuth(req, res, next) {
     const password = process.env.ADMIN_PASSWORD;
@@ -120,9 +114,12 @@ app.use("/shop/css", express.static(path.join(__dirname, "20261125", "css")))
 app.use("/shop/js", express.static(path.join(__dirname, "20261125", "js")))
 app.use("/shop/images", express.static(path.join(__dirname, "20261125", "images")))/*允許瀏覽器拿圖片 */
 app.get("/shop", function (req, res) {
+    const products = db.prepare("SELECT id, name, docs, price FROM products").all()
     const cartItems = []
     cart.forEach((c) => {
         const p = products.find((x) => x.id === c.id)
+        if (!p) 
+            return;
         cartItems.push({ id: c.id, name: p.name, price: p.price, qty: c.qty })
     })
     const total = cartItems.reduce((sum, item) => sum +  item.price * item.qty, 0)
@@ -132,14 +129,13 @@ app.get("/shop", function (req, res) {
 })
 // 【加入購物車】有人按 Add to cart 的時候，跑這一整段
 // app.post：只收用 POST 寄來的請求（表單寫的 method="POST"）
-// :id：網址裡挖的洞，按卡拉姆久是 /shop/cart/2/add，洞裡就是 2 =>index.js:9~14有定義products變數每一樣商品的id
+// :id：網址裡挖的洞，按卡拉姆久是 /shop/cart/2/add，洞裡就是 2 => 商品放在資料庫(database/data.db)的 products 資料表
 app.post("/shop/cart/:id/add", function (req, res) {
 
     // req.params.id 會把<form action="/shop/cart/<%= p.id %>/add" method="POST"><%= p.id %>裡的值拿出來，但拿到的是文字 "2"
     // Number() 把它轉成數字 2，因為帳本裡存的是數字，而 "2"(數字) === 2(數值) 是 false,===值以及型別都要一樣才行
     const id = Number(req.params.id)
-    const product = products.find((p) => p.id === id)
-
+    const product = db.prepare("SELECT id FROM products WHERE id = ?").get(id)
     if (!product) {
         return res.status(404).send("沒有這個商品")
     }

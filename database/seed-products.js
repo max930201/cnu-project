@@ -5,8 +5,8 @@ const db = require("./db")
 // 商品清單：以後要新增商品，在這裡多加一行
 const products = [
   { name: "樂事原味洋芋片", docs: "最好吃的口味(85g)", price: 45, file: "pic01.jpg" },
-  { name: "卡拉姆久", docs: "適合不敢吃很辣的人", price: 149, file: "pic03.jpg" },
-  { name: "德扶巧克力", docs: "平價巧克力", price: 44, file: "pic04.jpg" },
+  { name: "卡拉姆久", docs: "適合不敢吃很辣的人", price: 49, file: "pic03.jpg" },
+  { name: "德芙巧克力", docs: "平價巧克力", price: 44, file: "pic04.jpg" },
   { name: "原萃日式綠茶", docs: "好喝的日式綠茶", price: 27, file: "pic02.jpg" }
 ]
 
