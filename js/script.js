@@ -8,7 +8,6 @@ while (username === "") {
 }
 console.log(`hello ${username}`);
 // #showmessage 本身就是 <h1>，不用再包一層 <h1>；樣式寫在 style.css 的 #showmessage
-$("#showmessage").text(`${username}，歡迎來到李瑞勳的期末網頁！`)
 function showTime() {
   document.getElementById("currentTime").textContent = new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" });
 }
@@ -1477,7 +1476,25 @@ css
     overflow: auto;               /* 超出才有捲軸 */
 }`)
 
-
+/* 首頁時鐘 */
+function showClock() {
+  const now = new Date();
+  $("#now_time").text("現在時間：" + now.toLocaleString("zh-TW"));
+  const hour = now.getHours();
+  let word = "";
+  if (hour >= 5 && hour <= 11) {
+    word = "早安";
+  } else if (hour >= 12 && hour <= 13) {
+    word = "午安";
+  } else if (hour >= 14 && hour <= 17) {
+    word = "下午好";
+  } else {
+    word = "晚安";
+  }
+    $("#showmessage").text(`${word}，${username}，歡迎來到昱昀、婕妤、瑞勳的期末網頁！`);
+}
+showClock();
+setInterval(showClock, 1000);
 
 
 
