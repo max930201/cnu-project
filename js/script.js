@@ -743,67 +743,74 @@ $("#options").on("change", function () {
 /*為了避免剛進網頁時#introduce-lab 的說明區是空的，所以在載入網頁時就先執行一次 */
 $("#options").trigger("change");
 
+/*const 和 let 宣告的變數，只存在在包住它的那組 { } 裡*/
+/*留言板js*/
 $("#msg-name").on("input", function () {
+  /*將id為msg-name的input值取長度賦值給word_count */
   const word_count = $("#msg-name").val().length;
   $("#name-count").text(word_count + "/20");
 });
-
+ /*將id為msg-content的input值取長度賦值給word_count */
 $("#msg-content").on("input", function () {
   const word_count = $("#msg-content").val().length;
   $("#content-count").text(word_count + "/100");
 });
-
+/*定義renderMessages函式 =>用來畫出訊息的卡片 */
 function renderMessages(messages) {
-  $("#msg-list").empty();
+  $("#msg-list").empty();  /*先清空#msg-list的內容 */
   if (messages.length === 0) {
     $("#msg-list").text("目前還沒有留言");
     return;
-  }
+  }                  /*陣列裡有幾則留言*/
   for (let i = 0; i < messages.length; i++) {
-    const m = messages[i];
-    const item = $("<div>").addClass("msg-item");
-    const title = $("<strong>").text(m.name);
-    const content = $("<p>").text(m.content);
-    const head_name = m.name.charAt(0);
-    const head = $("<span>").addClass("avatar").text(head_name);
-    const image = $("<div>").addClass("msg-header").append(head, title)
-    const date = new Date(m.created_at.replace(" ", "T") + "Z");
-    const time = $("<small>").text(date.toLocaleString("zh-TW"));
-    item.append(image, content, time);
-    $("#msg-list").append(item);
+    const m = messages[i];  /*取出這一次迴圈在處理的訊息 ⚠️[i]是指拿第幾個(從0開始)*/
+    const item = $("<div>").addClass("msg-item");/*做一張空卡片*/
+    const title = $("<strong>").text(m.name); /*取出這一次迴圈在處理的訊息的名字*/
+    const content = $("<p>").text(m.content);/*取出這一次迴圈在處理的訊息的內容*/
+    const head_name = m.name.charAt(0);/*取出這一次迴圈在處理的訊息的名字的第一個字*/
+    const head = $("<span>").addClass("avatar").text(head_name);/*這裡在指定標籤的時候有用<>所以不會改到整頁；這一行是做一個圓形頭像css:627(.avatar) */
+    const image = $("<div>").addClass("msg-header").append(head, title)/*在image這個div裡設定頭像和名字之間隔8px的class，在裡面放一個圓形頭像裡面加上處理後的名字*/
+    /*取出留言建立的時間，把" "(空格)換成T，最後面+Z表示這是UTC世界標準時間，再用new Date做成時間物件*/
+    const date = new Date(m.created_at.replace(" ", "T") + "Z");/*把資料庫的時間字串，變成js看得懂的時間*/
+    const time = $("<small>").text(date.toLocaleString("zh-TW"));/*將date轉成台灣時間*/
+    item.append(image, content, time);/*在原本的空卡片加上頭像+名字、留言內容、時間*/
+    $("#msg-list").append(item);/*在#msg-list畫出有頭像+名字、留言內容、時間的留言 */
   }
 }
 
 function loadMessages() {
-  const xhr = new XMLHttpRequest();
-  xhr.open("GET", "/api/messages");
+  const xhr = new XMLHttpRequest(); /*把xhr變成一個跟伺服器要資料的新工具*/
+  xhr.open("GET", "/api/messages"); /*透過index.js:44~47的後端窗口去資料庫(data.db)拿留言*/
+  /*這一段先設定伺服器回應之後要做什麼*/
   xhr.onload = function () {
-    if (xhr.status === 200) {
-      const data = JSON.parse(xhr.responseText);
-      renderMessages(data.messages);
+    if (xhr.status === 200) {    /*	如果狀態碼是 200（成功）*/
+      const data = JSON.parse(xhr.responseText);  /*使用JSON.parse把收到的文字轉成 JavaScript 物件*/
+      renderMessages(data.messages); /*把留言陣列透過renderMessages畫成卡片*/
     } else {
       $("#msg-list").text("留言載入失敗");
     }
   };
+  /*只要拿不到回應就執行這一段。onerror只知道沒有回應，但不知道發生什麼事 */
   xhr.onerror = function () {
     $("#msg-list").text("無法連線到伺服器");
   };
   xhr.send();
 }
 
-loadMessages();
-$("#message-form").on("submit", function (e) {
-  e.preventDefault();
-  $("#msg-submit").prop("disabled", true).text("送出中...");
+loadMessages();/*網頁一打開就直接執行一次 */
+$("#message-form").on("submit", function (e) { /*按下送出表單時執行，用e作為參數是因為代表「事件」，這是慣用的不是一定，設參數是因為下一行會用到*/
+  e.preventDefault();/*取消送出表單預設的重新整理頁面 */
+  $("#msg-submit").prop("disabled", true).text("送出中...");/*用.prop把按鈕設成不能按*/
   $("#msg-status").text("").removeClass("success error");
-  const name = $("#msg-name").val();
+  const name = $("#msg-name").val(); 
   const content = $("#msg-content").val();
   const xhr = new XMLHttpRequest();
-  xhr.open("POST", "/api/messages");
-  xhr.setRequestHeader("Content-Type", "application/json");
-  xhr.onload = function () {
-    $("#msg-submit").prop("disabled", false).text("送出留言");
-    if (xhr.status === 201) {
+  xhr.open("POST", "/api/messages"); /*設定送出方式：用POST方法，要送到/api/messages(還沒送)*/
+    /*  設定請求的標題      標籤名稱          標籤內容  => 這是setRequestHeader規定的格式*/
+  xhr.setRequestHeader("Content-Type", "application/json"); /*告訴伺服器送的是JSON格式，後端的express.json()才會解析*/
+  xhr.onload = function () { /*.onload是先設定回應送到時要做什麼，當回應送到時就做函式裡的內容 */
+    $("#msg-submit").prop("disabled", false).text("送出留言");/*回應送到了，把按鈕解鎖並改回原本的字*/
+    if (xhr.status === 201) { /*狀態碼201代表新增成功(index.js:33回傳的)*/
       $("#msg-name").val("");
       $("#msg-content").val("");
       $("#name-count").text("0/20");
