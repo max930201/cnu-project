@@ -4,16 +4,21 @@
 
 ## 啟動方式
 
-需要 **Node.js 24**（開發與測試版本為 v24.19.0）。資料庫使用 Node 內建的 `node:sqlite`，舊版 Node 無法執行。
+### 第一次使用
 
-在專案資料夾開啟終端機：
+1. 到 <https://nodejs.org> 下載安裝 **Node.js 24**（開發版本為 v24.19.0）。資料庫使用 Node 內建的 `node:sqlite`，舊版 Node 可能無法執行。
+2. 取得專案（擇一）：
+   - 在 GitHub 頁面按綠色的 Code → Download ZIP，下載後解壓縮
+   - 有裝 git 的話：`git clone https://github.com/max930201/cnu-project.git`
+3. 用 VS Code 開啟專案資料夾（看得到 `package.json` 的那一層），從選單 Terminal → New Terminal 開啟終端機。
+4. 安裝套件：
 
 ```
 npm install
 ```
 這個指令會安裝 Express 和 ejs（`/shop` 頁面用的樣板引擎）。
 
-接著在專案資料夾**新增一個檔案，檔名就是 `.env`**（一個點加 env，前面不要有其他字），內容只有一行，密碼自己決定：
+接著在專案資料夾**新增一個檔案，檔名就是 `.env`**（一個點加 env，前面不要有其他字），內容只有一行，密碼自己決定（建議直接在 VS Code 新增，用記事本容易存成 `.env.txt`）：
 
 ```
 ADMIN_PASSWORD=自己設定的管理密碼
@@ -77,8 +82,8 @@ npm start
 | 首頁 | 依時段的問候語、現在時間、自我介紹、伺服器狀態、兩門課的進度條 |
 | 期中練習 | 依上課日期整理的練習與程式碼 |
 | git、github | git 使用步驟教學 |
-| 前端網頁開發 | CSS `display` 實驗室 |
-| 資管實務專題 | 留言板 |
+| 前端網頁開發--display | CSS `display` 實驗室 |
+| 資管實務專題+聯成電腦 | 留言板 |
 | Node.js+Express | 後端說明：前後端分工、留言流程、API 清單、伺服器狀態 |
 | JavaScript實驗室 | JavaScript 與 CSS 的互動示範，附程式碼 |
 | `/shop` | 購物車：商品讀自資料庫，畫面由 EJS 在伺服器產生 |
