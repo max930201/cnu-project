@@ -811,7 +811,7 @@ $("#message-form").on("submit", function (e) { /*按下送出表單時執行，�
   xhr.onload = function () { /*.onload是先設定回應送到時要做什麼，當回應送到時就做函式裡的內容 */
     $("#msg-submit").prop("disabled", false).text("送出留言");/*回應送到了，把按鈕解鎖並改回原本的字*/
     if (xhr.status === 201) { /*狀態碼201代表新增成功(index.js:33回傳的)*/
-      $("#msg-name").val("");
+      $("#msg-name").val("");/*清空#msg-name輸入框裡的值 */
       $("#msg-content").val("");
       $("#name-count").text("0/20");
       $("#content-count").text("0/100");
