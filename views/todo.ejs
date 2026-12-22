@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待辦清單</title>
+</head>
+<body>
+  <h1>待辦清單</h1>
+  <ul>
+    <% todos.forEach(function(item){ %>
+      <li style="<%= item.done ? 'text-decoration: line-through' : '' %>">
+        <%= item.task %> － <%= item.name %>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

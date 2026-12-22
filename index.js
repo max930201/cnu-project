@@ -7,6 +7,7 @@ app.use(express.json())
 app.set('view engine', 'ejs')
 app.use(express.urlencoded({ extended: false }))
 let cart = []
+ 
 function checkAuth(req, res, next) {
     const password = process.env.ADMIN_PASSWORD;
     if (!password) {
@@ -70,9 +71,10 @@ app.get("/api/time", function (req, res) {
         nodeVersion: process.version
     })
 })
+/*首頁課程進度條*/
 app.get("/api/progress", function (req, res) {
     const classes = [
-        { name: "嘉藥---資管實務專題", whole: 18, completed: 12 },
+        { name: "嘉藥---資管實務專題", whole: 18, completed: 15 },
         { name: "聯成---前端網頁開發", whole: 16, completed: 11 }
     ]
     res.json({ courses: classes })
@@ -211,6 +213,15 @@ app.post("/shop/cart/:id/remove", function (req, res) {
     cart.splice(index, 1)
 
     res.redirect(303, '/shop')
+})
+let todos = [
+    { id: 1, task: "刷牙", name: "Max", done: true },
+    { id: 2, task: "洗臉", name: "Mina", done: false },
+    { id: 3, task: "吃早餐", name: "Phyllies", done: true }
+]
+let nextid = 4  
+app.get("/todo", function (req, res) {
+    res.render("todo", { todos:todos }) /*也可簡寫成{todos} */
 })
 app.listen(3000, function () {
     console.log("開始執行express")
