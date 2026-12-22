@@ -813,31 +813,34 @@ $("#message-form").on("submit", function (e) { /*按下送出表單時執行，�
     if (xhr.status === 201) { /*狀態碼201代表新增成功(index.js:33回傳的)*/
       $("#msg-name").val("");/*清空#msg-name輸入框裡的值 */
       $("#msg-content").val("");
-      $("#name-count").text("0/20");
+      $("#name-count").text("0/20");/*程式清空輸入框不會觸發input事件，要手動輸入才會，所以字數要另外改回0/20*/
       $("#content-count").text("0/100");
-      loadMessages();
-      $("#msg-status").text("留言成功！").addClass("success");
+      loadMessages(); /*再重新載入留言清單，讓剛剛送出的留言可以馬上跑出來 */
+      $("#msg-status").text("留言成功！").addClass("success"); /*如果成功送出留言就在#msg-status顯示留言成功加上success的class*/
     } else {
-      const err = JSON.parse(xhr.responseText);
-      $("#msg-status").text(err.error).addClass("error");
+      const err = JSON.parse(xhr.responseText);/*把後端回傳的錯誤訊息(index.js:26)用JSON.parse轉成物件，存到err=>變成可以用.來取欄位*/
+      $("#msg-status").text(err.error).addClass("error");/*在#msg-status顯示錯誤訊息(err.error)，加上error class讓字變紅色*/
     }
   };
-  xhr.onerror = function () {
-    $("#msg-submit").prop("disabled", false).text("送出留言");
+  xhr.onerror = function () { /*連線有問題時使用這個函式 */
+    $("#msg-submit").prop("disabled", false).text("送出留言");/*連不上伺服器，跟812行一樣把按鈕解鎖並改回原本的字，讓使用者可以再嘗試送出*/
     $("#msg-status").text("無法連線到伺服器").addClass("error");
   };
   xhr.send(JSON.stringify({ name: name, content: content }));
 });
+
+
+
 //給前端的server-status資料
 function loadServerStatus() {
   const xhr = new XMLHttpRequest();
-  xhr.open("GET", "/api/time");              // ② 方法
+  xhr.open("GET", "/api/time");             
   xhr.onload = function () {
-    if (xhr.status === 200) {              // ③ 成功的狀態碼
-      const data = JSON.parse(xhr.responseText);  // ④ 收到的文字
-      const total = Math.floor(data.uptime);              // ① 總秒數（去掉小數）
-      const minutes = Math.floor(total / 60);         // ② 一分鐘幾秒
-      const seconds = total % 60;                    // ③ 求餘數的符號
+    if (xhr.status === 200) {              //成功的狀態碼
+      const data = JSON.parse(xhr.responseText);  // 收到的文字
+      const total = Math.floor(data.uptime);              // 總秒數（去掉小數）
+      const minutes = Math.floor(total / 60); 
+      const seconds = total % 60;                    // 求餘數
       $("#server-status, #tab5-server-status").text("伺服器已運行 " + minutes + " 分 " + seconds + " 秒，Node " + data.nodeVersion).addClass("online").removeClass("offline");
     } else {
       $("#server-status, #tab5-server-status").text("伺服器狀態：暫時無法取得").addClass("offline").removeClass("online");
@@ -853,7 +856,7 @@ setInterval(loadServerStatus, 1000);   //一秒開一次伺服器(防止伺服�
 
 
 
-
+/*上課的堂數在index.js:73~79設定 */
 function loadProgress() {
   const xhr = new XMLHttpRequest();
   xhr.open("GET", "/api/progress");
