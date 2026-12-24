@@ -140,7 +140,11 @@ function updatePrice(id, price) {
     };
     xhr.onerror = function () {
         $("#admin-status").text("連不到伺服器").removeClass("success").addClass("error");
-    };
-    xhr.send(JSON.stringify({ price: price }));
+    };                      //欄位名稱:欄位的值     1.{price:price}先變成物件
+    xhr.send(JSON.stringify({ price: price }));  //2.用JSON.stringify()將括號裡的物件轉成JSON文字
+                                                 //3.xhr.send將這段文字送到伺服器
+                                                 //4.express的checkAuth檢查有沒有權限
+                                                 //5.express.json()拆開文字，還原成物件並放進req.body
+                                                 //index.js:104續
 }
 loadProducts();

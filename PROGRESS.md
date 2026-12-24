@@ -86,6 +86,9 @@
 - T-4 放進頁籤（12/23）：卡在 `iframe` 的 `src` 誤填成頁籤 id `/tab7`（應為路由網址 `/todo`）；學到頁籤 id（`data-tab`／`id`）與伺服器路由網址是兩回事、用 `iframe` 讓表單送出只重新載入框內而不離開首頁、要開 `localhost:3000` 才找得到 `/todo`；點頁籤、新增切換刪除後仍停在頁籤、Console 無紅字驗收通過
 - T-5 深色模式、手機版、文件（12/24）：卡在 `localStorage.getItem("body")`（主站存的 key 是 `theme`）、以為淺色是 `light` class（其實只有 `dark`，`"light"` 只是存的字串）、`class` 拼成 `clsas`、在外層寫 `#tab7 input` 選不到 iframe 裡的元素、整理 CSS 時刪掉 `.todo-item`／`.todo-task`、README 加路由時蓋掉 `GET /shop` 那一列、`<p>` 裡放 `<ul>`；學到 `storage` 事件只通知其他文件、iframe 是獨立文件（選擇器與媒體查詢都看框自己）、`min-width: 0` 加 `overflow-wrap: anywhere` 解決 flex 長字串爆版、`flex-shrink: 0` 保住按鈕；深淺色同步、375px、Console、完整操作驗收通過。階段 T 完成，筆記已輸出到 `筆記/2026-12-24_階段T待辦清單EJS_給Notion.md`；下一個是把「購物頁面」改成 iframe 頁籤
 - 購物頁面改頁籤＋購物車商品小圖（12/24，使用者追加）：卡在 `data-tab` 重複用 `tab6`（按鈕開到實驗室）、兩個頁籤 id 對調後 `#tab7 iframe` 的樣式只套到原本那個（另一個 iframe 變成預設 300×150 小框）、導覽列文字加長讓固定高度的 header 把按鈕擠成兩行、`<img>` 貼到商品清單迴圈（那裡沒有 `item`，EJS 報錯整頁 500）；學到 iframe 裡的 `<a href="/">` 會在框內再載入首頁（套娃，要 `target="_top"` 或刪除）、`data-tab` 與區塊 `id` 必須一對一、iframe 樣式用 id 選擇器所以每個頁籤要各自套、迴圈變數（`p`／`item`）只在自己的迴圈內有效、購物車圖片網址只需要商品 `id` 所以後端不用改、元素沒加 CSS 時依 HTML 寫的順序由上往下排。購物頁籤為 `#tab8`、待辦為 `#tab7`；功能驗收通過。筆記：`筆記/2026-12-24_購物頁面改頁籤與購物車小圖_給Notion.md`
+- 7-1 README（12/24）：由使用者要求 Claude 直接改；補「購物車 /shop」頁籤與小圖說明、「網站內容」表加「購物頁面」列並把「資管實務專題+聯成電腦」改成「留言板」、「功能與技術對照」加 `iframe` 一列；API 表核對 `index.js` 路由本來就一致；「啟動方式」待 1-8 老師回覆繳交格式後再調整
+- 7-2 總檢查（12/24）：首頁各頁籤與 `/shop`、`/todo`、`/admin` 的 Console 都沒有紅字（只有既有的 `favicon.ico 404`）、375px 通過、圖片檔名與 `images/` 逐一核對全部對得上；看到 `script.js` 第 1、9、24 行有除錯用 `console.log`（`有載入js`、`hello 您好`、`tab1`…），不影響功能，選做是否移除；學到 Console 紅字要分清「真的錯誤」與「已知無害的 favicon 404」、`/shop`、`/todo`、`/admin` 是獨立頁面要各自檢查
+- 下一步：1-8 問老師繳交格式、首頁內容（學習目標 Lorem ipsum、三張相同大頭貼）、7-3～7-6（乾淨資料夾重裝驗證、打包、口頭練習、繳交，截止 2027/1/12）
 
 ## 提醒
 - 每步完成後做一次 git commit
