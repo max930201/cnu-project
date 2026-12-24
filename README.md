@@ -71,7 +71,9 @@ npm start
 
 ### 購物車 `/shop`
 
-按「Add to cart」加入商品，按「－」減少一個（減到 0 會移除），按垃圾桶整筆移除，下方顯示合計金額。每個按鈕都是一個 `<form method="POST">`，伺服器處理完用 `redirect(303)` 轉回 `/shop`，由 EJS 重新畫出畫面。
+首頁的「購物頁面」頁籤用 `iframe` 載入 `/shop`，所以加入、減少、移除後只有框內重新載入，不會跳回首頁。也可以直接開 `http://localhost:3000/shop`。
+
+按「Add to cart」加入商品，按「－」減少一個（減到 0 會移除），按垃圾桶整筆移除，下方顯示合計金額。購物車每一列都會顯示商品小圖、名稱、單價與數量。每個按鈕都是一個 `<form method="POST">`，伺服器處理完用 `redirect(303)` 轉回 `/shop`，由 EJS 重新畫出畫面。
 
 購物車存在伺服器記憶體，**重啟伺服器就清空**，而且所有訪客共用同一個。左側選單、社群連結與搜尋欄只是版面示範，沒有功能。
 
@@ -95,9 +97,10 @@ npm start
 | 期中練習 | 依上課日期整理的練習與程式碼 |
 | git、github | git 使用步驟教學 |
 | 前端網頁開發--display | CSS `display` 實驗室 |
-| 資管實務專題+聯成電腦 | 留言板 |
+| 留言板 | 留言板（資管實務專題＋聯成電腦） |
 | Node.js+Express | 後端說明：前後端分工、留言流程、API 清單、伺服器狀態 |
 | JavaScript實驗室 | JavaScript 與 CSS 的互動示範，附程式碼 |
+| 購物頁面 | 首頁的頁籤，用 iframe 載入 `/shop`，可加入商品、減少、移除，購物車每列有商品小圖 |
 | 待辦清單 | 首頁的頁籤，用 iframe 載入 `/todo`，可新增、切換完成、刪除 |
 | `/shop` | 購物車：商品讀自資料庫，畫面由 EJS 在伺服器產生 |
 | `/todo` | 待辦清單：畫面由 EJS 在伺服器產生，資料存在伺服器記憶體 |
@@ -110,6 +113,7 @@ npm start
 | 迎賓訊息 | `prompt`、`trim()`、`.text()` |
 | 時鐘與問候 | `Date`、`getHours()`、`setInterval`、`if / else if` |
 | 頁籤切換 | `.data()`、`addClass`、`removeClass` |
+| 購物頁、待辦清單放進頁籤 | `iframe`（`src` 填路由網址）、`<form method="POST">`、EJS 迴圈 |
 | 手風琴與燈箱 | `slideToggle`、`fadeIn` |
 | 深色模式（記住選擇） | CSS 變數、`toggleClass`、`localStorage` |
 | 程式碼複製按鈕 | `navigator.clipboard`、`setTimeout` |
