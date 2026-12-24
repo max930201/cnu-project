@@ -906,13 +906,47 @@ pre {
     display: flex;
     gap: 20px;
 }
+#tab7 iframe {
+    width: 100%;
+    height: 500px;
+    border: none;
+}
+.todo-page {
+    padding: 15px;
+    text-align: center;
+}
+.todo-page ul {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0;
+}
+.todo-name {
+    color: var(--data-time);
+    max-width: 120px;
+    overflow-wrap: anywhere;
+}
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    border-bottom: 1px solid var(--card-border);
+    padding: 8px 0;
+}
+.todo-task { 
+        flex: 1;
+        text-align: left;
+        min-width: 0;
+        overflow-wrap: anywhere;
+}
 
-
-
-
-
-
-
+.todo-add {
+    margin-bottom: 20px;
+}
+.todo-item form,
+.todo-name {
+    flex-shrink: 0;
+}
 
 
 
@@ -1036,7 +1070,14 @@ pre {
         flex-direction: column;
     }
 }
-
+@media (max-width: 400px) {
+    .todo-add {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+}
 #logic-note {
     display: inline-block;
     /* (1) 之前 inline 寫的是 inline-block */

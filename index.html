@@ -25,6 +25,7 @@
             <button class="tab-btn" data-tab="tab4">資管實務專題+聯成電腦--<span class="nav-mark">留言板</span></button>
             <button class="tab-btn" data-tab="tab5">Node.js+Express</button>
             <a id="shop-link" href="/shop">資管實務專題--<span class="nav-mark">購物頁面</span></a>
+            <button class="tab-btn" data-tab="tab7">待辦清單</button>
         </div>
         <div id="bar"></div>
     </header>
@@ -641,8 +642,47 @@
                     <td>把原本在購物車的商品直接移除掉(不管原本商品數量有多少)，找不到時回404</td>
                     <td>不需要</td>
                 </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/todo</td>
+                    <td>用 ejs 樣板畫出待辦清單頁面（views/todo.ejs）</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/todo</td>
+                    <td>新增，事項或姓名空白不新增，成功回 303</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/todo/:id/toggle</td>
+                    <td>切換完成，找不到時不處理，成功回 303</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/todo/:id/delete</td>
+                    <td>刪除，找不到回 404，成功回 303</td>
+                    <td>不需要</td>
+                </tr>
             </table>
         </div>
+        <h3>一次按下「切換」的旅程</h3>
+        <ol>
+            <li>使用者按下某一筆的「切換」，瀏覽器用POST送到 /todo/:id/toggle</li>
+            <li>Express 用網址配對到POST /todo/:id/toggle這支路由，並把網址裡的 id 放進 req.params.id</li>
+            <li>路由先用Number() 把 id 轉成數字，再用 find 找出那一筆</li>
+            <li>找到就把 done 反轉；找不到就不處理</li>
+            <li>處理完用 redirect(303) 轉回 /todo</li>
+            <li>瀏覽器重新用 GET 載入 /todo，EJS 依照最新的 todos 陣列重畫清單</li>
+        </ol>
+
+        <ul>
+            <li>有用iframe標籤，讓表單送出只讓框內重新載入，不會跳離首頁，在執行所有操作之後仍停在這個頁籤</li>
+            <li>資料是存在伺服器記憶體裡而不是像留言板那樣存在node:sqlite，重啟伺服器會還原資料</li>
+        </ul>
+
     </div>
     <div id="tab6" class="tab-content">
         <div class="lab-card">
@@ -909,6 +949,9 @@
             </details>
         </div>
 
+    </div>
+    <div id="tab7" class="tab-content">
+        <iframe src="/todo" title="待辦清單"></iframe>
     </div>
 
     <!-- 返回頂部按鈕：放在所有頁籤外面，每個頁籤都看得到 -->

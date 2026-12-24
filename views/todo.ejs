@@ -1,18 +1,45 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>待辦清單</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>待辦清單</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-  <h1>待辦清單</h1>
-  <ul>
-    <% todos.forEach(function(item){ %>
-      <li style="<%= item.done ? 'text-decoration: line-through' : '' %>">
-        <%= item.task %> － <%= item.name %>
-      </li>
-    <% }) %>
-  </ul>
+
+<body class="todo-page">
+    <h1>待辦清單</h1><br>
+    <form class="todo-add" action="/todo" method="POST">
+        <input type="text" name="task" placeholder="事項">
+        <input type="text" name="username" placeholder="姓名" >
+        <button type="submit">新增</button>
+    </form>
+    <ul>
+        <% todos.forEach(function(item){ %>
+            <li class="todo-item" >
+                <span class="todo-task" style="<%= item.done ? 'text-decoration: line-through' : '' %>"><%= item.task %></span> － 
+                <span class="todo-name"><%= item.name %></span>
+                        <form action="/todo/<%= item.id %>/toggle" method="POST" style="display:inline">
+                            <button type="submit">切換</button>
+                        </form>
+                        <form action="/todo/<%= item.id %>/delete" method="POST" style="display:inline">
+                            <button type="submit">刪除</button>
+                        </form>
+            </li>
+            <% }) %>
+    </ul>
+    <script>
+        function applyTheme() {
+            if (localStorage.getItem("theme") === "dark") {
+                document.body.classList.add("dark")
+            } else {
+                document.body.classList.remove("dark")
+            }
+        }
+        applyTheme()                                    // 載入時先套用一次
+        window.addEventListener("storage", applyTheme)         // 外層切換時再套用
+    </script>
 </body>
+
 </html>

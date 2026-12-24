@@ -80,6 +80,11 @@
 - E-8 舊資料庫商品功能去留（12/19）：決定保留後台並讓 `/shop` 改讀資料庫（`database/data.db`），在 admin 統一改價、刪除；卡在樣板寫成 `p.:id`、改圖片那行時刪掉 `</div>`、改後端忘了重啟、SQL 佔位符寫成 `:id`（應為 `?`）、`forEach` 裡用 `break`（應為 `return`）；學到 `.all()` 拿全部列、`.get()` 拿一列、函式內同名變數會遮蔽外層、商品被刪掉時要跳過購物車那一列、`seed-products.js` 只是建檔腳本
 - E-9 筆記、README、講稿（12/19）：更新 README（ejs、4 筆商品、`/shop` 說明）與講稿（商品改放資料庫），講稿只留根目錄一份；口頭練習兩題，第 2 題「按下按鈕後的流程」原本不會，看過流程表後能講出 POST → 確認商品 → cart → 轉回 `/shop` → EJS 重畫。階段 E 完成
 - 4-8 首頁時鐘與問候（12/19）：無大卡關；學到 `new Date()` 拿現在時間、`toLocaleString("zh-TW")` 轉成中文格式、`getHours()` 只拿小時（13:30 是 13）、`setInterval` 要等一秒才第一次執行所以先呼叫一次、`if / else if` 由上往下判斷；問候分早安／午安（12～13 點）／下午好（14～17 點）／晚安。4-2 照片牆先跳過，4-3 燈箱一起延後
+- T-1 顯示清單（12/22）：卡在屬性名稱拼錯（`done` 寫成 `don`，不報錯但刪除線不出現）、`res.render` 第二個參數 `{ ____ }` 留空、`views/todo.ejs` 建了卻是空檔；學到 `res.render("todo", { todos })` 的 key 要等於樣板裡的變數名、`<% %>` 執行不輸出與 `<%= %>` 輸出的差別、三元運算子套刪除線、`index.js` 改完要重啟
+- T-2 新增（12/23）：卡在 POST 路由一開始沒寫（按新增會 `Cannot POST /todo`）、分不清 `render` 的樣板檔名 `todo` 與資料變數 `todos`、不懂 `req.body.task` 為何等於表單 `name="task"`；學到 `req` 是收到的請求、`res` 是要回的回應、`express.urlencoded` 把表單拆成 `req.body` 物件且 key 來自 `name` 屬性、`(x || "").trim()` 防 undefined 與全空白、`return redirect` 擋空白、`nextid++` 先用再加、POST 後 `redirect(303)` 避免 F5 重送；新增、F5 不重複、空白擋下三項驗收通過
+- T-3 切換完成與刪除（12/23）：卡在切換寫成 `!item.id`（應為 `!item.done`）、刪除的 `findIndex` 判斷寫成 `index === id`（應為 `-1`，否則找不到時 `splice(-1, 1)` 會刪掉最後一筆）、分不清網址 `toggle` 只是配對用的名字、`find` 與 `findIndex` 的回傳差異；學到 `req.params.id` 是字串要 `Number()`、`:id` 決定對哪一筆、路由裡的程式碼才決定做什麼、`find` 找不到是 `undefined`、`findIndex` 找不到是 `-1`、`splice(位置, 1)`；切換、刪除、id 不重複、兩分頁邊界測試通過
+- T-4 放進頁籤（12/23）：卡在 `iframe` 的 `src` 誤填成頁籤 id `/tab7`（應為路由網址 `/todo`）；學到頁籤 id（`data-tab`／`id`）與伺服器路由網址是兩回事、用 `iframe` 讓表單送出只重新載入框內而不離開首頁、要開 `localhost:3000` 才找得到 `/todo`；點頁籤、新增切換刪除後仍停在頁籤、Console 無紅字驗收通過
+- T-5 深色模式、手機版、文件（12/24）：卡在 `localStorage.getItem("body")`（主站存的 key 是 `theme`）、以為淺色是 `light` class（其實只有 `dark`，`"light"` 只是存的字串）、`class` 拼成 `clsas`、在外層寫 `#tab7 input` 選不到 iframe 裡的元素、整理 CSS 時刪掉 `.todo-item`／`.todo-task`、README 加路由時蓋掉 `GET /shop` 那一列、`<p>` 裡放 `<ul>`；學到 `storage` 事件只通知其他文件、iframe 是獨立文件（選擇器與媒體查詢都看框自己）、`min-width: 0` 加 `overflow-wrap: anywhere` 解決 flex 長字串爆版、`flex-shrink: 0` 保住按鈕；深淺色同步、375px、Console、完整操作驗收通過。階段 T 完成，筆記已輸出到 `筆記/2026-12-24_階段T待辦清單EJS_給Notion.md`；下一個是把「購物頁面」改成 iframe 頁籤
 
 ## 提醒
 - 每步完成後做一次 git commit

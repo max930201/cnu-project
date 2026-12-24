@@ -220,8 +220,36 @@ let todos = [
     { id: 3, task: "吃早餐", name: "Phyllies", done: true }
 ]
 let nextid = 4  
+/*有人用瀏覽器開/todo這個頁面時執行這個函式*/
 app.get("/todo", function (req, res) {
     res.render("todo", { todos:todos }) /*也可簡寫成{todos} */
+})        /*樣板檔名(不用加附檔名ejs),傳給模板的資料(index.js的陣列) */
+app.post("/todo", function (req, res) {
+    const task = (req.body.task || "").trim() /*取出表單name="task"的值*/
+    const name = (req.body.username || "").trim()//取出表單叫username的欄位，存成變數name
+    if (!task || !name) { //事項或名字是空的就走下面
+        return res.redirect(303, "/todo") //資料不完整就不新增，回/todo，不往下執行push
+    }
+
+    todos.push({ id: nextid++, task: task, name: name, done: false }) //編號是先用當前的編號，再nextid+1、項目有寫、姓名有寫才走這裡，done預設是false(未完成)
+    res.redirect(303, "/todo")//新增完成，回到todo(用redirect可以避免重複新增)
+})
+app.post("/todo/:id/toggle", function (req, res) { //更改完成狀態時會用到這個函式
+    const id = Number(req.params.id) //網址:id拿到的是字串，轉成數字才能跟陣列裡的id用===比對
+    const item = todos.find(function (t) { return t.id === id }) //找出id相同的那一筆資料本身，找不到會是undefined
+    if (item) { //有找到才處理，避免對undefined操作而出錯
+        item.done = !item.done //完成狀態反轉：true變false、false變true
+    }
+    res.redirect(303, "/todo") //處理完轉回清單頁，重新顯示最新狀態
+})
+app.post("/todo/:id/delete", function (req, res) { //刪除待辦事項時會用到這個函式
+    const id = Number(req.params.id)//網址:id拿到的是字串，轉成數字才能跟陣列裡的id比對
+    const index = todos.findIndex(function (t) { return t.id === id })//在陣列裡找網址傳來的id等於在檢查的那個id，回傳它的索引值
+    if (index === -1) { //-1是findIndex固定的找不到，因為位置不可能是負的
+        return res.status(404).send("找不到") //回404(找不到)並用return結束函式，不往下執行splice
+    }
+    todos.splice(index, 1) //從位置index開始刪1筆
+    res.redirect(303, "/todo") //刪完轉回清單頁
 })
 app.listen(3000, function () {
     console.log("開始執行express")
