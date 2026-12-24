@@ -85,6 +85,7 @@
 - T-3 切換完成與刪除（12/23）：卡在切換寫成 `!item.id`（應為 `!item.done`）、刪除的 `findIndex` 判斷寫成 `index === id`（應為 `-1`，否則找不到時 `splice(-1, 1)` 會刪掉最後一筆）、分不清網址 `toggle` 只是配對用的名字、`find` 與 `findIndex` 的回傳差異；學到 `req.params.id` 是字串要 `Number()`、`:id` 決定對哪一筆、路由裡的程式碼才決定做什麼、`find` 找不到是 `undefined`、`findIndex` 找不到是 `-1`、`splice(位置, 1)`；切換、刪除、id 不重複、兩分頁邊界測試通過
 - T-4 放進頁籤（12/23）：卡在 `iframe` 的 `src` 誤填成頁籤 id `/tab7`（應為路由網址 `/todo`）；學到頁籤 id（`data-tab`／`id`）與伺服器路由網址是兩回事、用 `iframe` 讓表單送出只重新載入框內而不離開首頁、要開 `localhost:3000` 才找得到 `/todo`；點頁籤、新增切換刪除後仍停在頁籤、Console 無紅字驗收通過
 - T-5 深色模式、手機版、文件（12/24）：卡在 `localStorage.getItem("body")`（主站存的 key 是 `theme`）、以為淺色是 `light` class（其實只有 `dark`，`"light"` 只是存的字串）、`class` 拼成 `clsas`、在外層寫 `#tab7 input` 選不到 iframe 裡的元素、整理 CSS 時刪掉 `.todo-item`／`.todo-task`、README 加路由時蓋掉 `GET /shop` 那一列、`<p>` 裡放 `<ul>`；學到 `storage` 事件只通知其他文件、iframe 是獨立文件（選擇器與媒體查詢都看框自己）、`min-width: 0` 加 `overflow-wrap: anywhere` 解決 flex 長字串爆版、`flex-shrink: 0` 保住按鈕；深淺色同步、375px、Console、完整操作驗收通過。階段 T 完成，筆記已輸出到 `筆記/2026-12-24_階段T待辦清單EJS_給Notion.md`；下一個是把「購物頁面」改成 iframe 頁籤
+- 購物頁面改頁籤＋購物車商品小圖（12/24，使用者追加）：卡在 `data-tab` 重複用 `tab6`（按鈕開到實驗室）、兩個頁籤 id 對調後 `#tab7 iframe` 的樣式只套到原本那個（另一個 iframe 變成預設 300×150 小框）、導覽列文字加長讓固定高度的 header 把按鈕擠成兩行、`<img>` 貼到商品清單迴圈（那裡沒有 `item`，EJS 報錯整頁 500）；學到 iframe 裡的 `<a href="/">` 會在框內再載入首頁（套娃，要 `target="_top"` 或刪除）、`data-tab` 與區塊 `id` 必須一對一、iframe 樣式用 id 選擇器所以每個頁籤要各自套、迴圈變數（`p`／`item`）只在自己的迴圈內有效、購物車圖片網址只需要商品 `id` 所以後端不用改、元素沒加 CSS 時依 HTML 寫的順序由上往下排。購物頁籤為 `#tab8`、待辦為 `#tab7`；功能驗收通過。筆記：`筆記/2026-12-24_購物頁面改頁籤與購物車小圖_給Notion.md`
 
 ## 提醒
 - 每步完成後做一次 git commit

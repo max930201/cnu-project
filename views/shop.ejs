@@ -16,7 +16,6 @@
 </head>
 
 <body>
-    <a href="/">← 回首頁</a>
     <div class="container">
         <div class="menu">
             <div class="logo">
@@ -68,43 +67,48 @@
         <div class="cart">
             <div class="name">CART</div>
             <!-- 如果購物車陣列有 0 列，代表購物車是空的 -->
-            <% if (cartItems.length === 0) { %>
+            <% if (cartItems.length===0) { %>
                 <!-- 空的時候只顯示這句提示 -->
                 <div class="cart-empty">購物車是空的</div>
-            <!-- 否則（裡面有東西）就執行下面這一段 -->
-            <% } else { %>
-                <!-- 把購物車一列一列拿出來，item 代表現在這一列 -->
-                <% cartItems.forEach((item) => { %>
-                    <!-- 一樣商品的外框開始 -->
-                    <div class="cart-item">
-                        <!-- 「－」表單：用 POST 送到這一樣商品的 minus 網址 -->
-                        <form action="/shop/cart/<%= item.id %>/minus" method="POST">
-                            <!-- 按下去就送出表單，數量減 1 -->
-                            <button>－</button>
-                        <!-- 「－」表單結束 -->
-                        </form>
-                        <!-- 垃圾桶表單：用 POST 送到這一樣商品的 remove 網址 -->
-                        <form action="/shop/cart/<%= item.id %>/remove" method="POST">
-                            
-                            <button><i class="fa-solid fa-trash"></i></button>
-                        
-                        </form>
-                        <!-- 商品名稱的區塊開始 -->
-                        <div>
-                            <!-- 印出商品名稱 -->
-                            <%= item.name %>
-                        <!-- 商品名稱的區塊結束 -->
+                <!-- 否則（裡面有東西）就執行下面這一段 -->
+                <% } else { %>
+                    <!-- 把購物車一列一列拿出來，item 代表現在這一列 -->
+                    <% cartItems.forEach((item)=> { %>
+                        <!-- 一樣商品的外框開始 -->
+                        <div class="cart-item">
+                            <img src="/api/products/<%= item.id %>/image" width="50" alt="<%= item.name %>">
+                            <!-- 商品名稱的區塊開始 -->
+                            <div>
+                                <!-- 印出商品名稱 -->
+                                <%= item.name %>
+                                    <!-- 商品名稱的區塊結束 -->
+                            </div>
+                            <!-- 印出單價和數量（數量的欄位叫 qty，不是 quantity） -->
+                            <div>$<%= item.price %> x <%= item.qty %>
+                            </div>
+
+
+
+                            <!-- 「－」表單：用 POST 送到這一樣商品的 minus 網址 -->
+                            <form action="/shop/cart/<%= item.id %>/minus" method="POST">
+                                <!-- 按下去就送出表單，數量減 1 -->
+                                <button>－</button>
+                                <!-- 「－」表單結束 -->
+                            </form>
+                            <!-- 垃圾桶表單：用 POST 送到這一樣商品的 remove 網址 -->
+                            <form action="/shop/cart/<%= item.id %>/remove" method="POST">
+
+                                <button><i class="fa-solid fa-trash"></i></button>
+
+                            </form>
                         </div>
-                        <!-- 印出單價和數量（數量的欄位叫 qty，不是 quantity） -->
-                        <div>$<%= item.price %> x <%= item.qty %></div>
-                    <!-- 一樣商品的外框結束 -->
-                    </div>
-                <!-- forEach 結束：下面的內容不會重複 -->
-                <% }) %>
-                <!-- 印出 index.js 算好傳來的合計金額，只印一次 -->
-                <div class="cart-total">合計 $<%= total %></div>
-            <!-- if / else 判斷結束 -->
-            <% } %>
+                        <!-- forEach 結束：下面的內容不會重複 -->
+                        <% }) %>
+                            <!-- 印出 index.js 算好傳來的合計金額，只印一次 -->
+                            <div class="cart-total">合計 $<%= total %>
+                            </div>
+                            <!-- if / else 判斷結束 -->
+                            <% } %>
 
 
         </div>
