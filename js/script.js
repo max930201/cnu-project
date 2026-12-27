@@ -834,13 +834,13 @@ $("#message-form").on("submit", function (e) { /*按下送出表單時執行，�
 //給前端的server-status資料
 function loadServerStatus() {
   const xhr = new XMLHttpRequest();
-  xhr.open("GET", "/api/time");             
-  xhr.onload = function () {
+  xhr.open("GET", "/api/time");  //交代外送員去/api/time這個地址(伺服器上的路由)拿東西=>只是交代但還沒去           
+  xhr.onload = function () { //設定伺服器有回應之後要幹嘛
     if (xhr.status === 200) {              //成功的狀態碼
       const data = JSON.parse(xhr.responseText);  // 收到的文字
-      const total = Math.floor(data.uptime);              // 總秒數（去掉小數）
+      const total = Math.floor(data.uptime);      // 總秒數（去掉小數）
       const minutes = Math.floor(total / 60); 
-      const seconds = total % 60;                    // 求餘數
+      const seconds = total % 60;                 // 求餘數
       $("#server-status, #tab5-server-status").text("伺服器已運行 " + minutes + " 分 " + seconds + " 秒，Node " + data.nodeVersion).addClass("online").removeClass("offline");
     } else {
       $("#server-status, #tab5-server-status").text("伺服器狀態：暫時無法取得").addClass("offline").removeClass("online");

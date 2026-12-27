@@ -79,6 +79,7 @@ app.get("/api/progress", function (req, res) {
     ]
     res.json({ courses: classes })
 })
+
 app.get("/api/products", function (req, res) {
     const rows = db.prepare("SELECT id, name, docs, price FROM products").all()
     res.json({ products: rows })
