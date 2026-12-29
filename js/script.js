@@ -1,4 +1,5 @@
 console.log("有載入js");
+/*進網頁輸入姓名的prompt區塊 */
 let username = "";
 while (username === "") {
   username = window.prompt("請輸入姓名:");
@@ -7,18 +8,41 @@ while (username === "") {
   username = username.trim()// ⚠️trim() 刪掉首尾空白；若全是空白，刪完 username 會變成 ""，回到 while 檢查 username === "" 成立，就會再問一次
 }
 console.log(`hello ${username}`);
-// #showmessage 本身就是 <h1>，不用再包一層 <h1>；樣式寫在 style.css 的 #showmessage
+/*秀出現在時間 */
 function showTime() {
   document.getElementById("currentTime").textContent = new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" });
 }
 showTime();
 setInterval(showTime, 1000);
+
+function showClock() {
+  const now = new Date();
+  $("#now_time").text("現在時間：" + now.toLocaleString("zh-TW"));
+  const hour = now.getHours();
+  let word = "";
+  if (hour >= 5 && hour <= 11) {
+    word = "早安";
+  } else if (hour >= 12 && hour <= 13) {
+    word = "午安";
+  } else if (hour >= 14 && hour <= 17) {
+    word = "下午好";
+  } else {
+    word = "晚安";
+  }
+    $("#showmessage").text(`${word}，${username}，歡迎來到瑞勳、昱昀、婕妤的期末網頁！`);
+}
+showClock();
+setInterval(showClock, 1000);
+
+
 //可以省去下面繁瑣的寫法，若沒有css就打""變成空字串就好
 function showCode(num, html, css, js) {
   $("#html_content" + num).text(html);
   $("#css_content" + num).text(css);
   $("#js_content" + num).text(js);
 }
+
+/*頁籤的js*/
 $('.tab-btn').on('click', function () {
   let targetTab = $(this).data('tab');
   console.log(targetTab)
@@ -31,6 +55,7 @@ $('.tab-btn').on('click', function () {
   $(window).scrollTop(0); //切換頁籤#bar就到最左邊，從頭開始
 });
 
+/*切換深色模式、淺色模式主題的js*/
 function updateThemeText() {
   if ($("body").hasClass("dark")) {
     $("#toggleTheme").text("切換淺色主題");
@@ -38,16 +63,17 @@ function updateThemeText() {
     $("#toggleTheme").text("切換深色主題");
   }
 }
-
-if (localStorage.getItem("theme") === "dark") {
+if (localStorage.getItem("theme") === "dark") {  //用localStorage儲存樣式(有沒有dark這個class)
   $("body").addClass("dark");
 }
-updateThemeText();
+updateThemeText(); //隨著加上、移除css改變文字
 $("#toggleTheme").on("click", function () {
   $("body").toggleClass("dark");                          /*三元運算子*/
   localStorage.setItem("theme", $("body").hasClass("dark") ? "dark" : "light");
   updateThemeText();
 });
+
+
 /*==========期中練習示範開始========== */
 $('#html_content02').text(`<p id="currentTime"></p>
  <p id="Number"></p>`);
@@ -593,6 +619,9 @@ $('#charCount').removeClass('limit-exceeded');
     }
     });`)
 /*==========期中練習示範結束========== */
+
+
+
 /*留言板JS*/
 $('#userInput').on('input', function () {
   let len = $(this).val().length;
@@ -1493,24 +1522,7 @@ css
 }`)
 
 /* 首頁時鐘 */
-function showClock() {
-  const now = new Date();
-  $("#now_time").text("現在時間：" + now.toLocaleString("zh-TW"));
-  const hour = now.getHours();
-  let word = "";
-  if (hour >= 5 && hour <= 11) {
-    word = "早安";
-  } else if (hour >= 12 && hour <= 13) {
-    word = "午安";
-  } else if (hour >= 14 && hour <= 17) {
-    word = "下午好";
-  } else {
-    word = "晚安";
-  }
-    $("#showmessage").text(`${word}，${username}，歡迎來到昱昀、婕妤、瑞勳的期末網頁！`);
-}
-showClock();
-setInterval(showClock, 1000);
+
 
 
 
