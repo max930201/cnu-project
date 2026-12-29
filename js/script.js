@@ -959,13 +959,14 @@ document.getElementById("btn-listener").addEventListener("click", function () {
   $("#event-result").text("我是用 addEventListener 寫法綁定的");
 });
 
-$("#event_code01").text(`<button type="button" onclick="showByAttr()">寫法一</button>`);
+$("#event_code01").text(`<button type="button" onclick="showByAttr()">寫法一</button>  <!--寫在html的屬性，同一個事件只能綁一個函式-->
+  $("#event-result").text("我是用 HTML onclick 屬性 寫法綁定的");`);
 
-$("#event_code02").text(`document.getElementById("btn-onclick").onclick = function () {
+$("#event_code02").text(`document.getElementById("btn-onclick").onclick = function () {  //寫在JS檔裡的屬性，同一個事件只能綁一個函式
   $("#event-result").text("我是用 element.onclick 寫法綁定的");
 };`);
 
-$("#event_code03").text(`document.getElementById("btn-listener").addEventListener("click", function () {
+$("#event_code03").text(`document.getElementById("btn-listener").addEventListener("click", function () {  //可以綁很多個函式，且全部都會執行
   $("#event-result").text("我是用 addEventListener 寫法綁定的");
 });`);
 

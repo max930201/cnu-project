@@ -567,18 +567,6 @@
                     <td>不需要</td>
                 </tr>
                 <tr>
-                    <td>POST</td>
-                    <td>/api/messages</td>
-                    <td>發布留言，後端檢查名字 1～20 字、內容 1～100 字</td>
-                    <td>不需要</td>
-                </tr>
-                <tr>
-                    <td>DELETE</td>
-                    <td>/api/messages/:id</td>
-                    <td>刪除留言板的留言，找不到狀態碼回404</td>
-                    <td>需要</td>
-                </tr>
-                <tr>
                     <td>GET</td>
                     <td>/api/admin/messages</td>
                     <td>取得全部留言，最新的在前，不限筆數（管理後台用）</td>
@@ -609,21 +597,21 @@
                     <td>不需要</td>
                 </tr>
                 <tr>
-                    <td>DELETE</td>
-                    <td>/api/products/:id</td>
-                    <td>依照id刪除資料庫裡的商品，找不到回404（管理員介面用）</td>
-                    <td>需要</td>
-                </tr>
-                <tr>
-                    <td>PATCH</td>
-                    <td>/api/products/:id</td>
-                    <td>依照id更改資料庫裡的商品價錢，若更改價格不是0以上的整數回傳400；若找不到該商品則回傳404（管理員介面用）</td>
-                    <td>需要</td>
-                </tr>
-                <tr>
                     <td>GET</td>
                     <td>/shop</td>
                     <td>用 ejs 樣板畫出購物車頁（views/shop.ejs）</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/todo</td>
+                    <td>用 ejs 樣板畫出待辦清單頁面（views/todo.ejs）</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/messages</td>
+                    <td>發布留言，後端檢查名字 1～20 字、內容 1～100 字</td>
                     <td>不需要</td>
                 </tr>
                 <tr>
@@ -645,12 +633,6 @@
                     <td>不需要</td>
                 </tr>
                 <tr>
-                    <td>GET</td>
-                    <td>/todo</td>
-                    <td>用 ejs 樣板畫出待辦清單頁面（views/todo.ejs）</td>
-                    <td>不需要</td>
-                </tr>
-                <tr>
                     <td>POST</td>
                     <td>/todo</td>
                     <td>新增，事項或姓名空白不新增，成功回 303</td>
@@ -667,6 +649,24 @@
                     <td>/todo/:id/delete</td>
                     <td>刪除，找不到回 404，成功回 303</td>
                     <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/messages/:id</td>
+                    <td>刪除留言板的留言，找不到狀態碼回404</td>
+                    <td>需要</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/products/:id</td>
+                    <td>依照id刪除資料庫裡的商品，找不到回404（管理員介面用）</td>
+                    <td>需要</td>
+                </tr>
+                <tr>
+                    <td>PATCH</td>
+                    <td>/api/products/:id</td>
+                    <td>依照id更改資料庫裡的商品價錢，若更改價格不是0以上的整數回傳400；若找不到該商品則回傳404（管理員介面用）</td>
+                    <td>需要</td>
                 </tr>
             </table>
         </div>

@@ -74,7 +74,7 @@ app.get("/api/time", function (req, res) {
 /*首頁課程進度條*/
 app.get("/api/progress", function (req, res) {
     const classes = [
-        { name: "嘉藥---資管實務專題", whole: 18, completed: 15 },
+        { name: "嘉藥---資管實務專題", whole: 18, completed: 16 },
         { name: "聯成---前端網頁開發", whole: 16, completed: 11 }
     ]
     res.json({ courses: classes })
@@ -215,6 +215,8 @@ app.post("/shop/cart/:id/remove", function (req, res) {
 
     res.redirect(303, '/shop')
 })
+
+//待辦清單
 let todos = [
     { id: 1, task: "刷牙", name: "Max", done: true },
     { id: 2, task: "洗臉", name: "Mina", done: false },
