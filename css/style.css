@@ -123,6 +123,15 @@ header {
     padding: 5px;
 }
 
+.home_p .learntar{
+    font-family: "LXGW WenKai TC", cursive;
+}
+.lxgw-wenkai-tc-regular {
+  font-family: "LXGW WenKai TC", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
 .tab-btn.active {
     background-color: var(--active-btn);
     color: var(--btn-word);
@@ -891,6 +900,7 @@ pre {
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     object-fit: cover;
+    align-self: flex-end;
 }
 
 .intro-text {
