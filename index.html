@@ -10,6 +10,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Lobster&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
 </head>
 
 <body>
@@ -31,7 +35,7 @@
         <div id="bar"></div>
     </header>
 
-    <div id="home_page" class="tab-content active">
+    <div id="home_page" class="tab-content active home_p">
         <h1 id="showmessage" class="title"></h1>
         <p id="now_time"></p>
         <div class="intro-group">
@@ -39,22 +43,24 @@
                 <img src="images/pic12.jpg" alt="大頭貼" class="intro-avatar">
                 <div class="intro-text">
                     <h2>李瑞勳</h2>
-                    <p>
+                    <p style="font-size: 20px; margin-bottom: 0px;" class="learntar">
                         學習目標:<br>
-                    <ul>
+                    </p>
+                    <ul style="margin-top: 3px;" class="learntar">
                         <li>拿到大學文憑</li>
                         <li>學好一項當前熱門的技術</li>
                         <li>透過這個技術找到工作</li>
                     </ul>
-                    </p>
+
                 </div>
             </div>
             <div class="intro">
                 <img src="images/pic13.jpg" alt="大頭貼" class="intro-avatar">
                 <div class="intro-text">
                     <h2>江昱昀</h2>
-                    <p>
-                        課堂心得:我覺得我在本次課堂獲益良多並且我認為這課堂我獲得了許多，並且可以把在這堂課上的東西跟之前一起合併，雖然在這堂課一開始我是沒辦法跟上但在老師的細心教導下並且把當下不懂的問老師後就漸漸跟上，我認為這堂課我是活用在未來去做相關產業時能夠運用。
+                    <p class="learntar">
+                        課堂心得:<br>
+                        &nbsp;&nbsp;我覺得我在本次課堂獲益良多並且我認為這課堂我獲得了許多，並且可以把在這堂課上的東西跟之前一起合併，雖然在這堂課一開始我是沒辦法跟上但在老師的細心教導下並且把當下不懂的問老師後就漸漸跟上，我認為這堂課我是活用在未來去做相關產業時能夠運用。
                     </p>
                 </div>
             </div>
@@ -62,10 +68,11 @@
                 <img src="images/pic14.jpg" alt="大頭貼" class="intro-avatar">
                 <div class="intro-text">
                     <h2>楊婕妤</h2>
-                    <ul>
+                    <p style="margin-bottom: 0px; font-size: 20px;" class="learntar">學習目標:</p>
+                    <ul style="margin-top: 3px;" class="learntar">
                         <li>學會用 HTML 和 CSS 排版</li>
                         <li>能自己看懂程式錯誤在哪裡</li>
-                        <li>做出一個可以實際使用的網站X</li>
+                        <li>做出一個可以實際使用的網站</li>
                     </ul>
                 </div>
             </div>
@@ -567,18 +574,6 @@
                     <td>不需要</td>
                 </tr>
                 <tr>
-                    <td>POST</td>
-                    <td>/api/messages</td>
-                    <td>發布留言，後端檢查名字 1～20 字、內容 1～100 字</td>
-                    <td>不需要</td>
-                </tr>
-                <tr>
-                    <td>DELETE</td>
-                    <td>/api/messages/:id</td>
-                    <td>刪除留言板的留言，找不到狀態碼回404</td>
-                    <td>需要</td>
-                </tr>
-                <tr>
                     <td>GET</td>
                     <td>/api/admin/messages</td>
                     <td>取得全部留言，最新的在前，不限筆數（管理後台用）</td>
@@ -609,21 +604,21 @@
                     <td>不需要</td>
                 </tr>
                 <tr>
-                    <td>DELETE</td>
-                    <td>/api/products/:id</td>
-                    <td>依照id刪除資料庫裡的商品，找不到回404（管理員介面用）</td>
-                    <td>需要</td>
-                </tr>
-                <tr>
-                    <td>PATCH</td>
-                    <td>/api/products/:id</td>
-                    <td>依照id更改資料庫裡的商品價錢，若更改價格不是0以上的整數回傳400；若找不到該商品則回傳404（管理員介面用）</td>
-                    <td>需要</td>
-                </tr>
-                <tr>
                     <td>GET</td>
                     <td>/shop</td>
                     <td>用 ejs 樣板畫出購物車頁（views/shop.ejs）</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/todo</td>
+                    <td>用 ejs 樣板畫出待辦清單頁面（views/todo.ejs）</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/messages</td>
+                    <td>發布留言，後端檢查名字 1～20 字、內容 1～100 字</td>
                     <td>不需要</td>
                 </tr>
                 <tr>
@@ -645,12 +640,6 @@
                     <td>不需要</td>
                 </tr>
                 <tr>
-                    <td>GET</td>
-                    <td>/todo</td>
-                    <td>用 ejs 樣板畫出待辦清單頁面（views/todo.ejs）</td>
-                    <td>不需要</td>
-                </tr>
-                <tr>
                     <td>POST</td>
                     <td>/todo</td>
                     <td>新增，事項或姓名空白不新增，成功回 303</td>
@@ -667,6 +656,24 @@
                     <td>/todo/:id/delete</td>
                     <td>刪除，找不到回 404，成功回 303</td>
                     <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/messages/:id</td>
+                    <td>刪除留言板的留言，找不到狀態碼回404</td>
+                    <td>需要</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td>
+                    <td>/api/products/:id</td>
+                    <td>依照id刪除資料庫裡的商品，找不到回404（管理員介面用）</td>
+                    <td>需要</td>
+                </tr>
+                <tr>
+                    <td>PATCH</td>
+                    <td>/api/products/:id</td>
+                    <td>依照id更改資料庫裡的商品價錢，若更改價格不是0以上的整數回傳400；若找不到該商品則回傳404（管理員介面用）</td>
+                    <td>需要</td>
                 </tr>
             </table>
         </div>

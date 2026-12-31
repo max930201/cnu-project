@@ -215,6 +215,8 @@ app.post("/shop/cart/:id/remove", function (req, res) {
 
     res.redirect(303, '/shop')
 })
+
+//待辦清單
 let todos = [
     { id: 1, task: "刷牙", name: "Max", done: true },
     { id: 2, task: "洗臉", name: "Mina", done: false },
