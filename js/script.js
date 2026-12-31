@@ -42,7 +42,7 @@ function showCode(num, html, css, js) {
   $("#js_content" + num).text(js);
 }
 
-/*頁籤的js*/
+/*導覽列頁籤的js*/
 $('.tab-btn').on('click', function () {
   let targetTab = $(this).data('tab');
   console.log(targetTab)
