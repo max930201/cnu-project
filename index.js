@@ -74,7 +74,7 @@ app.get("/api/time", function (req, res) {
 /*首頁課程進度條*/
 app.get("/api/progress", function (req, res) {
     const classes = [
-        { name: "嘉藥---資管實務專題", whole: 18, completed: 15 },
+        { name: "嘉藥---資管實務專題", whole: 18, completed: 16 },
         { name: "聯成---前端網頁開發", whole: 16, completed: 11 }
     ]
     res.json({ courses: classes })
